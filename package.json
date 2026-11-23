@@ -23,6 +23,6 @@
     "vue-router": "^5.4.0",
     "vuetify": "^4.3.4",
     "vuetify-nuxt-module": "^1.0.0-rc.6",
-    "zod": "^4.6.7"
+    "zod": "^3.24.0"
   }
 }
