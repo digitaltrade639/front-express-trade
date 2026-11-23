@@ -105,6 +105,7 @@ useSeoMeta({ title: 'Careers | Express Tradecom', description: 'Explore career o
           </label>
           <p id="career-resume-help" class="page-file-upload__help">PDF, DOC or DOCX — up to 5 MB</p>
         </div>
+        
 
         <p v-if="error" role="alert" class="page-form__error">{{ error }}</p>
         <button :disabled="loading || !!error" class="info-button page-form__submit">
