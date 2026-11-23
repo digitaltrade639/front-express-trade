@@ -1,0 +1,50 @@
+export default defineNuxtConfig({
+  compatibilityDate: '2025-07-15',
+  devtools: { enabled: true },
+  modules: [
+    '@nuxt/image',
+    '@nuxt/fonts',
+    '@nuxtjs/seo',
+    '@vueuse/nuxt',
+    'vuetify-nuxt-module'
+  ],
+  css: ['~/assets/css/main.css'],
+  runtimeConfig: {
+    public: {
+      apiBase: '',
+      whatsappNumber: '',
+      ga4Id: '',
+      contactEmail: 'hello@expresstradecom.com'
+    }
+  },
+  image: {
+    format: ['webp', 'avif']
+  },
+  site: {
+    url: 'https://expresstradecom.com',
+    name: 'Express Tradecom'
+  },
+  fonts: {
+    families: [
+      { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700] }
+    ]
+  },
+  vuetify: {
+    moduleOptions: {},
+    vuetifyOptions: {
+      theme: {
+        defaultTheme: 'express',
+        themes: {
+          express: {
+            dark: false,
+            colors: {
+              primary: '#E10613',
+              secondary: '#2E2E2E',
+              surface: '#FFFFFF'
+            }
+          }
+        }
+      }
+    }
+  }
+})

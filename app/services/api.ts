@@ -1,0 +1,55 @@
+import { categories, heroSlides, products } from '~/data/mock'
+import type { Category, HeroSlide, Product } from '~/types'
+
+export interface ProductParams {
+  category?: string
+  subcategory?: string
+  application?: string
+  finish?: string
+  sort?: 'name' | 'newest'
+  page?: number
+}
+
+const useMock = () => !useRuntimeConfig().public.apiBase
+
+export async function getCategories(): Promise<Category[]> {
+  if (!useMock()) return $fetch<Category[]>('/categories', { baseURL: useRuntimeConfig().public.apiBase })
+  return categories
+}
+
+export async function getHeroSlides(): Promise<HeroSlide[]> {
+  if (!useMock()) return $fetch<HeroSlide[]>('/hero-slides', { baseURL: useRuntimeConfig().public.apiBase })
+  return heroSlides
+}
+
+export async function getProducts(params: ProductParams = {}): Promise<{ items: Product[]; total: number }> {
+  if (!useMock()) return $fetch('/products/', { baseURL: useRuntimeConfig().public.apiBase, params })
+  let items = [...products]
+  if (params.category) items = items.filter(p => p.category.toLowerCase().replaceAll(' ', '-') === params.category)
+  if (params.application) items = items.filter(p => p.application.includes(params.application!))
+  if (params.finish) items = items.filter(p => p.finish.includes(params.finish!))
+  if (params.sort === 'name') items.sort((a, b) => a.name.localeCompare(b.name))
+  if (params.sort === 'newest') items.sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  return { items, total: items.length }
+}
+
+export async function getFeaturedProducts(): Promise<Product[]> {
+  const result = await getProducts()
+  return result.items.slice(0, 6)
+}
+
+export async function getProductBySlug(slug: string): Promise<Product | null> {
+  if (!useMock()) return $fetch<Product>(`/products/${slug}/`, { baseURL: useRuntimeConfig().public.apiBase })
+  return products.find(product => product.slug === slug) ?? null
+}
+
+async function mockSubmit(message: string) {
+  await new Promise(resolve => setTimeout(resolve, 450))
+  return { ok: true, message }
+}
+
+export const submitProductEnquiry = (body: Record<string, unknown>) => useMock() ? mockSubmit('Thank you. Your product enquiry has been received.') : $fetch('/enquiries/product/', { baseURL: useRuntimeConfig().public.apiBase, method: 'POST', body })
+export const submitContactEnquiry = (body: Record<string, unknown>) => useMock() ? mockSubmit('Thank you. We will contact you soon.') : $fetch('/enquiries/contact/', { baseURL: useRuntimeConfig().public.apiBase, method: 'POST', body })
+export const submitCareerApplication = (body: Record<string, unknown>) => useMock() ? mockSubmit('Your application has been submitted.') : $fetch('/careers/applications/', { baseURL: useRuntimeConfig().public.apiBase, method: 'POST', body })
+export const requestMeeting = (body: Record<string, unknown>) => useMock() ? mockSubmit('Your meeting request is pending confirmation.') : $fetch('/meetings/request/', { baseURL: useRuntimeConfig().public.apiBase, method: 'POST', body })
+export const subscribeNewsletter = (body: Record<string, unknown>) => useMock() ? mockSubmit('You have been subscribed.') : $fetch('/newsletter/', { baseURL: useRuntimeConfig().public.apiBase, method: 'POST', body })
