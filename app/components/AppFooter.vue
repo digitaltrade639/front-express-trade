@@ -4,6 +4,14 @@
       <div class="site-footer__brand">
         <p class="site-footer__wordmark"><span>Express</span> Tradecom</p>
         <p class="site-footer__description">Reliable electrical and lighting solutions for homes and projects.</p>
+        <nav class="site-footer__socials" aria-label="Social media">
+          <a href="https://www.instagram.com/express_tradecom_pvt_ltd_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <v-icon icon="mdi-instagram" aria-hidden="true" />
+          </a>
+          <a href="https://www.linkedin.com/company/express-tradecom-private-limited/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <v-icon icon="mdi-linkedin" aria-hidden="true" />
+          </a>
+        </nav>
       </div>
 
       <nav class="site-footer__links" aria-label="Footer navigation">
@@ -16,20 +24,44 @@
         </div>
       </nav>
 
-      <div class="site-footer__branches">
-        <h2>Branches</h2>
-        <p>Regional branches and contact locations available on the Contact page.</p>
-        <NuxtLink to="/contact">View branch locations <v-icon icon="mdi-arrow-right" /></NuxtLink>
-      </div>
+      <section class="site-footer__office" aria-labelledby="footer-office-title">
+        <h2 id="footer-office-title">Registered office</h2>
+        <p class="site-footer__address">
+          <v-icon icon="mdi-map-marker-outline" aria-hidden="true" />
+          <span>
+            <strong>Express Tradecom Private Limited</strong>
+            GST Tower, Opp. Agrasen Bhawan, Electrical Market,<br>
+            M.G. Road, Raipur (Chhattisgarh) - 492001
+          </span>
+        </p>
+        <div class="site-footer__office-phones">
+          <a href="tel:+917714228100">(0771) 4228100</a>
+          <a href="tel:+917712234137">(0771) 2234137</a>
+          <a href="tel:+917713294558">(0771) 3294558</a>
+          <a href="tel:+917714038137">(0771) 4038137</a>
+        </div>
+        <p class="site-footer__fax">Fax: <a href="tel:+917714024007">(0771) 4024007</a></p>
+        <a class="site-footer__map-link" href="https://maps.app.goo.gl/qZE6R3H5CwA7JMyd9" target="_blank" rel="noopener noreferrer">
+          Get directions <v-icon icon="mdi-arrow-top-right" aria-hidden="true" />
+        </a>
+      </section>
 
-      <div class="site-footer__newsletter">
-        <h2>Newsletter</h2>
-        <form class="site-footer__form" @submit.prevent>
-          <label class="sr-only" for="newsletter">Email address</label>
-          <input id="newsletter" type="email" placeholder="Email address" autocomplete="email" required>
-          <button type="submit">Join</button>
-        </form>
-        <label class="site-footer__consent"><input type="checkbox" required> <span>I consent to receive updates.</span></label>
+      <div class="site-footer__contact">
+        <h2>Contact us</h2>
+        <div class="site-footer__contact-list">
+          <a href="tel:+917771009094"><v-icon icon="mdi-phone-outline" aria-hidden="true" /><span><small>Customer support</small>+91 77710 09094</span></a>
+          <a href="mailto:digital@etplraipur.in"><v-icon icon="mdi-email-outline" aria-hidden="true" /><span><small>Support email</small>digital@etplraipur.in</span></a>
+          <a href="tel:+919389408114"><v-icon icon="mdi-phone-in-talk-outline" aria-hidden="true" /><span><small>Additional contact</small>+91 93894 08114</span></a>
+        </div>
+        <div class="site-footer__newsletter">
+          <h2>Newsletter</h2>
+          <form class="site-footer__form" @submit.prevent>
+            <label class="sr-only" for="newsletter">Email address</label>
+            <input id="newsletter" type="email" placeholder="Email address" autocomplete="email" required>
+            <button type="submit">Join</button>
+          </form>
+          <label class="site-footer__consent"><input type="checkbox" required> <span>I consent to receive updates.</span></label>
+        </div>
       </div>
     </div>
     <div class="site-footer__bottom">

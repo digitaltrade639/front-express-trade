@@ -2009,8 +2009,8 @@ select {
 .site-footer__main {
     width: min(1280px, calc(100% - 48px));
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 40px;
+    grid-template-columns: minmax(185px, 0.95fr) minmax(125px, 0.7fr) minmax(270px, 1.35fr) minmax(260px, 1.25fr);
+    gap: 28px;
     margin-inline: auto;
     padding: 48px 0 42px;
 }
@@ -2023,8 +2023,7 @@ select {
 .site-footer__wordmark span {
     color: #ff5260;
 }
-.site-footer__description,
-.site-footer__branches p {
+.site-footer__description {
     margin: 14px 0 0;
     color: #c6c6c6;
     font-size: 14px;
@@ -2047,20 +2046,107 @@ select {
     text-decoration: none;
     transition: color 0.2s ease;
 }
-.site-footer__links a:hover,
-.site-footer__branches > a:hover {
+.site-footer__links a:hover {
     color: #fff;
 }
-.site-footer__branches > a {
+.site-footer__socials {
+    display: flex;
+    gap: 9px;
+    margin-top: 20px;
+}
+.site-footer__socials a {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border: 1px solid #494949;
+    border-radius: 50%;
+    color: #d3d3d3;
+    text-decoration: none;
+    transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+}
+.site-footer__socials a:hover {
+    border-color: #e10613;
+    background: rgb(225 6 19 / 12%);
+    color: #fff;
+}
+.site-footer__office > p,
+.site-footer__fax {
+    margin: 13px 0 0;
+    color: #c6c6c6;
+    font-size: 12px;
+    line-height: 1.7;
+}
+.site-footer__address {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+}
+.site-footer__address > .v-icon {
+    flex: 0 0 auto;
+    margin-top: 2px;
+    color: #ff6974;
+}
+.site-footer__address strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #fff;
+    font-size: 12px;
+}
+.site-footer__office-phones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 12px;
+    margin-top: 9px;
+}
+.site-footer__office-phones a,
+.site-footer__fax a {
+    color: #c6c6c6;
+    font-size: 12px;
+    text-decoration: none;
+}
+.site-footer__office-phones a:hover,
+.site-footer__fax a:hover {
+    color: #fff;
+}
+.site-footer__map-link {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    margin-top: 14px;
+    margin-top: 10px;
     color: #ff6974;
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
 }
+.site-footer__map-link:hover { color: #fff; }
+.site-footer__contact-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 15px;
+}
+.site-footer__contact-list a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #f1f1f1;
+    font-size: 12px;
+    line-height: 1.45;
+    text-decoration: none;
+}
+.site-footer__contact-list a:hover { color: #ff6974; }
+.site-footer__contact-list a > .v-icon {
+    flex: 0 0 auto;
+    color: #ff6974;
+    font-size: 18px;
+}
+.site-footer__contact-list a > span { display: grid; overflow-wrap: anywhere; }
+.site-footer__contact-list small {
+    margin-bottom: 2px;
+    color: #aaa;
+    font-size: 10px;
+}
+.site-footer__newsletter { margin-top: 24px; }
 .site-footer__form {
     display: flex;
     margin-top: 15px;
@@ -2129,25 +2215,26 @@ select {
 @media (max-width: 600px) {
     .site-footer__main {
         width: calc(100% - 32px);
-        gap: 28px 20px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 26px;
         padding-block: 34px 30px;
     }
     .site-footer__brand,
-    .site-footer__newsletter {
+    .site-footer__links,
+    .site-footer__office,
+    .site-footer__contact {
         grid-column: 1 / -1;
     }
     .site-footer__wordmark {
         font-size: 22px;
     }
-    .site-footer__description,
-    .site-footer__branches p {
+    .site-footer__description {
         font-size: 13px;
     }
     .site-footer__main h2 {
         font-size: 14px;
     }
-    .site-footer__links a,
-    .site-footer__branches > a {
+    .site-footer__links a {
         font-size: 13px;
     }
     .site-footer__links > div {
@@ -2853,6 +2940,234 @@ select {
     font-weight: 700;
     text-decoration: none;
 }
+.contact-office {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+    gap: 18px;
+    margin-top: 16px;
+    padding: 18px;
+    border: 1px solid #e2e6e9;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 24px rgba(35, 44, 54, 0.045);
+}
+.contact-office__details { min-width: 0; }
+.contact-office__eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin: 0;
+    color: #d20b16;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+.contact-office__eyebrow .v-icon { font-size: 16px; }
+.contact-office h3 {
+    margin: 8px 0 0;
+    color: #252525;
+    font-size: 17px;
+    font-weight: 700;
+}
+.contact-office__address {
+    margin: 8px 0 0;
+    color: #636a70;
+    font-size: 12px;
+    line-height: 1.6;
+}
+.contact-office__address strong {
+    display: block;
+    margin-bottom: 3px;
+    color: #353a3f;
+}
+.contact-office__numbers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    margin-top: 10px;
+    color: #636a70;
+    font-size: 11px;
+    line-height: 1.5;
+}
+.contact-office__numbers > span { flex-basis: 100%; color: #353a3f; font-weight: 700; }
+.contact-office__numbers a,
+.contact-office__extra a {
+    color: #636a70;
+    text-decoration: none;
+}
+.contact-office__numbers a:hover,
+.contact-office__extra a:hover { color: #d20b16; }
+.contact-office__extra {
+    margin: 7px 0 0;
+    color: #636a70;
+    font-size: 11px;
+}
+.contact-office__directions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 12px;
+    color: #d20b16;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.contact-office__directions:hover { color: #a80710; }
+.contact-office__socials {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid #eceff1;
+}
+.contact-office__socials > span {
+    margin-right: auto;
+    color: #73787d;
+    font-size: 11px;
+    font-weight: 600;
+}
+.contact-office__socials a {
+    display: grid;
+    width: 30px;
+    height: 30px;
+    place-items: center;
+    border: 1px solid #e2e6e9;
+    border-radius: 50%;
+    color: #555b61;
+    text-decoration: none;
+}
+.contact-office__socials a:hover { border-color: #e10613; color: #d20b16; }
+.contact-office__map {
+    min-width: 0;
+    min-height: 330px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e9edf1;
+}
+.contact-office__map iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 330px;
+    border: 0;
+}
+.branch-locations {
+    padding-bottom: 84px;
+}
+.branch-locations__heading {
+    margin-bottom: 32px;
+    text-align: center;
+}
+.branch-locations__heading .info-eyebrow {
+    justify-content: center;
+}
+.branch-locations__heading h2 {
+    margin: 8px 0 0;
+    color: #101044;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+}
+.branch-locations__heading h2 strong {
+    font-weight: 750;
+}
+.branch-locations__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+.branch-location-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 0;
+    min-height: 310px;
+    padding: 27px 20px 22px;
+    border: 1px solid #33415b;
+    border-radius: 22px;
+    background: linear-gradient(155deg, #fff 52%, #f8f9fc);
+    color: #101044;
+    text-align: center;
+    box-shadow: 0 18px 42px rgba(27, 35, 57, 0.075);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.branch-location-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 48px rgba(27, 35, 57, 0.13);
+}
+.branch-location-card__icon {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 50%;
+    background: #f0efff;
+    color: #302f79;
+}
+.branch-location-card__icon .v-icon {
+    font-size: 21px;
+}
+.branch-location-card h3 {
+    margin: 12px 0 0;
+    color: #101044;
+    font-size: 20px;
+    font-weight: 750;
+    line-height: 1.3;
+}
+.branch-location-card__description {
+    margin: 7px 0 0;
+    color: #545a6c;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.branch-location-card address {
+    display: grid;
+    margin-top: 15px;
+    color: #282d3e;
+    font-size: 13px;
+    font-style: normal;
+    line-height: 1.6;
+}
+.branch-location-card__phones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    margin-top: 8px;
+    color: #101044;
+    font-size: 12px;
+    line-height: 1.7;
+}
+.branch-location-card__phones > .v-icon {
+    margin-right: 2px;
+    font-size: 17px;
+}
+.branch-location-card__phones a {
+    color: inherit;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.branch-location-card__phones a:hover {
+    color: #d20b16;
+}
+.branch-location-card__directions {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: auto;
+    padding-top: 14px;
+    color: #302f79;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.branch-location-card__directions:hover {
+    color: #d20b16;
+}
 .contact-form {
     padding: 26px;
 }
@@ -2905,6 +3220,22 @@ select {
     }
     .contact-method {
         min-height: 165px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .contact-office {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .contact-office__map,
+    .contact-office__map iframe {
+        min-height: 280px;
+    }
+}
+
+@media (max-width: 1050px) {
+    .branch-locations__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -3069,5 +3400,22 @@ select {
     .contact-branches {
         gap: 11px;
         padding: 16px;
+    }
+    .branch-locations {
+        padding-bottom: 56px;
+    }
+    .branch-locations__heading {
+        margin-bottom: 22px;
+    }
+    .branch-location-card {
+        min-height: 290px;
+        padding-inline: 16px;
+    }
+}
+
+@media (max-width: 520px) {
+    .branch-locations__grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
     }
 }

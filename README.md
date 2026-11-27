@@ -33,6 +33,9 @@ NUXT_PUBLIC_CONTACT_EMAIL=hello@expresstradecom.com
 
 Mock content is in `app/data/mock.ts`. API-shaped functions are in `app/services/api.ts`. With `NUXT_PUBLIC_API_BASE` set, the service switches to Django REST endpoints.
 
+For the catalogue, homepage slides, and form API endpoints, request/response
+examples, and field requirements, see [Frontend API Contract](./docs/product-category-api.md).
+
 ## Structure
 
 - `app/components`: reusable layout, cards, forms and consent components

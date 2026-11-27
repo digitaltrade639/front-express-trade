@@ -3,6 +3,43 @@ import { submitContactEnquiry } from '~/services/api'
 const form = reactive({ name: '', email: '', phone: '', message: '', website: '' })
 const loading = ref(false)
 const status = ref('')
+const branches = [
+  {
+    name: 'City Head Office',
+    address: ['Mehboob Plaza,', 'Evergreen Chowk,', 'Shastri Market, Raipur (Chhattisgarh) 492001'],
+    mapQuery: 'Mehboob Plaza, Evergreen Chowk, Shastri Market, Raipur, Chhattisgarh 492001',
+    phones: [
+      { label: '0771-2234137', href: '+917712234137' },
+      { label: '2226363', href: '+917712226363' },
+    ],
+  },
+  {
+    name: 'Phillips Lounge',
+    description: 'Home Decorative Lighting Showroom',
+    address: ['1st Floor, Mehboob Plaza,', 'Evergreen Chowk, Shastri Market,', 'Raipur (Chhattisgarh) 492001'],
+    mapQuery: '1st Floor, Mehboob Plaza, Evergreen Chowk, Shastri Market, Raipur, Chhattisgarh 492001',
+    phones: [
+      { label: '0771-2234137', href: '+917712234137' },
+      { label: '2226363', href: '+917712226363' },
+    ],
+  },
+  {
+    name: 'Ambience',
+    description: 'Decorative Lighting Showroom',
+    address: ['Beside Water Front, Opp. Telibandha Talab,', 'Telibandha, Raipur (Chhattisgarh) 492001'],
+    mapQuery: 'Beside Water Front, Opposite Telibandha Talab, Telibandha, Raipur, Chhattisgarh 492001',
+    phones: [{ label: '0771-9999999', href: '+917719999999' }],
+  },
+  {
+    name: 'Godown',
+    address: ['Behind Laxmi Timber,', 'Sardar Patel Timber Market, Bhanpuri,', 'Raipur (Chhattisgarh) 492001'],
+    mapQuery: 'Behind Laxmi Timber, Sardar Patel Timber Market, Bhanpuri, Raipur, Chhattisgarh 492001',
+    phones: [
+      { label: '0771-4001049', href: '+917714001049' },
+      { label: '4039514', href: '+917714039514' },
+    ],
+  },
+]
 
 async function submit() {
   if (form.website) return
@@ -15,6 +52,10 @@ async function submit() {
   } finally {
     loading.value = false
   }
+}
+
+function getBranchDirectionsUrl(query: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
 }
 
 useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch with Express Tradecom for product and project enquiries.' })
@@ -44,29 +85,62 @@ useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch 
         </div>
 
         <div class="contact-details__grid">
-          <a class="contact-method" href="mailto:hello@expresstradecom.com">
+          <a class="contact-method" href="mailto:digital@etplraipur.in">
             <span class="contact-method__icon"><v-icon icon="mdi-email-outline" /></span>
-            <span class="contact-method__label">Email us</span>
-            <strong>hello@expresstradecom.com</strong>
+            <span class="contact-method__label">Support email</span>
+            <strong>digital@etplraipur.in</strong>
             <span class="contact-method__action">Send an email <v-icon icon="mdi-arrow-top-right" /></span>
           </a>
 
-          <a class="contact-method" href="https://wa.me/" target="_blank" rel="noopener noreferrer">
-            <span class="contact-method__icon"><v-icon icon="mdi-whatsapp" /></span>
-            <span class="contact-method__label">WhatsApp</span>
-            <strong>Start a conversation</strong>
-            <span class="contact-method__action">Chat with us <v-icon icon="mdi-arrow-top-right" /></span>
+          <a class="contact-method" href="tel:+917771009094">
+            <span class="contact-method__icon"><v-icon icon="mdi-phone-outline" /></span>
+            <span class="contact-method__label">Customer support</span>
+            <strong>+91 77710 09094</strong>
+            <span class="contact-method__action">Call our team <v-icon icon="mdi-arrow-top-right" /></span>
           </a>
         </div>
 
-        <div class="contact-branches">
-          <span class="contact-branches__icon"><v-icon icon="mdi-map-marker-outline" /></span>
-          <div>
-            <h3>Our branches</h3>
-            <p>Branch addresses will be confirmed and displayed here.</p>
-            <a href="mailto:hello@expresstradecom.com?subject=Branch%20locations">Ask us about locations <v-icon icon="mdi-arrow-right" /></a>
+        <section class="contact-office" aria-labelledby="contact-office-title">
+          <div class="contact-office__details">
+            <p class="contact-office__eyebrow"><v-icon icon="mdi-map-marker-outline" /> Visit us</p>
+            <h3 id="contact-office-title">Registered office</h3>
+            <p class="contact-office__address">
+              <strong>Express Tradecom Private Limited</strong>
+              GST Tower, Opp. Agrasen Bhawan, Electrical Market,<br>
+              M.G. Road, Raipur (Chhattisgarh) - 492001
+            </p>
+            <div class="contact-office__numbers">
+              <span>Office</span>
+              <a href="tel:+917714228100">(0771) 4228100</a>
+              <a href="tel:+917712234137">(0771) 2234137</a>
+              <a href="tel:+917713294558">(0771) 3294558</a>
+              <a href="tel:+917714038137">(0771) 4038137</a>
+            </div>
+            <p class="contact-office__extra">Fax: <a href="tel:+917714024007">(0771) 4024007</a></p>
+            <p class="contact-office__extra">Additional contact: <a href="tel:+919389408114">+91 93894 08114</a></p>
+            <a class="contact-office__directions" href="https://maps.app.goo.gl/qZE6R3H5CwA7JMyd9" target="_blank" rel="noopener noreferrer">
+              Open in Google Maps <v-icon icon="mdi-arrow-top-right" aria-hidden="true" />
+            </a>
+            <nav class="contact-office__socials" aria-label="Social media">
+              <span>Follow us</span>
+              <a href="https://www.instagram.com/express_tradecom_pvt_ltd_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                <v-icon icon="mdi-instagram" aria-hidden="true" />
+              </a>
+              <a href="https://www.linkedin.com/company/express-tradecom-private-limited/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                <v-icon icon="mdi-linkedin" aria-hidden="true" />
+              </a>
+            </nav>
           </div>
-        </div>
+          <div class="contact-office__map">
+            <iframe
+              title="Map to Express Tradecom Private Limited, Raipur"
+              src="https://maps.google.com/maps?q=GST+Tower%2C+Opp.+Agrasen+Bhawan%2C+Electrical+Market%2C+M.G.+Road%2C+Raipur%2C+Chhattisgarh+492001&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen
+            ></iframe>
+          </div>
+        </section>
       </div>
 
       <div class="page-form contact-form">
@@ -108,11 +182,43 @@ useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch 
           <p v-if="status" role="status" class="page-form__status">{{ status }}</p>
         </form>
 
-        <a class="contact-form__meet" href="mailto:hello@expresstradecom.com?subject=Google%20Meet%20request">
+        <a class="contact-form__meet" href="mailto:digital@etplraipur.in?subject=Google%20Meet%20request">
           <v-icon icon="mdi-video-outline" />
           Request a Google Meet
           <v-icon icon="mdi-arrow-top-right" />
         </a>
+      </div>
+    </section>
+
+    <section class="branch-locations info-shell" aria-labelledby="branch-locations-title">
+      <div class="branch-locations__heading">
+        <p class="info-eyebrow"><span></span> Find us in Raipur</p>
+        <h2 id="branch-locations-title">Branch <strong>Location</strong></h2>
+      </div>
+      <div class="branch-locations__grid">
+        <article v-for="branch in branches" :key="branch.name" class="branch-location-card">
+          <span class="branch-location-card__icon"><v-icon icon="mdi-map-marker-outline" aria-hidden="true" /></span>
+          <h3>{{ branch.name }}</h3>
+          <p v-if="branch.description" class="branch-location-card__description">{{ branch.description }}</p>
+          <address>
+            <span v-for="line in branch.address" :key="line">{{ line }}</span>
+          </address>
+          <div class="branch-location-card__phones">
+            <v-icon icon="mdi-phone" aria-hidden="true" />
+            <template v-for="(phone, index) in branch.phones" :key="phone.href">
+              <a :href="`tel:${phone.href}`">{{ phone.label }}</a><span v-if="index < branch.phones.length - 1">, </span>
+            </template>
+          </div>
+          <!-- <a
+            class="branch-location-card__directions"
+            :href="getBranchDirectionsUrl(branch.mapQuery)"
+            target="_blank"
+            rel="noopener noreferrer"
+            :aria-label="`Get directions to ${branch.name}`"
+          >
+            Get directions <v-icon icon="mdi-arrow-top-right" aria-hidden="true" />
+          </a> -->
+        </article>
       </div>
     </section>
   </div>
