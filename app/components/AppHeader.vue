@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import logoUrl from '~/assets/logo.svg'
+
 const menuOpen = ref(false)
 </script>
 
@@ -6,10 +8,9 @@ const menuOpen = ref(false)
   <header class="site-header">
     <div class="site-header__inner">
       <NuxtLink to="/" class="site-brand" aria-label="Express Tradecom home">
-        <span class="site-brand__mark" aria-hidden="true">ET</span>
-        <span class="site-brand__copy"><strong>EXPRESS TRADECOM</strong><small>PRIVATE LIMITED</small></span>
+        <img class="site-brand__logo" :src="logoUrl" alt="Express Tradecom Private Limited">
       </NuxtLink>
-
+      
       <nav class="site-nav" aria-label="Primary navigation">
         <NuxtLink to="/products">Products</NuxtLink>
         <NuxtLink to="/products">Brands</NuxtLink>

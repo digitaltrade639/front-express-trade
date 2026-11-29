@@ -1,8 +1,14 @@
+<script setup lang="ts">
+import whiteLogoUrl from '~/assets/white-logo.svg'
+</script>
+
 <template>
   <footer class="site-footer">
     <div class="site-footer__main">
       <div class="site-footer__brand">
-        <p class="site-footer__wordmark"><span>Express</span> Tradecom</p>
+        <NuxtLink to="/" aria-label="Express Tradecom home">
+          <img class="site-footer__logo" :src="whiteLogoUrl" alt="Express Tradecom Private Limited" width="499.63" height="112.46">
+        </NuxtLink>
         <p class="site-footer__description">Reliable electrical and lighting solutions for homes and projects.</p>
         <nav class="site-footer__socials" aria-label="Social media">
           <a href="https://www.instagram.com/express_tradecom_pvt_ltd_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">

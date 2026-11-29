@@ -27,12 +27,6 @@ function choose(type: VisitorType) {
         aria-labelledby="visitor-title"
     >
         <div class="visitor-modal">
-            <div class="visitor-modal__top">
-                <span class="visitor-modal__mark"><span>ET</span></span>
-                <button type="button" class="visitor-modal__close" aria-label="Close dialog" @click="open = false">
-                    <v-icon icon="mdi-close" aria-hidden="true" />
-                </button>
-            </div>
             <p class="visitor-modal__eyebrow">A more relevant experience</p>
             <h2 id="visitor-title">How do you work with us?</h2>
             <p class="visitor-modal__intro">
