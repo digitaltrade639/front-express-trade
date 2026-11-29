@@ -161,7 +161,7 @@ useSeoMeta({
           <p class="product-enquiry-kicker">Need a recommendation?</p>
           <h2>Let's plan your project.</h2>
           <p class="product-enquiry-copy">Tell us what you need and our team will help you find the right solution.</p>
-          <EnquiryForm :product-name="product.name" :product-id="product.id" />
+          <EnquiryForm :product-slug="product.slug" />
         </aside>
       </section>
 

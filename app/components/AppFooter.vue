@@ -1,5 +1,25 @@
 <script setup lang="ts">
 import whiteLogoUrl from '~/assets/white-logo.svg'
+import { subscribeNewsletter } from '~/services/api'
+
+const newsletter = reactive({ email: '', consent: false })
+const newsletterLoading = ref(false)
+const newsletterStatus = ref('')
+
+async function submitNewsletter() {
+  newsletterLoading.value = true
+  newsletterStatus.value = ''
+  try {
+    const response = await subscribeNewsletter(newsletter)
+    newsletterStatus.value = response.message
+    newsletter.email = ''
+    newsletter.consent = false
+  } catch {
+    newsletterStatus.value = 'Please try again.'
+  } finally {
+    newsletterLoading.value = false
+  }
+}
 </script>
 
 <template>
@@ -61,12 +81,13 @@ import whiteLogoUrl from '~/assets/white-logo.svg'
         </div>
         <div class="site-footer__newsletter">
           <h2>Newsletter</h2>
-          <form class="site-footer__form" @submit.prevent>
+          <form class="site-footer__form" @submit.prevent="submitNewsletter">
             <label class="sr-only" for="newsletter">Email address</label>
-            <input id="newsletter" type="email" placeholder="Email address" autocomplete="email" required>
-            <button type="submit">Join</button>
+            <input id="newsletter" v-model="newsletter.email" type="email" placeholder="Email address" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" maxlength="254" title="Enter an email address like test@gmail.com." required>
+            <button type="submit" :disabled="newsletterLoading || !newsletter.consent">{{ newsletterLoading ? 'Joining...' : 'Join' }}</button>
           </form>
-          <label class="site-footer__consent"><input type="checkbox" required> <span>I consent to receive updates.</span></label>
+          <label class="site-footer__consent"><input v-model="newsletter.consent" type="checkbox" required> <span>I consent to receive updates.</span></label>
+          <p v-if="newsletterStatus" role="status">{{ newsletterStatus }}</p>
         </div>
       </div>
     </div>

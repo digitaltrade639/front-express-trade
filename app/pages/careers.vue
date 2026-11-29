@@ -2,9 +2,17 @@
 import { submitCareerApplication } from '~/services/api'
 const form = reactive({ name: '', email: '', phone: '', message: '' })
 const file = ref<File | null>(null)
+const resumeInput = ref<HTMLInputElement | null>(null)
 const error = ref('')
 const status = ref('')
 const loading = ref(false)
+
+function updatePhone(event: Event) {
+  const input = event.target as HTMLInputElement
+  const digits = input.value.replace(/\D/g, '').slice(0, 10)
+  input.value = digits
+  form.phone = digits
+}
 
 function validateFile(event: Event) {
   const input = event.target as HTMLInputElement
@@ -25,10 +33,24 @@ function validateFile(event: Event) {
 
 async function submit() {
   if (error.value) return
+  if (!file.value) {
+    error.value = 'Please attach your resume.'
+    return
+  }
   loading.value = true
   try {
-    const response = await submitCareerApplication({ ...form, resumeName: file.value?.name })
+    const body = new FormData()
+    body.append('name', form.name)
+    body.append('email', form.email)
+    body.append('phone', form.phone)
+    body.append('message', form.message)
+    body.append('resume', file.value)
+    const response = await submitCareerApplication(body)
     status.value = response.message
+    Object.assign(form, { name: '', email: '', phone: '', message: '' })
+    file.value = null
+    error.value = ''
+    if (resumeInput.value) resumeInput.value.value = ''
   } catch {
     status.value = 'Please try again.'
   } finally {
@@ -74,11 +96,30 @@ useSeoMeta({ title: 'Careers | Express Tradecom', description: 'Explore career o
         <div class="page-form__row">
           <label class="page-field">
             <span>Email <i>*</i></span>
-            <input v-model="form.email" type="email" autocomplete="email" required>
+            <input
+              v-model="form.email"
+              type="email"
+              autocomplete="email"
+              pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+              maxlength="254"
+              title="Enter an email address like test@gmail.com."
+              required
+            >
           </label>
           <label class="page-field">
             <span>Phone <i>*</i></span>
-            <input v-model="form.phone" type="tel" autocomplete="tel" required>
+            <input
+              :value="form.phone"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel"
+              pattern="[0-9]{10}"
+              minlength="10"
+              maxlength="10"
+              title="Enter exactly 10 digits."
+              @input="updatePhone"
+              required
+            >
           </label>
         </div>
 
@@ -88,9 +129,10 @@ useSeoMeta({ title: 'Careers | Express Tradecom', description: 'Explore career o
         </label>
 
         <div class="page-file-upload">
-          <span class="page-field__label">Resume</span>
+          <span class="page-field__label">Resume <i>*</i></span>
           <input
             id="career-resume"
+            ref="resumeInput"
             class="page-file-upload__input"
             type="file"
             accept=".pdf,.doc,.docx"

@@ -3,6 +3,14 @@ import { submitContactEnquiry } from '~/services/api'
 const form = reactive({ name: '', email: '', phone: '', message: '', website: '' })
 const loading = ref(false)
 const status = ref('')
+
+function updatePhone(event: Event) {
+  const input = event.target as HTMLInputElement
+  const digits = input.value.replace(/\D/g, '').slice(0, 10)
+  input.value = digits
+  form.phone = digits
+}
+
 const branches = [
   {
     name: 'City Head Office',
@@ -45,8 +53,14 @@ async function submit() {
   if (form.website) return
   loading.value = true
   try {
-    const response = await submitContactEnquiry(form)
+    const response = await submitContactEnquiry({
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      message: form.message
+    })
     status.value = response.message
+    Object.assign(form, { name: '', email: '', phone: '', message: '', website: '' })
   } catch {
     status.value = 'Please try again.'
   } finally {
@@ -162,12 +176,31 @@ useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch 
 
           <label class="page-field">
             <span>Email <i>*</i></span>
-            <input v-model="form.email" type="email" autocomplete="email" required>
+            <input
+              v-model="form.email"
+              type="email"
+              autocomplete="email"
+              pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
+              maxlength="254"
+              title="Enter an email address like test@gmail.com."
+              required
+            >
           </label>
 
           <label class="page-field">
             <span>Phone <i>*</i></span>
-            <input v-model="form.phone" type="tel" autocomplete="tel" required>
+            <input
+              :value="form.phone"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel"
+              pattern="[0-9]{10}"
+              minlength="10"
+              maxlength="10"
+              title="Enter exactly 10 digits."
+              @input="updatePhone"
+              required
+            >
           </label>
 
           <label class="page-field">

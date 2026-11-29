@@ -19,19 +19,21 @@ Create `.env`:
 
 ```env
 NUXT_PUBLIC_API_BASE=
+NUXT_PUBLIC_FORMS_API_BASE=https://backend-express-trade.onrender.com
 NUXT_PUBLIC_WHATSAPP_NUMBER=
 NUXT_PUBLIC_GA4_ID=
 NUXT_PUBLIC_CONTACT_EMAIL=hello@expresstradecom.com
 ```
 
 - `NUXT_PUBLIC_API_BASE`: leave empty for mock data. Set to the Django REST base URL to enable live API calls.
+- `NUXT_PUBLIC_FORMS_API_BASE`: base URL for the live careers, contact, product enquiry, and newsletter forms. Defaults to the Express Tradecom API.
 - `NUXT_PUBLIC_WHATSAPP_NUMBER`: international WhatsApp number without `+` or punctuation.
 - `NUXT_PUBLIC_GA4_ID`: GA4 measurement ID. Analytics is loaded only after cookie consent.
 - `NUXT_PUBLIC_CONTACT_EMAIL`: publicly visible contact email.
 
 ## Mock to live API
 
-Mock content is in `app/data/mock.ts`. API-shaped functions are in `app/services/api.ts`. With `NUXT_PUBLIC_API_BASE` set, the service switches to Django REST endpoints.
+Mock content is in `app/data/mock.ts`. API-shaped functions are in `app/services/api.ts`. The four integrated forms use `NUXT_PUBLIC_FORMS_API_BASE`; catalogue data stays on mock data unless `NUXT_PUBLIC_API_BASE` is configured.
 
 For the catalogue, homepage slides, and form API endpoints, request/response
 examples, and field requirements, see [Frontend API Contract](./docs/product-category-api.md).

@@ -1,8 +1,8 @@
 # Frontend API Contract: Catalogue and Forms
 
 This contract describes the API endpoints exposed by `app/services/api.ts`.
-The frontend switches from mock data to these endpoints when
-`NUXT_PUBLIC_API_BASE` is set.
+The four integrated forms use `NUXT_PUBLIC_FORMS_API_BASE`. Catalogue endpoints
+use `NUXT_PUBLIC_API_BASE`.
 
 ## Conventions
 
@@ -24,13 +24,14 @@ The frontend switches from mock data to these endpoints when
 | `GET` | `/categories` | List product categories and their subcategories |
 | `GET` | `/products/` | List/filter/sort products |
 | `GET` | `/products/{slug}/` | Return one product by its unique slug |
-| `POST` | `/enquiries/product/` | Submit a product enquiry |
-| `POST` | `/enquiries/contact/` | Submit a general contact enquiry |
-| `POST` | `/careers/applications/` | Submit a career application |
+| `POST` | `/api/v1/enquiries/product/` | Submit a product enquiry |
+| `POST` | `/api/v1/enquiries/contact/` | Submit a general contact enquiry |
+| `POST` | `/api/v1/careers/apply/` | Submit a career application with resume |
 | `POST` | `/meetings/request/` | Request a meeting (not yet connected to a form) |
-| `POST` | `/newsletter/` | Subscribe to updates (not yet connected to the footer form) |
+| `POST` | `/api/v1/newsletter/subscribe/` | Request a newsletter subscription |
 
-The paths are relative to `NUXT_PUBLIC_API_BASE`.
+Form paths are relative to `NUXT_PUBLIC_FORMS_API_BASE`, which defaults to
+`https://backend-express-trade.onrender.com`.
 
 ## `GET /categories`
 
@@ -186,47 +187,43 @@ Allowed `documents[].type` values are `Datasheet` and `Catalogue`.
 
 ## Form submission endpoints
 
-The current UI sends JSON request bodies. These endpoints should return a JSON
-object containing a user-facing `message`; the frontend displays that message
-after a successful submission.
+The backend wraps successful form responses in a common JSON envelope. The
+frontend displays its user-facing `message`.
 
 ```json
 {
-  "ok": true,
-  "message": "Thank you. We will contact you soon."
+  "status": "success",
+  "message": "Thank you. Your enquiry has been received.",
+  "data": null
 }
 ```
 
-Recommended success status is `201 Created` (or `200 OK`). Return a `4xx` status
-for invalid input and a `5xx` status for server failures. The frontend handles
-non-2xx responses as failed submissions.
+The form endpoints return `201 Created`, except newsletter subscribe, which
+returns `202 Accepted`. The frontend handles non-2xx responses as failed
+submissions.
 
-### `POST /enquiries/product/`
+### `POST /api/v1/enquiries/product/`
 
 Sent from the product detail enquiry form.
 
 ```json
 {
+  "product": "modular-switch-6m",
   "name": "Aarav Sharma",
   "email": "aarav@example.com",
   "phone": "+91 98765 43210",
-  "method": "Call",
-  "dateTime": "2026-12-01T14:30",
-  "message": "Please share availability for a home project.",
-  "website": "",
-  "productName": "Modular Switch - 6M",
-  "productId": "6"
+  "preferred_contact": "call",
+  "callback_at": "2026-12-01T09:00:00.000Z",
+  "message": "Please share availability for a home project."
 }
 ```
 
-- `name`, `email`, `phone`, `productName`, and `productId` are required.
-- `method` is `Call`, `Email`, or `Google Meet`.
-- `dateTime` and `message` may be empty; the date/time is not sent as a
-  normalized timezone-aware value.
-- `website` is a honeypot field. It should normally be empty and must not be
-  stored as customer data.
+- `product` is the product slug; `name`, `email`, and `phone` are required.
+- `preferred_contact` is `call`, `email`, or `google_meet`.
+- `callback_at` is an optional ISO 8601 date-time and must be in the future.
+- `message` is optional.
 
-### `POST /enquiries/contact/`
+### `POST /api/v1/enquiries/contact/`
 
 Sent from the Contact page.
 
@@ -235,37 +232,19 @@ Sent from the Contact page.
   "name": "Aarav Sharma",
   "email": "aarav@example.com",
   "phone": "+91 98765 43210",
-  "message": "I need help choosing products for a project.",
-  "website": ""
+  "message": "I need help choosing products for a project."
 }
 ```
 
-`name`, `email`, `phone`, and `message` are required. `website` is the same
-honeypot field described above; reject or flag non-empty values and do not
-persist them.
+`name`, `email`, and `message` are required. `phone` is optional.
 
-### `POST /careers/applications/`
+### `POST /api/v1/careers/apply/`
 
-Sent from the Careers page.
+Sent from the Careers page as `multipart/form-data`.
 
-```json
-{
-  "name": "Aarav Sharma",
-  "email": "aarav@example.com",
-  "phone": "+91 98765 43210",
-  "message": "I am interested in a sales role.",
-  "resumeName": "aarav-sharma.pdf"
-}
-```
-
-`name`, `email`, and `phone` are required. `message` and `resumeName` may be
-empty.
-
-**Resume upload limitation:** the current frontend sends only `resumeName`; it
-does not upload the selected file bytes. The browser validates PDF/DOC/DOCX
-files up to 5 MB, but the backend cannot store or read the resume from this
-JSON request. To receive resumes, the frontend must be changed to send
-`multipart/form-data` and the API contract updated accordingly.
+The form includes `name`, `email`, `phone`, optional `message`, and the actual
+selected file under `resume`. Name, email, phone, and resume are required.
+Resume files must be PDF, DOC, DOCX, or an image and no larger than 5 MB.
 
 ### `POST /meetings/request/` (contract proposal)
 
@@ -286,10 +265,7 @@ JSON body if this endpoint is implemented:
 This payload is not sent by the current UI; confirm it with the frontend owner
 before implementation.
 
-### `POST /newsletter/` (contract proposal)
-
-The service function exists, but the footer form currently has no submit
-handler. Proposed JSON body once the form is connected:
+### `POST /api/v1/newsletter/subscribe/`
 
 ```json
 {
@@ -298,13 +274,14 @@ handler. Proposed JSON body once the form is connected:
 }
 ```
 
-Do not subscribe when `consent` is false. This body is not sent by the current
-UI; confirm it with the frontend owner before implementation.
+Both fields are required. The footer sends the request only after consent is
+checked. A successful response means a confirmation email has been requested;
+the visitor must follow its link to complete the subscription.
 
 ## Frontend integration checklist
 
-- Set `NUXT_PUBLIC_API_BASE` to the API origin/base URL; do not append an
-  endpoint path to the setting.
+- Set `NUXT_PUBLIC_FORMS_API_BASE` to the backend origin; do not append an
+  endpoint path to the setting. The default is the Express Tradecom API origin.
 - Allow the frontend origin in CORS for local development and deployment.
 - Ensure `category`/`subcategory` slugs match the values returned by
   `/categories`.

@@ -11,6 +11,8 @@ export interface ProductParams {
 }
 
 const useMock = () => !useRuntimeConfig().public.apiBase
+const useMockForms = () => !useRuntimeConfig().public.formsApiBase
+const formsApiBase = () => useRuntimeConfig().public.formsApiBase
 
 export async function getCategories(): Promise<Category[]> {
   if (!useMock()) return $fetch<Category[]>('/categories', { baseURL: useRuntimeConfig().public.apiBase })
@@ -45,11 +47,11 @@ export async function getProductBySlug(slug: string): Promise<Product | null> {
 
 async function mockSubmit(message: string) {
   await new Promise(resolve => setTimeout(resolve, 450))
-  return { ok: true, message }
+  return { status: 'success', message, data: null }
 }
 
-export const submitProductEnquiry = (body: Record<string, unknown>) => useMock() ? mockSubmit('Thank you. Your product enquiry has been received.') : $fetch('/enquiries/product/', { baseURL: useRuntimeConfig().public.apiBase, method: 'POST', body })
-export const submitContactEnquiry = (body: Record<string, unknown>) => useMock() ? mockSubmit('Thank you. We will contact you soon.') : $fetch('/enquiries/contact/', { baseURL: useRuntimeConfig().public.apiBase, method: 'POST', body })
-export const submitCareerApplication = (body: Record<string, unknown>) => useMock() ? mockSubmit('Your application has been submitted.') : $fetch('/careers/applications/', { baseURL: useRuntimeConfig().public.apiBase, method: 'POST', body })
+export const submitProductEnquiry = (body: Record<string, unknown>) => useMockForms() ? mockSubmit('Thank you. Your product enquiry has been received.') : $fetch('/api/v1/enquiries/product/', { baseURL: formsApiBase(), method: 'POST', body })
+export const submitContactEnquiry = (body: Record<string, unknown>) => useMockForms() ? mockSubmit('Thank you. We will contact you soon.') : $fetch('/api/v1/enquiries/contact/', { baseURL: formsApiBase(), method: 'POST', body })
+export const submitCareerApplication = (body: FormData) => useMockForms() ? mockSubmit('Your application has been submitted.') : $fetch('/api/v1/careers/apply/', { baseURL: formsApiBase(), method: 'POST', body })
 export const requestMeeting = (body: Record<string, unknown>) => useMock() ? mockSubmit('Your meeting request is pending confirmation.') : $fetch('/meetings/request/', { baseURL: useRuntimeConfig().public.apiBase, method: 'POST', body })
-export const subscribeNewsletter = (body: Record<string, unknown>) => useMock() ? mockSubmit('You have been subscribed.') : $fetch('/newsletter/', { baseURL: useRuntimeConfig().public.apiBase, method: 'POST', body })
+export const subscribeNewsletter = (body: { email: string; consent: boolean }) => useMockForms() ? mockSubmit('You have been subscribed.') : $fetch('/api/v1/newsletter/subscribe/', { baseURL: formsApiBase(), method: 'POST', body })
