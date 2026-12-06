@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { submitProductEnquiry } from '~/services/api'
+import type { FormResponse } from '~/services/api'
 const props = defineProps<{ productSlug: string }>()
 const loading = ref(false)
 const status = ref('')
+const meetingPoll = useMeetingPoll()
+onMounted(() => meetingPoll.resume())
 const form = reactive({ name: '', email: '', phone: '', method: 'Call', dateTime: '', message: '', website: '' })
 function updatePhone(event: Event) {
   const input = event.target as HTMLInputElement
@@ -25,7 +28,11 @@ async function submit() {
       callback_at: form.method !== 'Email' && form.dateTime ? new Date(form.dateTime).toISOString() : null,
       message: form.message
     })
-    status.value = response.message
+    const result = response as FormResponse
+    status.value = result.message
+    const meeting = result.data?.meeting
+    // Only live Google Meet enquiries (no callback_at) return a `meeting` to poll.
+    if (meeting?.poll_url?.startsWith('/api/v1/meetings/')) meetingPoll.start(meeting)
     Object.assign(form, { name: '', email: '', phone: '', method: 'Call', dateTime: '', message: '', website: '' })
   } catch {
     status.value = 'We could not submit your enquiry. Please try again.'
@@ -45,5 +52,6 @@ async function submit() {
     <label class="text-sm font-medium">Requirement<textarea v-model="form.message" rows="3" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-3"></textarea></label>
     <button type="submit" :disabled="loading" class="rounded-lg bg-brand-red px-5 py-4 font-semibold text-white">{{ loading ? 'Submitting...' : 'Submit Enquiry' }}</button>
     <p v-if="status" role="status" class="text-sm text-brand-dark">{{ status }}</p>
+    <MeetingStatusPanel :state="meetingPoll.state.value" :meet-link="meetingPoll.meetLink.value" :message="meetingPoll.message.value" :wait-seconds="meetingPoll.waitSeconds.value" />
   </form>
 </template>

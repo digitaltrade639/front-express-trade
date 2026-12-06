@@ -1,6 +1,11 @@
 <script setup lang="ts">
-import { submitContactEnquiry } from '~/services/api'
-const form = reactive({ name: '', email: '', phone: '', message: '', website: '' })
+import { submitContactEnquiry, requestInstantMeeting, requestScheduledMeeting } from '~/services/api'
+import type { FormResponse } from '~/services/api'
+const emptyForm = () => ({ name: '', email: '', phone: '', dateTime: '', message: '', website: '' })
+const form = reactive(emptyForm())
+const poll = useMeetingPoll()
+const { visitorType } = useVisitorType()
+onMounted(() => poll.resume())
 const loading = ref(false)
 const status = ref('')
 
@@ -49,23 +54,54 @@ const branches = [
   },
 ]
 
-async function submit() {
-  if (form.website) return
+// '' = closed, 'choose' = instant or schedule?, 'schedule' = pick a date and time
+const meetStep = ref<'' | 'choose' | 'schedule'>('')
+const formEl = ref<HTMLFormElement | null>(null)
+
+function errorMessage(err: unknown) {
+  const e = err as { statusCode?: number; data?: { message?: string; errors?: Record<string, string[]> | null } }
+  const first = e.data?.errors ? Object.values(e.data.errors).flat()[0] : ''
+  return e.statusCode === 429 ? 'Too many requests. Please try again later.' : first || e.data?.message || 'Please try again.'
+}
+
+async function send(action: () => Promise<FormResponse>) {
   loading.value = true
+  status.value = ''
   try {
-    const response = await submitContactEnquiry({
-      name: form.name,
-      email: form.email,
-      phone: form.phone,
-      message: form.message
-    })
+    const response = await action()
     status.value = response.message
-    Object.assign(form, { name: '', email: '', phone: '', message: '', website: '' })
-  } catch {
-    status.value = 'Please try again.'
+    // Only an instant request returns a `meeting` to poll for the Meet link.
+    if (response.data?.meeting) poll.start(response.data.meeting)
+    Object.assign(form, emptyForm())
+    meetStep.value = ''
+  } catch (err: unknown) {
+    status.value = errorMessage(err)
   } finally {
     loading.value = false
   }
+}
+
+const basePayload = () => ({ name: form.name, email: form.email, phone: form.phone, message: form.message })
+const meetPayload = () => ({ ...basePayload(), ...(visitorType.value ? { visitor_type: visitorType.value } : {}) })
+
+// "Send enquiry" button -> contact enquiry (email to the team)
+function submit() {
+  if (form.website) return
+  return send(() => submitContactEnquiry(basePayload()) as Promise<FormResponse>)
+}
+
+// "Request a Google Meet" button -> ask instant or scheduled first
+function openMeet() {
+  if (!formEl.value?.reportValidity()) return // name, email, phone must be valid
+  meetStep.value = meetStep.value ? '' : 'choose'
+}
+function meetInstant() {
+  if (form.website) return
+  return send(() => requestInstantMeeting(meetPayload()) as Promise<FormResponse>)
+}
+function meetScheduled() {
+  if (form.website || !form.dateTime) { status.value = 'Please pick a date and time.'; return }
+  return send(() => requestScheduledMeeting({ ...meetPayload(), preferred_at: new Date(form.dateTime).toISOString() }) as Promise<FormResponse>)
 }
 
 function getBranchDirectionsUrl(query: string) {
@@ -166,7 +202,7 @@ useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch 
           </div>
         </div>
 
-        <form class="page-form__fields" @submit.prevent="submit">
+        <form ref="formEl" class="page-form__fields" @submit.prevent="submit">
           <input v-model="form.website" class="page-form__honeypot" tabindex="-1" aria-hidden="true" autocomplete="off">
 
           <label class="page-field">
@@ -204,22 +240,40 @@ useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch 
           </label>
 
           <label class="page-field">
-            <span>How can we help? <i>*</i></span>
-            <textarea v-model="form.message" rows="4" placeholder="Tell us about your product or project requirement" required></textarea>
+            <span>How can we help?</span>
+            <textarea v-model="form.message" rows="4" maxlength="2000" placeholder="Tell us about your product or project requirement"></textarea>
           </label>
 
           <button :disabled="loading" class="info-button page-form__submit">
             {{ loading ? 'Sending...' : 'Send enquiry' }}
             <v-icon :icon="loading ? 'mdi-loading' : 'mdi-arrow-right'" />
           </button>
+          <button type="button" class="contact-form__meet" :disabled="loading || poll.state.value === 'waiting'" :aria-expanded="!!meetStep" @click="openMeet">
+            <v-icon icon="mdi-video-outline" />
+            Request a Google Meet
+            <v-icon :icon="meetStep ? 'mdi-chevron-up' : 'mdi-chevron-down'" />
+          </button>
+
+          <div v-if="meetStep" class="meet-choice" role="group" aria-label="Meeting type">
+            <template v-if="meetStep === 'choose'">
+              <p><strong>How would you like to meet?</strong></p>
+              <button type="button" class="contact-form__meet" :disabled="loading" @click="meetInstant">Instant meeting (join now)</button>
+              <button type="button" class="contact-form__meet" :disabled="loading" @click="meetStep = 'schedule'">Schedule for later</button>
+            </template>
+            <template v-else>
+              <label class="page-field">
+                <span>Preferred date and time <i>*</i></span>
+                <input v-model="form.dateTime" type="datetime-local">
+              </label>
+              <button type="button" class="contact-form__meet" :disabled="loading" @click="meetScheduled">Confirm scheduled meeting</button>
+              <button type="button" class="contact-form__meet" :disabled="loading" @click="meetStep = 'choose'">Back</button>
+            </template>
+          </div>
+
           <p v-if="status" role="status" class="page-form__status">{{ status }}</p>
+          <MeetingStatusPanel :state="poll.state.value" :meet-link="poll.meetLink.value" :message="poll.message.value" :wait-seconds="poll.waitSeconds.value" />
         </form>
 
-        <a class="contact-form__meet" href="mailto:digital@etplraipur.in?subject=Google%20Meet%20request">
-          <v-icon icon="mdi-video-outline" />
-          Request a Google Meet
-          <v-icon icon="mdi-arrow-top-right" />
-        </a>
       </div>
     </section>
 

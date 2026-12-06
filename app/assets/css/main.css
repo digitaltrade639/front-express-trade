@@ -3192,6 +3192,9 @@ select {
     margin-bottom: 21px;
 }
 .contact-form__meet {
+    width: 100%;
+    background: #fff;
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
