@@ -1,17 +1,17 @@
 <script setup lang="ts">
 import type { VisitorType } from "~/types";
 const consent = useCookie<boolean>("express_cookie_consent");
-const stored = useCookie<VisitorType | "">("express_visitor_type");
+const stored = useCookie<VisitorType | "">("express_visitor_type", { maxAge: 60 * 60 * 24 }); // forgotten after 24 hours
 const open = ref(false);
 onMounted(() => {
     open.value = !!consent.value && !stored.value;
 });
 const types: { type: VisitorType; description: string; icon: string }[] = [
-    { type: "Customer", description: "For home and personal projects", icon: "mdi-home-outline" },
-    { type: "Retailer", description: "For your shop or showroom", icon: "mdi-storefront-outline" },
-    { type: "Trader", description: "For trade and product sourcing", icon: "mdi-handshake-outline" },
-    { type: "Distributor", description: "For supply and partnerships", icon: "mdi-truck-outline" },
-    { type: "Premium Retailer", description: "For premium brand collections", icon: "mdi-star-outline" },
+    { type: "customer", description: "For home and personal projects", icon: "mdi-home-outline" },
+    { type: "retailer", description: "For your shop or showroom", icon: "mdi-storefront-outline" },
+    { type: "trader", description: "For trade and product sourcing", icon: "mdi-handshake-outline" },
+    { type: "distributor", description: "For supply and partnerships", icon: "mdi-truck-outline" },
+    { type: "premium_retailer", description: "For premium brand collections", icon: "mdi-star-outline" },
 ];
 function choose(type: VisitorType) {
     stored.value = type;
@@ -42,7 +42,7 @@ function choose(type: VisitorType) {
                 >
                     <span class="visitor-option__icon"><v-icon :icon="option.icon" aria-hidden="true" /></span>
                     <span class="visitor-option__copy">
-                        <strong>{{ option.type }}</strong>
+                        <strong>{{ visitorTypeLabels[option.type] }}</strong>
                         <small>{{ option.description }}</small>
                     </span>
                     <v-icon class="visitor-option__arrow" icon="mdi-arrow-right" aria-hidden="true" />

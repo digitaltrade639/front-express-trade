@@ -1,4 +1,5 @@
-export type VisitorType = 'Customer' | 'Retailer' | 'Trader' | 'Distributor' | 'Premium Retailer'
+// Values are what the backend expects in `visitor_type`.
+export type VisitorType = 'customer' | 'retailer' | 'trader' | 'distributor' | 'premium_retailer'
 
 export interface Category {
   id: string
