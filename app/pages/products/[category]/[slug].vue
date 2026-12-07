@@ -88,9 +88,9 @@ useSeoMeta({
     <div class="catalogue-view__bar">
       <div class="catalogue-view__inner">
         <nav class="catalogue-view__crumbs" aria-label="Breadcrumb">
-          <NuxtLink to="/">Home</NuxtLink>
+          <NuxtLink :to="sitePath('/')">Home</NuxtLink>
           <v-icon icon="mdi-chevron-right" aria-hidden="true" />
-          <NuxtLink :to="`/products/${route.params.category}`">{{ product.category }}</NuxtLink>
+          <NuxtLink :to="sitePath(`/products/${route.params.category}`)">{{ product.category }}</NuxtLink>
           <v-icon icon="mdi-chevron-right" aria-hidden="true" />
           <span>{{ product.name }}</span>
           

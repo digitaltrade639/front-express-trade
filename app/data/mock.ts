@@ -1,4 +1,4 @@
-import type { Category, HeroSlide, Product } from '~/types'
+import type { Category, HeroSlide, Product, Testimonial } from '~/types'
 
 export const heroSlides: HeroSlide[] = [
   { id: 'express', enabled: true, eyebrow: 'Express Tradecom', headline: 'Modern Solutions for', highlightedText: 'Brighter Spaces.', copy: 'Explore lighting, ceiling fans, home automation and electrical products for homes and workplaces.', ctaLabel: 'Explore Products', destination: '/products', image: '/images/home/hero-1-express.png', alt: 'Modern living room with ring pendant lights', mobileImagePosition: 'right center' },
@@ -74,4 +74,14 @@ export const products: Product[] = [
     specs: { Brand: 'Express', Category: 'Electrical Products', Application: 'Residential / Commercial', 'Mounting Type': 'Wall mounted', Material: 'Electrical grade polymer', Finish: 'White' },
     variants: [{ name: 'Module', value: '6M' }], documents: [], createdAt: '2026-02-18'
   }
+]
+
+// Placeholder testimonials, hard-coded until real ones are available. Replace the text and names here.
+export const testimonials: Testimonial[] = [
+  { id: '1', author: 'Rajesh Sharma', designation: 'Owner', company: 'Sharma Electricals, Raipur', text: 'We have been sourcing switches and lighting from Express Tradecom for years. The range is wide, the quality is dependable and deliveries are always on time.' },
+  { id: '2', author: 'Priya Verma', designation: 'Interior Designer', company: 'Verma Design Studio', text: 'Their decorative lighting collection made it easy to find the right fit for my clients. The team understands project needs and responds quickly.' },
+  { id: '3', author: 'Amit Agrawal', designation: 'Contractor', company: 'Agrawal Projects', text: 'For large site orders, Express Tradecom has been a reliable partner. Good pricing, genuine products and helpful support whenever we need it.' },
+  { id: '4', author: 'Neha Singh', designation: 'Homeowner', company: 'Bhilai', text: 'I upgraded my home with ceiling fans and smart controls from here. The staff guided me well and the installation advice was very useful.' },
+  { id: '5', author: 'Sandeep Jain', designation: 'Retailer', company: 'Jain Hardware & Electricals', text: 'Stocking their products has been good for my business. Customers trust the brands and the after-sales support is quick and honest.' },
+  { id: '6', author: 'Kavita Patel', designation: 'Architect', company: 'Patel & Associates', text: 'Clear catalogues, genuine specifications and a team that follows up. It makes specifying electrical and lighting products much simpler.' }
 ]

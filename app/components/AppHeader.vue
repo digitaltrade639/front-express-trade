@@ -4,8 +4,9 @@ import { getSiteSettings } from '~/services/api'
 
 const route = useRoute()
 const { data: settings } = useAsyncData('site-settings', getSiteSettings)
-// On the Ambiance page the same button takes visitors back to the main website.
+// Inside /ambiance the same button takes visitors back to the main website.
 const inAmbiance = computed(() => route.path === '/ambiance' || route.path.startsWith('/ambiance/'))
+const p = (path: string) => inAmbiance.value ? (path === '/' ? '/ambiance' : `/ambiance${path}`) : path
 const switcher = computed(() => inAmbiance.value
   ? { to: '/', label: 'Express', hover: 'Go back', icon: 'mdi-arrow-left', cls: 'site-switch--home' }
   : { to: settings.value?.ambianceUrl || '/ambiance', label: 'Ambiance', hover: 'Explore', icon: 'mdi-lightbulb-on-outline', cls: '' })
@@ -24,7 +25,7 @@ function runSearch() {
   if (!q) return
   searchOpen.value = false
   menuOpen.value = false
-  navigateTo({ path: '/products', query: { q } })
+  navigateTo({ path: p('/products'), query: { q } })
 }
 </script>
 
@@ -36,12 +37,14 @@ function runSearch() {
       </NuxtLink>
       
       <nav class="site-nav" aria-label="Primary navigation">
-        <NuxtLink to="/products">Products</NuxtLink>
-        <NuxtLink to="/categories">Categories</NuxtLink>
-        <NuxtLink to="/brands">Brands</NuxtLink>
-        <NuxtLink to="/about">About Us</NuxtLink>
-        <NuxtLink to="/careers">Careers</NuxtLink>
-        <NuxtLink to="/contact">Contact</NuxtLink>
+        <NuxtLink :to="p('/products')">Products</NuxtLink>
+        <NuxtLink :to="p('/categories')">Categories</NuxtLink>
+        <NuxtLink :to="p('/brands')">Brands</NuxtLink>
+        <template v-if="!inAmbiance">
+          <NuxtLink to="/about">About Us</NuxtLink>
+          <NuxtLink to="/careers">Careers</NuxtLink>
+          <NuxtLink to="/contact">Contact</NuxtLink>
+        </template>
       </nav>
 
       <div class="site-header__actions">
@@ -65,12 +68,14 @@ function runSearch() {
         <input v-model="query" type="search" placeholder="Search products..." aria-label="Search products">
         <button type="submit" aria-label="Search"><v-icon icon="mdi-magnify" /></button>
       </form>
-      <NuxtLink to="/products" @click="menuOpen=false">Products</NuxtLink>
-      <NuxtLink to="/categories" @click="menuOpen=false">Categories</NuxtLink>
-      <NuxtLink to="/brands" @click="menuOpen=false">Brands</NuxtLink>
-      <NuxtLink to="/about" @click="menuOpen=false">About Us</NuxtLink>
-      <NuxtLink to="/careers" @click="menuOpen=false">Careers</NuxtLink>
-      <NuxtLink to="/contact" @click="menuOpen=false">Contact</NuxtLink>
+      <NuxtLink :to="p('/products')" @click="menuOpen=false">Products</NuxtLink>
+      <NuxtLink :to="p('/categories')" @click="menuOpen=false">Categories</NuxtLink>
+      <NuxtLink :to="p('/brands')" @click="menuOpen=false">Brands</NuxtLink>
+      <template v-if="!inAmbiance">
+        <NuxtLink to="/about" @click="menuOpen=false">About Us</NuxtLink>
+        <NuxtLink to="/careers" @click="menuOpen=false">Careers</NuxtLink>
+        <NuxtLink to="/contact" @click="menuOpen=false">Contact</NuxtLink>
+      </template>
       <ExternalLink :to="switcher.to" class="site-switch site-switch--mobile" :class="switcher.cls" @click="menuOpen=false">
         <span class="site-switch__logo"><v-icon :icon="switcher.icon" aria-hidden="true" /></span>
         <span class="site-switch__text"><span>{{ inAmbiance ? 'Back to Express Tradecom' : 'Explore Ambiance' }}</span></span>
@@ -78,9 +83,15 @@ function runSearch() {
     </nav>
   </header>
   <nav class="mobile-tabs" aria-label="Quick navigation">
-    <NuxtLink to="/"><v-icon icon="mdi-home" /><span>Home</span></NuxtLink>
-    <NuxtLink to="/products"><v-icon icon="mdi-view-grid-outline" /><span>Products</span></NuxtLink>
-    <NuxtLink to="/contact"><v-icon icon="mdi-email-outline" /><span>Enquiry</span></NuxtLink>
-    <NuxtLink to="/contact"><v-icon icon="mdi-phone-outline" /><span>Contact</span></NuxtLink>
+    <NuxtLink :to="p('/')"><v-icon icon="mdi-home" /><span>Home</span></NuxtLink>
+    <NuxtLink :to="p('/products')"><v-icon icon="mdi-view-grid-outline" /><span>Products</span></NuxtLink>
+    <template v-if="inAmbiance">
+      <NuxtLink :to="p('/brands')"><v-icon icon="mdi-tag-outline" /><span>Brands</span></NuxtLink>
+      <NuxtLink :to="p('/categories')"><v-icon icon="mdi-shape-outline" /><span>Categories</span></NuxtLink>
+    </template>
+    <template v-else>
+      <NuxtLink to="/contact"><v-icon icon="mdi-email-outline" /><span>Enquiry</span></NuxtLink>
+      <NuxtLink to="/contact"><v-icon icon="mdi-phone-outline" /><span>Contact</span></NuxtLink>
+    </template>
   </nav>
 </template>

@@ -3,14 +3,15 @@ import { getBrandBySlug, getProducts } from '~/services/api'
 
 const route = useRoute()
 const slug = route.params.slug as string
+const ambiance = inAmbiancePath()
 const page = ref(Number(route.query.page) || 1)
 
 const { data: brand } = await useAsyncData(`brand-${slug}`, () => getBrandBySlug(slug))
 if (!brand.value) throw createError({ statusCode: 404, statusMessage: 'Brand not found', fatal: true })
 
 const { data: result, status } = await useAsyncData(
-  `brand-products-${slug}`,
-  () => getProducts({ brand: slug, sort: 'newest', page: page.value }),
+  `brand-products-${ambiance}-${slug}`,
+  () => getProducts({ ambiance, brand: slug, sort: 'newest', page: page.value }),
   { watch: [page] }
 )
 const loading = computed(() => status.value === 'pending')
@@ -32,8 +33,8 @@ useSeoMeta({
   <div class="catalogue-page">
     <div class="container-site">
       <nav style="margin-top:-20px" class="catalogue-breadcrumb" aria-label="Breadcrumb">
-        <NuxtLink to="/">Home</NuxtLink><v-icon icon="mdi-chevron-right" aria-hidden="true" />
-        <NuxtLink to="/brands">Brands</NuxtLink><v-icon icon="mdi-chevron-right" aria-hidden="true" />
+        <NuxtLink :to="sitePath('/')">Home</NuxtLink><v-icon icon="mdi-chevron-right" aria-hidden="true" />
+        <NuxtLink :to="sitePath('/brands')">Brands</NuxtLink><v-icon icon="mdi-chevron-right" aria-hidden="true" />
         <span>{{ brand?.name }}</span>
       </nav>
 
@@ -55,7 +56,7 @@ useSeoMeta({
       <div v-else class="brand-empty">
         <h2>No products yet</h2>
         <p>We are adding {{ brand?.name }} products soon.</p>
-        <NuxtLink to="/products">Browse all products</NuxtLink>
+        <NuxtLink :to="sitePath('/products')">Browse all products</NuxtLink>
       </div>
 
       <nav v-if="result && (result.hasPrev || result.hasNext)" class="brand-pager" aria-label="Pagination">

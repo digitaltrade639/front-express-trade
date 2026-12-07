@@ -4,7 +4,7 @@ defineProps<{ category: Category }>()
 </script>
 
 <template>
-  <NuxtLink :to="`/products/${category.slug}`" class="home-category">
+  <NuxtLink :to="sitePath(`/products/${category.slug}`)" class="home-category">
     <div class="home-category__image">
       <img :src="category.image" :alt="category.name" loading="lazy">
     </div>

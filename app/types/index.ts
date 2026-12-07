@@ -93,3 +93,11 @@ export interface Brand {
   logo: string
   description: string
 }
+
+export interface Testimonial {
+  id: string
+  author: string
+  company: string
+  designation: string
+  text: string
+}

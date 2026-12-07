@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { getBrands } from '~/services/api'
 
-const { data: brands } = await useAsyncData('brands', getBrands)
+const ambiance = inAmbiancePath()
+const { data: brands } = await useAsyncData(`brands-${ambiance}`, () => getBrands(ambiance))
 
 useSeoMeta({ title: 'Brands | Express Tradecom', description: 'Explore the trusted brands we supply at Express Tradecom.' })
 </script>
@@ -9,7 +10,7 @@ useSeoMeta({ title: 'Brands | Express Tradecom', description: 'Explore the trust
 <template>
   <div class="catalogue-page">
     <div class="container-site">
-      <nav style="margin-top:-20px" class="catalogue-breadcrumb" aria-label="Breadcrumb"><NuxtLink to="/">Home</NuxtLink><v-icon icon="mdi-chevron-right" aria-hidden="true" /><span>Brands</span></nav>
+      <nav style="margin-top:-20px" class="catalogue-breadcrumb" aria-label="Breadcrumb"><NuxtLink :to="sitePath('/')">Home</NuxtLink><v-icon icon="mdi-chevron-right" aria-hidden="true" /><span>Brands</span></nav>
 
       <header class="catalogue-heading" style="margin-top:-15px">
         <div>
@@ -21,7 +22,7 @@ useSeoMeta({ title: 'Brands | Express Tradecom', description: 'Explore the trust
       </header>
 
       <div v-if="brands?.length" class="brands-grid">
-        <NuxtLink v-for="brand in brands" :key="brand.id" :to="`/brands/${brand.slug}`" class="brand-card">
+        <NuxtLink v-for="brand in brands" :key="brand.id" :to="sitePath(`/brands/${brand.slug}`)" class="brand-card">
           <span class="brand-card__logo">
             <img v-if="brand.logo" :src="brand.logo" :alt="brand.name" loading="lazy">
             <strong v-else>{{ brand.name.charAt(0) }}</strong>

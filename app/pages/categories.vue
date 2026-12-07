@@ -1,14 +1,15 @@
 <script setup lang="ts">
 import { getCategories } from '~/services/api'
 
-const { data: categories } = await useAsyncData('all-categories', getCategories)
+const ambiance = inAmbiancePath()
+const { data: categories } = await useAsyncData(`all-categories-${ambiance}`, () => getCategories(ambiance))
 useSeoMeta({ title: 'All Categories | Express Tradecom', description: 'Browse every product category from Express Tradecom.' })
 </script>
 
 <template>
   <div class="catalogue-page">
     <div class="container-site">
-      <nav style="margin-top:-20px" class="catalogue-breadcrumb" aria-label="Breadcrumb"><NuxtLink to="/">Home</NuxtLink><v-icon icon="mdi-chevron-right" aria-hidden="true" /><span>Categories</span></nav>
+      <nav style="margin-top:-20px" class="catalogue-breadcrumb" aria-label="Breadcrumb"><NuxtLink :to="sitePath('/')">Home</NuxtLink><v-icon icon="mdi-chevron-right" aria-hidden="true" /><span>Categories</span></nav>
 
       <header class="catalogue-heading" style="margin-top:-15px">
         <div>
@@ -20,12 +21,12 @@ useSeoMeta({ title: 'All Categories | Express Tradecom', description: 'Browse ev
 
     <section class="categories-page__grid">
       <article v-for="category in categories" :key="category.id" class="category-tile">
-        <NuxtLink :to="`/products/${category.slug}`" class="category-tile__main">
+        <NuxtLink :to="sitePath(`/products/${category.slug}`)" class="category-tile__main">
           <img :src="category.image" :alt="category.name" loading="lazy">
           <span>{{ category.name }} <v-icon icon="mdi-arrow-top-right" /></span>
         </NuxtLink>
         <div v-if="category.subcategories?.length" class="category-tile__subs">
-          <NuxtLink v-for="sub in category.subcategories" :key="sub.id" :to="`/products/${sub.slug}`">{{ sub.name }}</NuxtLink>
+          <NuxtLink v-for="sub in category.subcategories" :key="sub.id" :to="sitePath(`/products/${sub.slug}`)">{{ sub.name }}</NuxtLink>
         </div>
       </article>
       <p v-if="!categories?.length" class="jobs-empty">Categories will appear here soon.</p>

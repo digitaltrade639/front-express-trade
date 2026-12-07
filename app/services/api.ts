@@ -1,5 +1,5 @@
-import { categories, heroSlides, products } from '~/data/mock'
-import type { Brand, Category, HeroSlide, Job, PdfMatch, Product, ProductDocument, SpecGroup } from '~/types'
+import { categories, heroSlides, products, testimonials as mockTestimonials } from '~/data/mock'
+import type { Brand, Category, Testimonial, HeroSlide, Job, PdfMatch, Product, ProductDocument, SpecGroup } from '~/types'
 
 export interface ProductParams {
   search?: string
@@ -10,6 +10,7 @@ export interface ProductParams {
   finish?: string
   sort?: 'name' | 'newest'
   page?: number
+  ambiance?: boolean // true -> only Ambiance products (`is_ambiance=true`); false/omitted -> no filter
 }
 
 const useMockForms = () => !useRuntimeConfig().public.formsApiBase
@@ -17,14 +18,15 @@ const formsApiBase = () => useRuntimeConfig().public.formsApiBase
 const PLACEHOLDER = '/images/placeholder.svg'
 
 // Every success response is { status, message, data }.
-const apiGet = async <T>(path: string, params?: Record<string, unknown>) =>
-  (await $fetch<{ data: T }>(`/api/v1${path}`, { baseURL: formsApiBase(), params })).data
+// `base` lets a function that awaits first keep using the runtime config it read before the Nuxt context was lost.
+const apiGet = async <T>(path: string, params?: Record<string, unknown>, base: string = formsApiBase()) =>
+  (await $fetch<{ data: T }>(`/api/v1${path}`, { baseURL: base, params })).data
 
 interface SubcategoryDto { id: number; name: string; slug: string; image?: string | null }
 interface CategoryDto extends SubcategoryDto { children?: SubcategoryDto[] }
 interface ProductListDto {
   id: number; name: string; slug: string; short_description?: string
-  category: string; category_slug: string; brand?: string; brand_slug?: string; is_ambiance: boolean; is_featured: boolean; primary_image: string | null
+  category: string; category_slug: string; sub_category_slug?: string | null; brand?: string; brand_slug?: string; is_ambiance: boolean; is_featured: boolean; primary_image: string | null
   pdf_match?: { document_title?: string; snippet?: string } | null
 }
 interface ProductDetailDto extends ProductListDto {
@@ -103,18 +105,45 @@ const toProductDetail = (p: ProductDetailDto): Product => {
   }
 }
 
-export async function getCategories(): Promise<Category[]> {
-  if (useMockForms()) return categories
-  return (await apiGet<CategoryDto[]>('/categories/')).map(toCategory)
+// Categories and brands have no is_ambiance filter on the API, so in Ambiance mode they are narrowed
+// to the ones that have at least one Ambiance product.
+async function ambianceSlugs() {
+  const base = formsApiBase()
+  const found = { categories: new Set<string>(), subcategories: new Set<string>(), brands: new Set<string>() }
+  for (let page = 1; page <= 20; page++) {
+    const data = await apiGet<Paginated<ProductListDto>>('/products/', { is_ambiance: true, page }, base)
+    for (const p of data.results) {
+      found.categories.add(p.category_slug)
+      if (p.sub_category_slug) found.subcategories.add(p.sub_category_slug)
+      if (p.brand_slug) found.brands.add(p.brand_slug)
+    }
+    if (!data.next) break
+  }
+  return found
+}
+
+export async function getCategories(ambiance = false): Promise<Category[]> {
+  if (useMockForms()) {
+    return ambiance ? categories.filter(c => products.some(p => p.isAmbiance && p.categorySlug === c.slug)) : categories
+  }
+  const [raw, found] = await Promise.all([apiGet<CategoryDto[]>('/categories/'), ambiance ? ambianceSlugs() : null])
+  const list = raw.map(toCategory)
+  if (!found) return list
+  return list
+    .map(c => ({ ...c, subcategories: c.subcategories?.filter(sc => found.subcategories.has(sc.slug)) }))
+    .filter(c => found.categories.has(c.slug) || c.subcategories?.length)
 }
 
 interface BrandDto { id: number; name: string; slug: string; logo?: string | null; description?: string }
 const toBrand = (b: BrandDto): Brand => ({ id: String(b.id), name: b.name, slug: b.slug, logo: b.logo || '', description: b.description ?? '' })
 
 // GET /api/v1/brands/ and /brands/{slug}/ (no mock: with no API configured there are no brands).
-export async function getBrands(): Promise<Brand[]> {
+export async function getBrands(ambiance = false): Promise<Brand[]> {
   if (useMockForms()) return []
-  return (await apiGet<BrandDto[]>('/brands/')).map(toBrand)
+  const [raw, found] = await Promise.all([apiGet<BrandDto[]>('/brands/'), ambiance ? ambianceSlugs() : null])
+  const list = raw.map(toBrand)
+  if (!found) return list
+  return list.filter(b => found.brands.has(b.slug))
 }
 
 export async function getBrandBySlug(slug: string): Promise<Brand | null> {
@@ -125,6 +154,12 @@ export async function getBrandBySlug(slug: string): Promise<Brand | null> {
     if ((err as { statusCode?: number }).statusCode === 404) return null
     throw err
   }
+}
+
+// Testimonials are hard-coded in ~/data/mock for now. To use the API instead, fetch GET /api/v1/testimonials/
+// (fields: id, author, company, designation, text). Testimonials have no photos, so the UI uses initials.
+export async function getTestimonials(): Promise<Testimonial[]> {
+  return mockTestimonials
 }
 
 interface BannerDto {
@@ -164,7 +199,9 @@ const toSlide = (b: BannerDto): HeroSlide => ({
 })
 
 // GET /api/v1/banners/ -> { status, message, data: Banner[] }. Falls back to the built-in slides if the API is empty or down.
-export async function getHeroSlides(): Promise<HeroSlide[]> {
+export async function getHeroSlides(ambiance = false): Promise<HeroSlide[]> {
+  // The Ambiance home has its own hero; the banners API has no per-vertical filter.
+  if (ambiance) return heroSlides.filter(s => s.id === 'ambiance').map(s => ({ ...s, destination: '/ambiance/products' }))
   if (useMockForms()) return heroSlides
   try {
     const data = await apiGet<BannerDto[]>('/banners/')
@@ -177,8 +214,9 @@ export async function getHeroSlides(): Promise<HeroSlide[]> {
 interface Paginated<T> { count: number; next?: string | null; previous?: string | null; results: T[] }
 
 export async function getProducts(params: ProductParams = {}): Promise<{ items: Product[]; total: number; hasNext: boolean; hasPrev: boolean }> {
+  const ambiance = !!params.ambiance
   if (useMockForms()) {
-    let items = [...products]
+    let items = ambiance ? products.filter(p => p.isAmbiance) : [...products]
     if (params.brand) items = items.filter(p => p.brand.toLowerCase().replaceAll(' ', '-') === params.brand)
     if (params.category) items = items.filter(p => p.category.toLowerCase().replaceAll(' ', '-') === params.category)
     if (params.application) items = items.filter(p => p.application.includes(params.application!))
@@ -192,6 +230,7 @@ export async function getProducts(params: ProductParams = {}): Promise<{ items: 
   const data = await apiGet<Paginated<ProductListDto>>('/products/', {
     category: params.subcategory || params.category || undefined,
     brand: params.brand || undefined,
+    is_ambiance: ambiance || undefined,
     search: params.search || undefined,
     ordering: params.sort === 'name' ? 'name' : params.sort === 'newest' ? '-created_at' : undefined,
     page: params.page
@@ -199,9 +238,15 @@ export async function getProducts(params: ProductParams = {}): Promise<{ items: 
   return { items: data.results.map(toProduct), total: data.count, hasNext: !!data.next, hasPrev: !!data.previous }
 }
 
-export async function getFeaturedProducts(): Promise<Product[]> {
-  if (useMockForms()) return (await getProducts()).items.slice(0, 6)
-  const data = await apiGet<Paginated<ProductListDto>>('/products/', { featured: true })
+export async function getFeaturedProducts(ambiance = false): Promise<Product[]> {
+  if (useMockForms()) return (await getProducts({ ambiance })).items.slice(0, 6)
+  const base = formsApiBase()
+  const data = await apiGet<Paginated<ProductListDto>>('/products/', { featured: true, is_ambiance: ambiance || undefined }, base)
+  // Nothing marked featured yet: show the latest products instead (Ambiance only on the Ambiance home).
+  if (!data.results.length) {
+    const latest = await apiGet<Paginated<ProductListDto>>('/products/', { is_ambiance: ambiance || undefined, ordering: '-created_at' }, base)
+    return latest.results.slice(0, 6).map(toProduct)
+  }
   return data.results.slice(0, 6).map(toProduct)
 }
 

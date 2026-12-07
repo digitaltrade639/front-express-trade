@@ -17,6 +17,19 @@ export default defineNuxtConfig({
     'vuetify-nuxt-module'
   ],
   css: ['~/assets/css/main.css'],
+  hooks: {
+    // Serve the home, products, categories and brands pages again under /ambiance (e.g. /ambiance, /ambiance/products).
+    'pages:extend'(pages) {
+      const copy = (page: any, root: boolean): any => ({
+        ...page,
+        name: page.name ? `ambiance-${page.name}` : page.name,
+        path: root ? `/ambiance${page.path === '/' ? '' : page.path}` : page.path,
+        children: page.children?.map((child: any) => copy(child, false))
+      })
+      const shared = pages.filter(page => page.path === '/' || /^\/(products|categories|brands)(\/|$)/.test(page.path))
+      pages.push(...shared.map(page => copy(page, true)))
+    }
+  },
   runtimeConfig: {
     public: {
       apiBase: '',

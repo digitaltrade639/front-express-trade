@@ -3,7 +3,8 @@ import { getCategories, getProducts } from '~/services/api'
 
 const route = useRoute()
 const router = useRouter()
-const { data: categories } = await useAsyncData('categories', getCategories)
+const ambiance = inAmbiancePath()
+const { data: categories } = await useAsyncData(`categories-${ambiance}`, () => getCategories(ambiance))
 
 const sortOptions = [{ value: 'newest', label: 'Newest' }, { value: 'name', label: 'Name, A–Z' }]
 const sort = ref((route.query.sort as 'name' | 'newest') || 'newest')
@@ -13,8 +14,8 @@ const query = ref(search.value) // debounced copy that actually hits the API
 const page = ref(Number(route.query.page) || 1)
 
 const { data: result, status } = await useAsyncData(
-  'products-list',
-  () => getProducts({ sort: sort.value, category: category.value, search: query.value, page: page.value }),
+  `products-list-${ambiance}`,
+  () => getProducts({ ambiance, sort: sort.value, category: category.value, search: query.value, page: page.value }),
   { watch: [sort, category, query, page] }
 )
 const loading = computed(() => status.value === 'pending')
@@ -54,7 +55,7 @@ useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electric
 <template>
   <div class="catalogue-page">
     <div class="container-site">
-      <nav style="margin-top:-20px" class="catalogue-breadcrumb" aria-label="Breadcrumb"><NuxtLink to="/">Home</NuxtLink><v-icon icon="mdi-chevron-right" aria-hidden="true" /><span>Products</span></nav>
+      <nav style="margin-top:-20px" class="catalogue-breadcrumb" aria-label="Breadcrumb"><NuxtLink :to="sitePath('/')">Home</NuxtLink><v-icon icon="mdi-chevron-right" aria-hidden="true" /><span>Products</span></nav>
 
       <header class="catalogue-heading" style="margin-top:-15px">
         <div>
