@@ -1,5 +1,14 @@
 <script setup lang="ts">
 import logoUrl from '~/assets/logo.svg'
+import { getSiteSettings } from '~/services/api'
+
+const route = useRoute()
+const { data: settings } = useAsyncData('site-settings', getSiteSettings)
+// On the Ambiance page the same button takes visitors back to the main website.
+const inAmbiance = computed(() => route.path === '/ambiance' || route.path.startsWith('/ambiance/'))
+const switcher = computed(() => inAmbiance.value
+  ? { to: '/', label: 'Express', hover: 'Go back', icon: 'mdi-arrow-left', cls: 'site-switch--home' }
+  : { to: settings.value?.ambianceUrl || '/ambiance', label: 'Ambiance', hover: 'Explore', icon: 'mdi-lightbulb-on-outline', cls: '' })
 
 const menuOpen = ref(false)
 const searchOpen = ref(false)
@@ -41,6 +50,10 @@ function runSearch() {
           <button v-if="searchOpen && query" type="submit" class="site-search" aria-label="Search"><v-icon icon="mdi-arrow-right" /></button>
           <button v-else type="button" class="site-search" aria-label="Search products" :aria-expanded="searchOpen" @click="toggleSearch"><v-icon :icon="searchOpen ? 'mdi-close' : 'mdi-magnify'" /></button>
         </form>
+        <ExternalLink :to="switcher.to" class="site-switch" :class="switcher.cls" :aria-label="`${switcher.hover}: ${switcher.label}`">
+          <span class="site-switch__logo"><v-icon :icon="switcher.icon" aria-hidden="true" /></span>
+          <span class="site-switch__text"><span>{{ switcher.label }}</span><span aria-hidden="true">{{ switcher.hover }}</span></span>
+        </ExternalLink>
         <NuxtLink to="/contact" class="site-contact">Get in Touch</NuxtLink>
         <button class="site-menu-toggle" type="button" :aria-expanded="menuOpen" aria-label="Toggle menu" @click="menuOpen = !menuOpen">
           <v-icon :icon="menuOpen ? 'mdi-close' : 'mdi-menu'" />
@@ -58,6 +71,10 @@ function runSearch() {
       <NuxtLink to="/about" @click="menuOpen=false">About Us</NuxtLink>
       <NuxtLink to="/careers" @click="menuOpen=false">Careers</NuxtLink>
       <NuxtLink to="/contact" @click="menuOpen=false">Contact</NuxtLink>
+      <ExternalLink :to="switcher.to" class="site-switch site-switch--mobile" :class="switcher.cls" @click="menuOpen=false">
+        <span class="site-switch__logo"><v-icon :icon="switcher.icon" aria-hidden="true" /></span>
+        <span class="site-switch__text"><span>{{ inAmbiance ? 'Back to Express Tradecom' : 'Explore Ambiance' }}</span></span>
+      </ExternalLink>
     </nav>
   </header>
   <nav class="mobile-tabs" aria-label="Quick navigation">
