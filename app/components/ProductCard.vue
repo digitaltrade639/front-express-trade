@@ -4,7 +4,7 @@ withDefaults(defineProps<{ product: Product; variant?: 'home' | 'catalogue' }>()
 
 const { openProduct } = useProductEnquiry()
 
-// Open  the enquiry popup first; modified clicks (new tab) keep the normal link.
+// Open the enquiry popup first; modified clicks (new tab) keep the normal link.
 function onClick(event: MouseEvent, product: Product) {
   if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return
   event.preventDefault()
