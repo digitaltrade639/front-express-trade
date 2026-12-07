@@ -1,9 +1,10 @@
 import { categories, heroSlides, products } from '~/data/mock'
-import type { Category, HeroSlide, Job, PdfMatch, Product, ProductDocument, SpecGroup } from '~/types'
+import type { Brand, Category, HeroSlide, Job, PdfMatch, Product, ProductDocument, SpecGroup } from '~/types'
 
 export interface ProductParams {
   search?: string
   category?: string
+  brand?: string
   subcategory?: string
   application?: string
   finish?: string
@@ -107,6 +108,25 @@ export async function getCategories(): Promise<Category[]> {
   return (await apiGet<CategoryDto[]>('/categories/')).map(toCategory)
 }
 
+interface BrandDto { id: number; name: string; slug: string; logo?: string | null; description?: string }
+const toBrand = (b: BrandDto): Brand => ({ id: String(b.id), name: b.name, slug: b.slug, logo: b.logo || '', description: b.description ?? '' })
+
+// GET /api/v1/brands/ and /brands/{slug}/ (no mock: with no API configured there are no brands).
+export async function getBrands(): Promise<Brand[]> {
+  if (useMockForms()) return []
+  return (await apiGet<BrandDto[]>('/brands/')).map(toBrand)
+}
+
+export async function getBrandBySlug(slug: string): Promise<Brand | null> {
+  if (useMockForms()) return null
+  try {
+    return toBrand(await apiGet<BrandDto>(`/brands/${encodeURIComponent(slug)}/`))
+  } catch (err: unknown) {
+    if ((err as { statusCode?: number }).statusCode === 404) return null
+    throw err
+  }
+}
+
 interface BannerDto {
   id: number
   title: string
@@ -159,6 +179,7 @@ interface Paginated<T> { count: number; next?: string | null; previous?: string 
 export async function getProducts(params: ProductParams = {}): Promise<{ items: Product[]; total: number; hasNext: boolean; hasPrev: boolean }> {
   if (useMockForms()) {
     let items = [...products]
+    if (params.brand) items = items.filter(p => p.brand.toLowerCase().replaceAll(' ', '-') === params.brand)
     if (params.category) items = items.filter(p => p.category.toLowerCase().replaceAll(' ', '-') === params.category)
     if (params.application) items = items.filter(p => p.application.includes(params.application!))
     if (params.finish) items = items.filter(p => p.finish.includes(params.finish!))
@@ -170,6 +191,7 @@ export async function getProducts(params: ProductParams = {}): Promise<{ items: 
   // The API has no application/finish filter, so only category, sort and page are sent.
   const data = await apiGet<Paginated<ProductListDto>>('/products/', {
     category: params.subcategory || params.category || undefined,
+    brand: params.brand || undefined,
     search: params.search || undefined,
     ordering: params.sort === 'name' ? 'name' : params.sort === 'newest' ? '-created_at' : undefined,
     page: params.page

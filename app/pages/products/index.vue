@@ -5,6 +5,7 @@ const route = useRoute()
 const router = useRouter()
 const { data: categories } = await useAsyncData('categories', getCategories)
 
+const sortOptions = [{ value: 'newest', label: 'Newest' }, { value: 'name', label: 'Name, A–Z' }]
 const sort = ref((route.query.sort as 'name' | 'newest') || 'newest')
 const category = ref((route.query.category as string) || '')
 const search = ref((route.query.q as string) || '')
@@ -53,12 +54,12 @@ useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electric
 <template>
   <div class="catalogue-page">
     <div class="container-site">
-      <nav class="catalogue-breadcrumb" aria-label="Breadcrumb"><NuxtLink to="/">Home</NuxtLink><v-icon icon="mdi-chevron-right" aria-hidden="true" /><span>Products</span></nav>
+      <nav style="margin-top:-20px" class="catalogue-breadcrumb" aria-label="Breadcrumb"><NuxtLink to="/">Home</NuxtLink><v-icon icon="mdi-chevron-right" aria-hidden="true" /><span>Products</span></nav>
 
-      <header class="catalogue-heading">
+      <header class="catalogue-heading" style="margin-top:-15px">
         <div>
           <p class="catalogue-eyebrow"><span aria-hidden="true"></span> The Express collection</p>
-          <h1>Find the right fit<br class="mobile-break"> for your space.</h1>
+          <h2 class="my-n2">Find the right fit<br class="mobile-break"> for your space.</h2>
           <p class="catalogue-intro">Explore considered lighting, electrical and automation solutions for every kind of project.</p>
         </div>
         <div class="catalogue-total"><strong>{{ result?.total ?? 0 }}</strong><span>products<br>to explore</span></div>
@@ -70,12 +71,7 @@ useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electric
           <input v-model="search" type="search" placeholder="Search products, models or catalogue content" aria-label="Search products" autocomplete="off">
           <button v-if="search" type="button" aria-label="Clear search" @click="search = ''; query = ''"><v-icon icon="mdi-close" /></button>
         </label>
-        <label class="catalogue-sort">
-          <v-icon icon="mdi-sort-variant" aria-hidden="true" />
-          <select v-model="sort" aria-label="Sort products">
-            <option value="newest">Newest</option><option value="name">Name, A–Z</option>
-          </select>
-        </label>
+        <AppSelect v-model="sort" class="catalogue-sort" label="Sort products" icon="mdi-sort-variant" :options="sortOptions" />
       </div>
 
       <div class="catalogue-chips" role="group" aria-label="Filter by category">
@@ -117,50 +113,6 @@ useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electric
 </template>
 
 <style scoped>
-.catalogue-page {
-  min-height: 70vh;
-  padding: clamp(2rem, 5vw, 4.25rem) 0 clamp(4rem, 7vw, 6rem);
-  background: #faf9f7;
-}
-.catalogue-breadcrumb {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  color: #77736f;
-  font-size: 0.8rem;
-}
-.catalogue-breadcrumb a { color: #4a4744; text-decoration: none; }
-.catalogue-breadcrumb a:hover { color: #e10613; }
-.catalogue-breadcrumb :deep(.v-icon) { font-size: 1rem; }
-.catalogue-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: end;
-  gap: 1.5rem;
-  padding: clamp(2.5rem, 6vw, 4.25rem) 0 2.7rem;
-}
-.catalogue-eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
-  margin: 0 0 1rem;
-  color: #e10613;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-.catalogue-eyebrow span { width: 1.35rem; height: 2px; background: currentColor; }
-.catalogue-heading h1 {
-  margin: 0;
-  color: #22211f;
-  font-size: clamp(2.25rem, 5vw, 3.65rem);
-  font-weight: 600;
-  letter-spacing: -0.055em;
-  line-height: 1.08;
-}
-.catalogue-intro { max-width: 34rem; margin: 1rem 0 0; color: #706d68; font-size: 0.98rem; line-height: 1.7; }
-.mobile-break { display: none; }
 .catalogue-total {
   display: flex;
   align-items: center;
@@ -183,7 +135,6 @@ useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electric
 .catalogue-empty p { margin: 0; color: #77736f; font-size: 0.86rem; }
 .catalogue-empty-action { margin-top: 1rem; padding: 0.55rem 0.9rem; border: 0; border-radius: 6px; background: #e10613; color: #fff; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
 @media (max-width: 380px) {
-  .catalogue-heading { display: block; }
   .catalogue-total { margin-top: 1rem; }
   .catalogue-grid { grid-template-columns: 1fr; }
 }
@@ -194,9 +145,7 @@ useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electric
 .catalogue-search input { width: 100%; height: 3.1rem; padding: 0 2.8rem 0 2.9rem; border: 1px solid #e6e2dc; border-radius: 999px; background: #fff; color: #242321; font: inherit; font-size: 0.92rem; box-shadow: 0 2px 10px rgb(34 33 31 / 4%); transition: border-color 0.2s, box-shadow 0.2s; }
 .catalogue-search input:focus { border-color: #e10613; outline: 0; box-shadow: 0 0 0 4px rgb(225 6 19 / 10%); }
 .catalogue-search button { position: absolute; right: 0.55rem; display: grid; width: 2rem; height: 2rem; place-items: center; border: 0; border-radius: 50%; background: #f3f1ed; color: #6b6762; cursor: pointer; }
-.catalogue-sort { position: relative; display: flex; flex: none; align-items: center; }
-.catalogue-sort > .v-icon { position: absolute; left: 0.95rem; color: #9a958e; font-size: 1.15rem; pointer-events: none; }
-.catalogue-sort select { height: 3.1rem; padding: 0 1.2rem 0 2.7rem; border: 1px solid #e6e2dc; border-radius: 999px; background-color: #fff; color: #4c4945; font: inherit; font-size: 0.86rem; font-weight: 600; cursor: pointer; }
+.catalogue-sort { flex: none; }
 .catalogue-chips { display: flex; gap: 0.5rem; margin-bottom: 1.4rem; padding-bottom: 0.2rem; overflow-x: auto; scrollbar-width: none; }
 .catalogue-chips::-webkit-scrollbar { display: none; }
 .catalogue-chips button { flex: none; padding: 0.55rem 1.05rem; border: 1px solid #e6e2dc; border-radius: 999px; background: #fff; color: #4c4945; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.18s ease; }
@@ -216,16 +165,10 @@ useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electric
 @media (max-width: 1100px) { .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
   .catalogue-controls { flex-direction: column; }
-  .catalogue-sort select { width: 100%; }
   .catalogue-sort { width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .catalogue-skeleton span, .catalogue-skeleton i { animation: none; } }
 @media (max-width: 600px) {
-  .catalogue-page { padding-top: 1.5rem; }
-  .catalogue-heading { align-items: start; padding: 2.25rem 0 1.8rem; }
-  .catalogue-heading h1 { font-size: clamp(2rem, 9vw, 2.75rem); }
-  .mobile-break { display: block; }
-  .catalogue-intro { max-width: 29rem; margin-top: 0.8rem; font-size: 0.9rem; }
   .catalogue-total { gap: 0.4rem; margin-top: 1.8rem; font-size: 0.65rem; }
   .catalogue-total strong { font-size: 1.5rem; }
   .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }

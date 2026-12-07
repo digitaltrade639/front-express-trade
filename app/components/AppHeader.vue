@@ -29,6 +29,7 @@ function runSearch() {
       <nav class="site-nav" aria-label="Primary navigation">
         <NuxtLink to="/products">Products</NuxtLink>
         <NuxtLink to="/categories">Categories</NuxtLink>
+        <NuxtLink to="/brands">Brands</NuxtLink>
         <NuxtLink to="/about">About Us</NuxtLink>
         <NuxtLink to="/careers">Careers</NuxtLink>
         <NuxtLink to="/contact">Contact</NuxtLink>
@@ -53,6 +54,7 @@ function runSearch() {
       </form>
       <NuxtLink to="/products" @click="menuOpen=false">Products</NuxtLink>
       <NuxtLink to="/categories" @click="menuOpen=false">Categories</NuxtLink>
+      <NuxtLink to="/brands" @click="menuOpen=false">Brands</NuxtLink>
       <NuxtLink to="/about" @click="menuOpen=false">About Us</NuxtLink>
       <NuxtLink to="/careers" @click="menuOpen=false">Careers</NuxtLink>
       <NuxtLink to="/contact" @click="menuOpen=false">Contact</NuxtLink>
