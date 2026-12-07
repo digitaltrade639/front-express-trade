@@ -38,8 +38,8 @@
     <clipPath id="clippath-5">
       <rect class="cls-1" x="56.58" y="61.69" width="32.04" height="24.94"/>
     </clipPath>
-  </defs>
-  <g id="Layer_1-2" data-name="Layer 1">
+  <clipPath id="no-iso"><rect x="0" y="0" width="500" height="83"/><rect x="0" y="0" width="118" height="112.46"/></clipPath></defs>
+  <g id="Layer_1-2" data-name="Layer 1" clip-path="url(#no-iso)">
     <g>
       <g>
         <path class="cls-3" d="M4.37,93.82h97.67V4.25H4.37V93.82H4.37ZM104.23,98.07H0V0h106.41v98.07H104.23Z"/>
