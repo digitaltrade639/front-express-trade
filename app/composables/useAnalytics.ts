@@ -10,13 +10,18 @@ export type AnalyticsEvent =
   | 'email_click'
   | 'call_click'
   | 'meeting_request'
+  | 'career_application'
+  | 'newsletter_signup'
+
+type Gtag = (...args: unknown[]) => void
+
+// `window.gtag` only exists once GA4 has been loaded, which only happens after cookie consent and with a
+// measurement ID set (see plugins/analytics.client.ts), so no event is sent otherwise. Never pass personal data.
+export function trackEvent(event: AnalyticsEvent, params: Record<string, string | number> = {}) {
+  if (typeof window === 'undefined') return
+  ;(window as typeof window & { gtag?: Gtag }).gtag?.('event', event, params)
+}
 
 export function useAnalytics() {
-  function track(event: AnalyticsEvent, params: Record<string, string | number> = {}) {
-    const consent = useCookie<boolean>('express_cookie_consent')
-    if (!consent.value || typeof window === 'undefined') return
-    const gtag = (window as typeof window & { gtag?: (...args: unknown[]) => void }).gtag
-    gtag?.('event', event, params)
-  }
-  return { track }
+  return { track: trackEvent }
 }

@@ -52,6 +52,7 @@ async function submit() {
     body.append('resume', file.value)
     const response = await submitCareerApplication(body)
     ok(response.message)
+    trackEvent('career_application', { job: props.job?.slug ?? 'general' })
     Object.assign(form, { name: '', email: '', phone: '', message: '' })
     file.value = null
     error.value = ''

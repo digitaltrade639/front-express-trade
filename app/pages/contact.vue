@@ -72,6 +72,7 @@ async function send(kind: 'enquiry' | 'instant' | 'scheduled', action: () => Pro
   try {
     const response = await action()
     ok(response.message)
+    trackEvent(kind === 'enquiry' ? 'enquiry_success' : 'meeting_request', { form: kind })
     // Only an instant request returns a `meeting` to poll for the Meet link.
     if (response.data?.meeting) poll.start(response.data.meeting)
     Object.assign(form, emptyForm())

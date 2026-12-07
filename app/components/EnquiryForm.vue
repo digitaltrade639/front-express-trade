@@ -30,6 +30,7 @@ async function submit() {
     })
     const result = response as FormResponse
     status.value = result.message
+    trackEvent('enquiry_success', { form: 'product_enquiry', product: props.productSlug })
     const meeting = result.data?.meeting
     // Only live Google Meet enquiries (no callback_at) return a `meeting` to poll.
     if (meeting?.poll_url?.startsWith('/api/v1/meetings/')) meetingPoll.start(meeting)

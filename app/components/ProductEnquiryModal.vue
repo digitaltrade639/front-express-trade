@@ -46,6 +46,7 @@ async function submit() {
       ...(visitorType.value ? { visitor_type: visitorType.value } : {})
     }) as FormResponse
     ok(res.message)
+    trackEvent('enquiry_success', { form: 'product_enquiry', product: product.slug })
     markEnquired(product.slug)
     done.value = true
     Object.assign(form, { name: '', email: '', phone: '', method: 'call', message: '', website: '' })

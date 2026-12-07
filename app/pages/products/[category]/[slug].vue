@@ -46,7 +46,10 @@ function onKey(e: KeyboardEvent) {
   else if (e.key === '+' || e.key === '=') setZoom(zoom.value + 0.5)
   else if (e.key === '-') setZoom(zoom.value - 0.5)
 }
-onMounted(() => window.addEventListener('keydown', onKey))
+onMounted(() => {
+  window.addEventListener('keydown', onKey)
+  if (product.value) trackEvent('product_view', { item_id: product.value.slug, item_name: product.value.name, item_category: product.value.category })
+})
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
 watch(viewerOpen, open => { document.body.style.overflow = open ? 'hidden' : '' })
 onBeforeUnmount(() => { document.body.style.overflow = '' })

@@ -12,6 +12,7 @@ async function submitNewsletter() {
   try {
     const response = await subscribeNewsletter(newsletter)
     ok(response.message)
+    trackEvent('newsletter_signup')
     newsletter.email = ''
     newsletter.consent = false
   } catch {
