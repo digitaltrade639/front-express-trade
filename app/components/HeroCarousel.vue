@@ -36,17 +36,20 @@ const slide = computed(() => enabled.value[index.value])
     @keydown.left.prevent="previous"
     @keydown.right.prevent="next"
   >
-    <img
-      :src="slide.image"
-      :alt="slide.alt"
-      :loading="index === 0 ? 'eager' : 'lazy'"
-      :fetchpriority="index === 0 ? 'high' : 'auto'"
-      class="home-hero__image"
-      :style="{ '--hero-mobile-position': slide.mobileImagePosition || 'right center' }"
-    >
+    <picture>
+      <source v-if="slide.imageMobile" media="(max-width: 767px)" :srcset="slide.imageMobile">
+      <img
+        :src="slide.image"
+        :alt="slide.alt"
+        :loading="index === 0 ? 'eager' : 'lazy'"
+        :fetchpriority="index === 0 ? 'high' : 'auto'"
+        class="home-hero__image"
+        :style="{ '--hero-mobile-position': slide.mobileImagePosition || 'right center' }"
+      >
+    </picture>
     <div class="home-hero__shade"></div>
     <div class="home-container home-hero__content">
-      <p class="home-hero__eyebrow">{{ slide.eyebrow }} <span>FOR A BRIGHTER TOMORROW</span></p>
+      <p v-if="slide.eyebrow" class="home-hero__eyebrow">{{ slide.eyebrow }} <span>FOR A BRIGHTER TOMORROW</span></p>
       <h1>{{ slide.headline }} <span>{{ slide.highlightedText }}</span></h1>
       <p class="home-hero__copy">{{ slide.copy }}</p>
       <NuxtLink :to="slide.destination" class="home-button">{{ slide.ctaLabel }} <v-icon icon="mdi-arrow-right" /></NuxtLink>

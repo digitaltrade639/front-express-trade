@@ -6,5 +6,6 @@
     <WhatsAppButton />
     <CookieConsent />
     <VisitorTypeModal />
+    <ProductEnquiryModal />
   </v-app>
 </template>

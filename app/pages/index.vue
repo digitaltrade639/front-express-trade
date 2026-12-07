@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { getHeroSlides, getCategories, getFeaturedProducts } from '~/services/api'
+import { getHeroSlides, getCategories, getFeaturedProducts, getSiteSettings } from '~/services/api'
 
 const { data: slides } = await useAsyncData('hero-slides', getHeroSlides)
 const { data: categories } = await useAsyncData('home-categories', getCategories)
+const { data: settings } = await useAsyncData('site-settings', getSiteSettings)
 const { data: featured } = await useAsyncData('featured-products', getFeaturedProducts)
 
 useSeoMeta({
@@ -13,11 +14,14 @@ useSeoMeta({
   ogType: 'website'
 })
 
-const verticals = [
+const verticals = computed(() => [
   { name: '9Greens', tagline: 'Sustainable solutions for a greener future.', available: false, icon: 'mdi-leaf', image: '/images/home/hero-1-express.png' },
-  { name: 'Ambiance', tagline: 'Premium lighting for beautiful spaces.', available: true, to: '/ambiance', icon: 'mdi-lightbulb-outline', image: '/images/home/hero-2-ambiance.png' },
+  { name: 'Ambiance', tagline: 'Premium lighting for beautiful spaces.', available: true, to: settings.value?.ambianceUrl || '/ambiance', icon: 'mdi-lightbulb-outline', image: '/images/home/hero-2-ambiance.png' },
   { name: 'Electrize', tagline: 'Reliable electrical solutions for every need.', available: false, icon: 'mdi-lightning-bolt-outline', image: '/images/home/hero-4-electrical.png' }
-]
+])
+
+const rail = ref<HTMLElement | null>(null)
+const scrollRail = (dir: number) => rail.value?.scrollBy({ left: dir * Math.max(240, rail.value.clientWidth * 0.8), behavior: 'smooth' })
 
 const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
 </script>
@@ -33,10 +37,14 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
             <p class="home-kicker">Browse our range</p>
             <h2>Explore Our Product Categories</h2>
           </div>
-          <NuxtLink to="/products" class="home-text-link">View All Categories <v-icon icon="mdi-arrow-right" /></NuxtLink>
+          <NuxtLink to="/categories" class="home-text-link">View All Categories <v-icon icon="mdi-arrow-right" /></NuxtLink>
         </div>
-        <div class="home-category-grid">
-          <CategoryCard v-for="category in categories" :key="category.id" :category="category" />
+        <div class="home-category-rail">
+          <button type="button" class="home-category-rail__arrow home-category-rail__arrow--prev" aria-label="Scroll categories left" @click="scrollRail(-1)"><v-icon icon="mdi-chevron-left" /></button>
+          <div ref="rail" class="home-category-rail__track">
+            <CategoryCard v-for="category in categories" :key="category.id" :category="category" />
+          </div>
+          <button type="button" class="home-category-rail__arrow home-category-rail__arrow--next" aria-label="Scroll categories right" @click="scrollRail(1)"><v-icon icon="mdi-chevron-right" /></button>
         </div>
       </div>
     </section>
@@ -58,7 +66,7 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
               <div>
                 <h3>{{ vertical.name }}</h3>
                 <p>{{ vertical.tagline }}</p>
-                <NuxtLink v-if="vertical.available" :to="vertical.to!" class="home-vertical__link">Explore Ambiance <v-icon icon="mdi-arrow-right" /></NuxtLink>
+                <ExternalLink v-if="vertical.available" :to="vertical.to!" class="home-vertical__link">Explore Ambiance <v-icon icon="mdi-arrow-right" /></ExternalLink>
                 <span v-else class="home-vertical__coming">Coming soon</span>
               </div>
             </div>

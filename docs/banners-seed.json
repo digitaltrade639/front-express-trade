@@ -1,0 +1,57 @@
+[
+  {
+    "title": "Modern Solutions for Brighter Spaces",
+    "subtitle": "Explore lighting, ceiling fans, home automation and electrical products for homes and workplaces.",
+    "image_desktop": "<upload: public/images/home/hero-1-express.png>",
+    "image_mobile": null,
+    "alt": "Modern living room with ring pendant lights",
+    "button_label": "Explore Products",
+    "link_url": "/products",
+    "order": 1,
+    "is_active": true
+  },
+  {
+    "title": "Decorative Lighting by Ambiance",
+    "subtitle": "Discover lighting that brings character to living rooms, dining areas and hospitality interiors.",
+    "image_desktop": "<upload: public/images/home/hero-2-ambiance.png>",
+    "image_mobile": null,
+    "alt": "Amber glass pendants over a dining table",
+    "button_label": "Explore Ambiance",
+    "link_url": "/ambiance",
+    "order": 2,
+    "is_active": true
+  },
+  {
+    "title": "Ceiling Fans for Modern Interiors",
+    "subtitle": "Browse ceiling fan designs for living spaces and workplaces.",
+    "image_desktop": "<upload: public/images/home/hero-3-fans.png>",
+    "image_mobile": null,
+    "alt": "Black ceiling fan in a modern living room",
+    "button_label": "Explore Ceiling Fans",
+    "link_url": "/products/ceiling-fans",
+    "order": 3,
+    "is_active": true
+  },
+  {
+    "title": "Switches, Switchgear & Electrical Products",
+    "subtitle": "Explore switches, switchgear and other electrical products for your project.",
+    "image_desktop": "<upload: public/images/home/hero-4-electrical.png>",
+    "image_mobile": null,
+    "alt": "Switch plate, MCB and socket on a stone shelf",
+    "button_label": "Browse Electrical Products",
+    "link_url": "/products/electrical-products",
+    "order": 4,
+    "is_active": true
+  },
+  {
+    "title": "Home Automation for Everyday Control",
+    "subtitle": "Discover controls for lighting and other connected features in your space.",
+    "image_desktop": "<upload: public/images/home/hero-5-automation.png>",
+    "image_mobile": null,
+    "alt": "Wall-mounted home automation touch control panel",
+    "button_label": "Explore Home Automation",
+    "link_url": "/products/home-automation",
+    "order": 5,
+    "is_active": true
+  }
+]

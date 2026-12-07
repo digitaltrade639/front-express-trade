@@ -7,7 +7,8 @@ const poll = useMeetingPoll()
 const { visitorType } = useVisitorType()
 onMounted(() => poll.resume())
 const loading = ref(false)
-const status = ref('')
+const { message: fbMessage, type: fbType, ok, fail, clear } = useFormFeedback()
+const busy = ref<'' | 'enquiry' | 'instant' | 'scheduled'>('')
 
 function updatePhone(event: Event) {
   const input = event.target as HTMLInputElement
@@ -64,20 +65,22 @@ function errorMessage(err: unknown) {
   return e.statusCode === 429 ? 'Too many requests. Please try again later.' : first || e.data?.message || 'Please try again.'
 }
 
-async function send(action: () => Promise<FormResponse>) {
+async function send(kind: 'enquiry' | 'instant' | 'scheduled', action: () => Promise<FormResponse>) {
   loading.value = true
-  status.value = ''
+  busy.value = kind
+  clear()
   try {
     const response = await action()
-    status.value = response.message
+    ok(response.message)
     // Only an instant request returns a `meeting` to poll for the Meet link.
     if (response.data?.meeting) poll.start(response.data.meeting)
     Object.assign(form, emptyForm())
     meetStep.value = ''
   } catch (err: unknown) {
-    status.value = errorMessage(err)
+    fail(errorMessage(err))
   } finally {
     loading.value = false
+    busy.value = ''
   }
 }
 
@@ -87,7 +90,7 @@ const meetPayload = () => ({ ...basePayload(), ...(visitorType.value ? { visitor
 // "Send enquiry" button -> contact enquiry (email to the team)
 function submit() {
   if (form.website) return
-  return send(() => submitContactEnquiry(basePayload()) as Promise<FormResponse>)
+  return send('enquiry', () => submitContactEnquiry(basePayload()) as Promise<FormResponse>)
 }
 
 // "Request a Google Meet" button -> ask instant or scheduled first
@@ -97,11 +100,11 @@ function openMeet() {
 }
 function meetInstant() {
   if (form.website) return
-  return send(() => requestInstantMeeting(meetPayload()) as Promise<FormResponse>)
+  return send('instant', () => requestInstantMeeting(meetPayload()) as Promise<FormResponse>)
 }
 function meetScheduled() {
-  if (form.website || !form.dateTime) { status.value = 'Please pick a date and time.'; return }
-  return send(() => requestScheduledMeeting({ ...meetPayload(), preferred_at: new Date(form.dateTime).toISOString() }) as Promise<FormResponse>)
+  if (form.website || !form.dateTime) { fail('Please pick a date and time.'); return }
+  return send('scheduled', () => requestScheduledMeeting({ ...meetPayload(), preferred_at: new Date(form.dateTime).toISOString() }) as Promise<FormResponse>)
 }
 
 function getBranchDirectionsUrl(query: string) {
@@ -202,7 +205,7 @@ useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch 
           </div>
         </div>
 
-        <form ref="formEl" class="page-form__fields" @submit.prevent="submit">
+        <form ref="formEl" class="page-form__fields" :class="{ 'form-busy': loading }" :aria-busy="loading" @submit.prevent="submit">
           <input v-model="form.website" class="page-form__honeypot" tabindex="-1" aria-hidden="true" autocomplete="off">
 
           <label class="page-field">
@@ -240,12 +243,12 @@ useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch 
           </label>
 
           <label class="page-field">
-            <span>How can we help?</span>
-            <textarea v-model="form.message" rows="4" maxlength="2000" placeholder="Tell us about your product or project requirement"></textarea>
+            <span>How can we help? <i>*</i></span>
+            <textarea v-model="form.message" rows="4" maxlength="2000" placeholder="Tell us about your product or project requirement" required></textarea>
           </label>
 
-          <button :disabled="loading" class="info-button page-form__submit">
-            {{ loading ? 'Sending...' : 'Send enquiry' }}
+          <button :disabled="loading" class="info-button page-form__submit" :class="{ 'btn-loading': busy === 'enquiry' }">
+            {{ busy === 'enquiry' ? 'Sending...' : 'Send enquiry' }}
             <v-icon :icon="loading ? 'mdi-loading' : 'mdi-arrow-right'" />
           </button>
           <button type="button" class="contact-form__meet" :disabled="loading || poll.state.value === 'waiting'" :aria-expanded="!!meetStep" @click="openMeet">
@@ -257,7 +260,7 @@ useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch 
           <div v-if="meetStep" class="meet-choice" role="group" aria-label="Meeting type">
             <template v-if="meetStep === 'choose'">
               <p><strong>How would you like to meet?</strong></p>
-              <button type="button" class="contact-form__meet" :disabled="loading" @click="meetInstant">Instant meeting (join now)</button>
+              <button type="button" class="contact-form__meet" :class="{ 'btn-loading': busy === 'instant' }" :disabled="loading" @click="meetInstant">{{ busy === 'instant' ? 'Requesting meeting...' : 'Instant meeting (join now)' }}</button>
               <button type="button" class="contact-form__meet" :disabled="loading" @click="meetStep = 'schedule'">Schedule for later</button>
             </template>
             <template v-else>
@@ -265,12 +268,12 @@ useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch 
                 <span>Preferred date and time <i>*</i></span>
                 <input v-model="form.dateTime" type="datetime-local">
               </label>
-              <button type="button" class="contact-form__meet" :disabled="loading" @click="meetScheduled">Confirm scheduled meeting</button>
+              <button type="button" class="contact-form__meet" :class="{ 'btn-loading': busy === 'scheduled' }" :disabled="loading" @click="meetScheduled">{{ busy === 'scheduled' ? 'Scheduling...' : 'Confirm scheduled meeting' }}</button>
               <button type="button" class="contact-form__meet" :disabled="loading" @click="meetStep = 'choose'">Back</button>
             </template>
           </div>
 
-          <p v-if="status" role="status" class="page-form__status">{{ status }}</p>
+          <FormFeedback :message="fbMessage" :type="fbType" @dismiss="clear" />
           <MeetingStatusPanel :state="poll.state.value" :meet-link="poll.meetLink.value" :message="poll.message.value" :wait-seconds="poll.waitSeconds.value" />
         </form>
 
@@ -296,7 +299,7 @@ useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch 
               <a :href="`tel:${phone.href}`">{{ phone.label }}</a><span v-if="index < branch.phones.length - 1">, </span>
             </template>
           </div>
-          <!-- <a
+          <a
             class="branch-location-card__directions"
             :href="getBranchDirectionsUrl(branch.mapQuery)"
             target="_blank"
@@ -304,7 +307,7 @@ useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch 
             :aria-label="`Get directions to ${branch.name}`"
           >
             Get directions <v-icon icon="mdi-arrow-top-right" aria-hidden="true" />
-          </a> -->
+          </a>
         </article>
       </div>
     </section>

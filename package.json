@@ -20,6 +20,7 @@
     "sass": "^1.108.2",
     "vee-validate": "^4.15.1",
     "vue": "^3.5.45",
+    "vue-pdf-embed": "^2.1.7",
     "vue-router": "^5.4.0",
     "vuetify": "^4.3.4",
     "vuetify-nuxt-module": "^1.0.0-rc.6",

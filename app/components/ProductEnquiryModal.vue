@@ -1,0 +1,162 @@
+<script setup lang="ts">
+import { submitProductEnquiry } from '~/services/api'
+import type { FormResponse } from '~/services/api'
+
+const { target, markEnquired, close } = useProductEnquiry()
+const { visitorType } = useVisitorType()
+const { message: fbMessage, type: fbType, ok, fail, clear } = useFormFeedback()
+
+const loading = ref(false)
+const done = ref(false)
+const form = reactive({ name: '', email: '', phone: '', method: 'call', message: '', website: '' })
+const first = ref<HTMLInputElement | null>(null)
+
+watch(target, async (p) => {
+  if (!import.meta.client) return
+  document.body.style.overflow = p ? 'hidden' : ''
+  if (p) {
+    clear()
+    done.value = false
+    await nextTick()
+    first.value?.focus()
+  }
+})
+onBeforeUnmount(() => { if (import.meta.client) document.body.style.overflow = '' })
+
+function updatePhone(event: Event) {
+  const input = event.target as HTMLInputElement
+  const digits = input.value.replace(/\D/g, '').slice(0, 10)
+  input.value = digits
+  form.phone = digits
+}
+
+async function submit() {
+  const product = target.value
+  if (!product || form.website || loading.value) return
+  loading.value = true
+  clear()
+  try {
+    const res = await submitProductEnquiry({
+      product: product.slug,
+      name: form.name,
+      email: form.email,
+      phone: form.phone,
+      preferred_contact: form.method,
+      message: form.message,
+      ...(visitorType.value ? { visitor_type: visitorType.value } : {})
+    }) as FormResponse
+    ok(res.message)
+    markEnquired(product.slug)
+    done.value = true
+    Object.assign(form, { name: '', email: '', phone: '', method: 'call', message: '', website: '' })
+    // Let the success state show for a moment, then open the product.
+    await new Promise(r => setTimeout(r, 1100))
+    const path = productPath(product)
+    close()
+    await navigateTo(path)
+  }
+  catch (err: unknown) {
+    const e = err as { statusCode?: number; data?: { message?: string; errors?: Record<string, string[]> | null } }
+    const firstError = e.data?.errors ? Object.values(e.data.errors).flat()[0] : ''
+    fail(e.statusCode === 429 ? 'Too many requests. Please try again later.' : firstError || e.data?.message || 'We could not submit your enquiry. Please try again.')
+  }
+  finally {
+    loading.value = false
+  }
+}
+</script>
+
+<template>
+  <Teleport to="body">
+    <Transition name="pem">
+      <div v-if="target" class="pem" role="dialog" aria-modal="true" aria-labelledby="pem-title" @keydown.esc="close" @click.self="!loading && close()">
+        <div class="pem__card">
+          <button type="button" class="pem__close" aria-label="Close" :disabled="loading" @click="close"><v-icon icon="mdi-close" /></button>
+
+          <div v-if="done" class="pem__done" role="status">
+            <span class="pem__tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+            <h2>Thank you!</h2>
+            <p>{{ fbMessage }}</p>
+            <p class="pem__hint">Opening {{ target.name }}...</p>
+          </div>
+
+          <template v-else>
+            <header class="pem__head">
+              <img :src="target.image" :alt="target.name" width="64" height="64">
+              <div>
+                <p class="pem__kicker">Product enquiry</p>
+                <h2 id="pem-title">{{ target.name }}</h2>
+                <p class="pem__cat">{{ target.category }}</p>
+              </div>
+            </header>
+            <p class="pem__lead">Share your details to view the full product information. Our team will get in touch.</p>
+
+            <form class="pem__form" :class="{ 'form-busy': loading }" :aria-busy="loading" @submit.prevent="submit">
+              <input v-model="form.website" class="pem__trap" tabindex="-1" aria-hidden="true" autocomplete="off">
+              <label>Name <i>*</i><input ref="first" v-model="form.name" autocomplete="name" maxlength="120" required></label>
+              <div class="pem__row">
+                <label>Email <i>*</i><input v-model="form.email" type="email" autocomplete="email" maxlength="254" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" title="Enter an email address like test@gmail.com." required></label>
+                <label>Phone <i>*</i><input :value="form.phone" type="tel" inputmode="numeric" autocomplete="tel" pattern="[0-9]{10}" minlength="10" maxlength="10" title="Enter exactly 10 digits." required @input="updatePhone"></label>
+              </div>
+              <fieldset class="pem__method">
+                <legend>How should we contact you?</legend>
+                <label><input v-model="form.method" type="radio" value="call"> <span><v-icon icon="mdi-phone-outline" /> Call</span></label>
+                <label><input v-model="form.method" type="radio" value="email"> <span><v-icon icon="mdi-email-outline" /> Email</span></label>
+              </fieldset>
+              <label>Requirement<textarea v-model="form.message" rows="3" maxlength="2000" placeholder="Quantity, project type or any questions (optional)"></textarea></label>
+
+              <FormFeedback :message="fbMessage" :type="fbType" @dismiss="clear" />
+              <button class="pem__submit" :class="{ 'btn-loading': loading }" :disabled="loading">
+                {{ loading ? 'Sending...' : 'Submit & view product' }} <v-icon icon="mdi-arrow-right" />
+              </button>
+            </form>
+          </template>
+        </div>
+      </div>
+    </Transition>
+  </Teleport>
+</template>
+
+<style scoped>
+.pem { position: fixed; inset: 0; z-index: 3000; display: grid; place-items: center; padding: 16px; background: rgba(24, 24, 27, .55); backdrop-filter: blur(4px); overflow-y: auto; }
+.pem__card { position: relative; width: min(520px, 100%); margin: auto; padding: 26px; border-radius: 20px; background: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, .35); }
+.pem__close { position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #f3f4f6; color: #4b5563; cursor: pointer; }
+.pem__close:hover:not(:disabled) { background: #e5e7eb; }
+.pem__head { display: flex; align-items: center; gap: 14px; padding-right: 34px; }
+.pem__head img { flex: none; width: 64px; height: 64px; border-radius: 12px; object-fit: cover; background: #f3f4f6; }
+.pem__kicker { margin: 0; color: #e10613; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.pem__head h2 { margin: 2px 0 0; font-size: 19px; font-weight: 750; line-height: 1.25; color: #1f2124; }
+.pem__cat { margin: 2px 0 0; color: #77736f; font-size: 13px; }
+.pem__lead { margin: 16px 0 4px; color: #5b6168; font-size: 14px; line-height: 1.6; }
+.pem__form { display: grid; gap: 12px; margin-top: 12px; }
+.pem__form label, .pem__method legend { display: block; color: #33383d; font-size: 13px; font-weight: 650; }
+.pem__form label i { color: #e10613; font-style: normal; }
+.pem__form input:not([type='radio']), .pem__form textarea { width: 100%; margin-top: 6px; padding: 11px 12px; border: 1px solid #dfe3e6; border-radius: 10px; background: #fff; color: #252525; font: inherit; font-size: 14.5px; }
+.pem__form input:not([type='radio']):focus, .pem__form textarea:focus { border-color: #e10613; outline: 3px solid rgba(225, 6, 19, .12); }
+.pem__row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.pem__method { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; padding: 0; border: 0; }
+.pem__method legend { width: 100%; margin-bottom: 8px; padding: 0; }
+.pem__method label { position: relative; }
+.pem__method input { position: absolute; opacity: 0; }
+.pem__method span { display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border: 1px solid #dfe3e6; border-radius: 999px; font-weight: 600; cursor: pointer; transition: all .15s; }
+.pem__method input:checked + span { border-color: #e10613; background: #fff0f1; color: #b8040f; }
+.pem__method input:focus-visible + span { outline: 3px solid rgba(225, 6, 19, .2); }
+.pem__trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.pem__submit { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; border: 0; border-radius: 12px; background: #e10613; color: #fff; font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .15s, transform .15s; }
+.pem__submit:hover:not(:disabled) { background: #bf0610; transform: translateY(-1px); }
+.pem__done { display: grid; justify-items: center; padding: 28px 8px 12px; text-align: center; }
+.pem__done h2 { margin: 16px 0 6px; font-size: 24px; font-weight: 750; }
+.pem__done p { margin: 0; color: #5b6168; font-size: 14.5px; }
+.pem__hint { margin-top: 14px !important; color: #9aa0a6 !important; font-size: 13px !important; }
+.pem__tick { display: grid; place-items: center; width: 68px; height: 68px; border-radius: 50%; background: #16a34a; animation: pem-pop .45s cubic-bezier(.2, 1.4, .4, 1); }
+.pem__tick svg { width: 34px; height: 34px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pem__tick path { stroke-dasharray: 30; stroke-dashoffset: 30; animation: pem-draw .45s .2s ease forwards; }
+.pem-enter-active, .pem-leave-active { transition: opacity .2s ease; }
+.pem-enter-active .pem__card, .pem-leave-active .pem__card { transition: transform .25s cubic-bezier(.2, .9, .3, 1.1); }
+.pem-enter-from, .pem-leave-to { opacity: 0; }
+.pem-enter-from .pem__card { transform: translateY(24px) scale(.97); }
+@keyframes pem-pop { from { transform: scale(.3); } to { transform: scale(1); } }
+@keyframes pem-draw { to { stroke-dashoffset: 0; } }
+@media (max-width: 520px) { .pem__row { grid-template-columns: 1fr; } .pem__card { padding: 22px 18px; } }
+@media (prefers-reduced-motion: reduce) { .pem *, .pem-enter-active, .pem-leave-active { animation: none !important; transition: none !important; } .pem__tick path { stroke-dashoffset: 0; } }
+</style>

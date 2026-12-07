@@ -2,6 +2,21 @@
 import logoUrl from '~/assets/logo.svg'
 
 const menuOpen = ref(false)
+const searchOpen = ref(false)
+const query = ref('')
+const searchInput = ref<HTMLInputElement | null>(null)
+
+async function toggleSearch() {
+  searchOpen.value = !searchOpen.value
+  if (searchOpen.value) { await nextTick(); searchInput.value?.focus() }
+}
+function runSearch() {
+  const q = query.value.trim()
+  if (!q) return
+  searchOpen.value = false
+  menuOpen.value = false
+  navigateTo({ path: '/products', query: { q } })
+}
 </script>
 
 <template>
@@ -13,15 +28,18 @@ const menuOpen = ref(false)
       
       <nav class="site-nav" aria-label="Primary navigation">
         <NuxtLink to="/products">Products</NuxtLink>
-        <NuxtLink to="/products">Brands</NuxtLink>
-        <NuxtLink to="/ambiance">Our Verticals</NuxtLink>
+        <NuxtLink to="/categories">Categories</NuxtLink>
         <NuxtLink to="/about">About Us</NuxtLink>
         <NuxtLink to="/careers">Careers</NuxtLink>
         <NuxtLink to="/contact">Contact</NuxtLink>
       </nav>
 
       <div class="site-header__actions">
-        <NuxtLink to="/products" class="site-search" aria-label="Search products"><v-icon icon="mdi-magnify" /></NuxtLink>
+        <form class="site-searchbox" :class="{ 'site-searchbox--open': searchOpen }" role="search" @submit.prevent="runSearch">
+          <input ref="searchInput" v-model="query" type="search" placeholder="Search products..." aria-label="Search products" :tabindex="searchOpen ? 0 : -1" @keydown.esc="searchOpen = false">
+          <button v-if="searchOpen && query" type="submit" class="site-search" aria-label="Search"><v-icon icon="mdi-arrow-right" /></button>
+          <button v-else type="button" class="site-search" aria-label="Search products" :aria-expanded="searchOpen" @click="toggleSearch"><v-icon :icon="searchOpen ? 'mdi-close' : 'mdi-magnify'" /></button>
+        </form>
         <NuxtLink to="/contact" class="site-contact">Get in Touch</NuxtLink>
         <button class="site-menu-toggle" type="button" :aria-expanded="menuOpen" aria-label="Toggle menu" @click="menuOpen = !menuOpen">
           <v-icon :icon="menuOpen ? 'mdi-close' : 'mdi-menu'" />
@@ -29,8 +47,12 @@ const menuOpen = ref(false)
       </div>
     </div>
     <nav v-if="menuOpen" class="site-mobile-menu" aria-label="Mobile navigation">
+      <form class="site-mobile-search" role="search" @submit.prevent="runSearch">
+        <input v-model="query" type="search" placeholder="Search products..." aria-label="Search products">
+        <button type="submit" aria-label="Search"><v-icon icon="mdi-magnify" /></button>
+      </form>
       <NuxtLink to="/products" @click="menuOpen=false">Products</NuxtLink>
-      <NuxtLink to="/ambiance" @click="menuOpen=false">Our Verticals</NuxtLink>
+      <NuxtLink to="/categories" @click="menuOpen=false">Categories</NuxtLink>
       <NuxtLink to="/about" @click="menuOpen=false">About Us</NuxtLink>
       <NuxtLink to="/careers" @click="menuOpen=false">Careers</NuxtLink>
       <NuxtLink to="/contact" @click="menuOpen=false">Contact</NuxtLink>

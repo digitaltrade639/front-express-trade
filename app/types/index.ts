@@ -17,12 +17,24 @@ export interface Subcategory {
 export interface ProductVariant {
   name: string
   value: string
+  sku?: string
+}
+
+export interface SpecGroup {
+  group: string
+  items: { key: string; value: string }[]
 }
 
 export interface ProductDocument {
   name: string
   url: string
-  type: 'Datasheet' | 'Catalogue'
+  type: 'Datasheet' | 'Catalogue' | 'Other'
+  html?: string
+}
+
+export interface PdfMatch {
+  documentTitle: string
+  snippet: string
 }
 
 export interface Product {
@@ -30,6 +42,7 @@ export interface Product {
   name: string
   slug: string
   category: string
+  categorySlug?: string
   subcategory: string
   image: string
   gallery: string[]
@@ -39,11 +52,14 @@ export interface Product {
   finish: string[]
   features: string[]
   specs: Record<string, string>
+  specGroups?: SpecGroup[]
   variants: ProductVariant[]
   documents: ProductDocument[]
   brand: string
   isAmbiance?: boolean
   createdAt: string
+  related?: Product[]
+  pdfMatch?: PdfMatch | null
 }
 
 export interface HeroSlide {
@@ -56,6 +72,16 @@ export interface HeroSlide {
   ctaLabel: string
   destination: string
   image: string
+  imageMobile?: string
   alt: string
   mobileImagePosition?: string
+}
+
+export interface Job {
+  title: string
+  slug: string
+  location: string
+  employmentType: string
+  description: string
+  createdAt: string
 }

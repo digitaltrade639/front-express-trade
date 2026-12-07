@@ -4,18 +4,18 @@ import { subscribeNewsletter } from '~/services/api'
 
 const newsletter = reactive({ email: '', consent: false })
 const newsletterLoading = ref(false)
-const newsletterStatus = ref('')
+const { message: fbMessage, type: fbType, ok, fail, clear } = useFormFeedback()
 
 async function submitNewsletter() {
   newsletterLoading.value = true
-  newsletterStatus.value = ''
+  clear()
   try {
     const response = await subscribeNewsletter(newsletter)
-    newsletterStatus.value = response.message
+    ok(response.message)
     newsletter.email = ''
     newsletter.consent = false
   } catch {
-    newsletterStatus.value = 'Please try again.'
+    fail('Please try again.')
   } finally {
     newsletterLoading.value = false
   }
@@ -81,13 +81,13 @@ async function submitNewsletter() {
         </div>
         <div class="site-footer__newsletter">
           <h2>Newsletter</h2>
-          <form class="site-footer__form" @submit.prevent="submitNewsletter">
+          <form class="site-footer__form" :class="{ 'form-busy': newsletterLoading }" @submit.prevent="submitNewsletter">
             <label class="sr-only" for="newsletter">Email address</label>
             <input id="newsletter" v-model="newsletter.email" type="email" placeholder="Email address" autocomplete="email" pattern="[^@\s]+@[^@\s]+\.[^@\s]+" maxlength="254" title="Enter an email address like test@gmail.com." required>
-            <button type="submit" :disabled="newsletterLoading || !newsletter.consent">{{ newsletterLoading ? 'Joining...' : 'Join' }}</button>
+            <button type="submit" :disabled="newsletterLoading || !newsletter.consent" :class="{ 'btn-loading': newsletterLoading }">{{ newsletterLoading ? 'Joining' : 'Join' }}</button>
           </form>
           <label class="site-footer__consent"><input v-model="newsletter.consent" type="checkbox" required> <span>I consent to receive updates.</span></label>
-          <p v-if="newsletterStatus" role="status">{{ newsletterStatus }}</p>
+          <FormFeedback class="mt-3" dark :message="fbMessage" :type="fbType" @dismiss="clear" />
         </div>
       </div>
     </div>
