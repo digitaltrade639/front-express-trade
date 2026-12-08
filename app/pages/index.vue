@@ -29,8 +29,8 @@ useSeoMeta(ambiance
     })
 
 const verticals = computed(() => [
-  { name: '9Greens', tagline: 'Sustainable solutions for a greener future.', available: false, icon: 'mdi-leaf', image: '/images/home/hero-1-express.png' },
-  { name: 'Ambiance', tagline: 'Premium lighting for beautiful spaces.', available: true, to: settings.value?.ambianceUrl || '/ambiance', icon: 'mdi-lightbulb-outline', image: '/images/home/hero-2-ambiance.png' },
+  { name: '9Greens', tagline: 'Sustainable solutions for a greener future.', available: true, to: 'https://9greens.in/', cta: 'Explore 9Greens', icon: 'mdi-leaf', image: '/images/home/hero-1-express.png' },
+  { name: 'Ambiance', tagline: 'Premium lighting for beautiful spaces.', available: true, to: settings.value?.ambianceUrl || '/ambiance', cta: 'Explore Ambiance', icon: 'mdi-lightbulb-outline', image: '/images/home/hero-2-ambiance.png' },
   { name: 'Electrize', tagline: 'Reliable electrical solutions for every need.', available: false, icon: 'mdi-lightning-bolt-outline', image: '/images/home/hero-4-electrical.png' }
 ])
 
@@ -105,7 +105,7 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
               <div>
                 <h3>{{ vertical.name }}</h3>
                 <p>{{ vertical.tagline }}</p>
-                <ExternalLink v-if="vertical.available" :to="vertical.to!" class="home-vertical__link">Explore Ambiance <v-icon icon="mdi-arrow-right" /></ExternalLink>
+                <ExternalLink v-if="vertical.available" :to="vertical.to!" class="home-vertical__link">{{ vertical.cta }} <v-icon icon="mdi-arrow-right" /></ExternalLink>
                 <span v-else class="home-vertical__coming">Coming soon</span>
               </div>
             </div>
