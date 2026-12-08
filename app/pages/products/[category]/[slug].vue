@@ -175,6 +175,9 @@ useSeoMeta({
 /* .catalogue-view { background: #f6f6f8; } */
 .catalogue-view__body { padding: 0 0 56px; }
 .catalogue-view__body > :deep(.pdf-viewer) { border: 0; box-shadow: none; }
+@media (max-width: 768px) {
+  .catalogue-view__inner.catalogue-view__body { width: 100%; }
+}
 .catalogue-view__spin { animation: cv-spin 1s linear infinite; }
 @keyframes cv-spin { to { transform: rotate(360deg); } }
 .catalogue-view__empty { text-align: center; background: #fff; border-radius: 16px; padding: 56px 24px; box-shadow: 0 10px 30px rgba(20,20,30,.08); display: grid; justify-items: center; gap: 10px; }
