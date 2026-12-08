@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import logoUrl from '~/assets/logo.svg'
+import expressLogoUrl from '~/assets/logo.svg'
+import ambianceLogoUrl from '~/assets/ambiance-logo-dark.svg'
 import { getSiteSettings } from '~/services/api'
 
 const route = useRoute()
 const { data: settings } = useAsyncData('site-settings', getSiteSettings)
 // Inside /ambiance the same button takes visitors back to the main website.
 const inAmbiance = computed(() => route.path === '/ambiance' || route.path.startsWith('/ambiance/'))
+const logoUrl = computed(() => inAmbiance.value ? ambianceLogoUrl : expressLogoUrl)
 const p = (path: string) => inAmbiance.value ? (path === '/' ? '/ambiance' : `/ambiance${path}`) : path
 const switcher = computed(() => inAmbiance.value
   ? { to: '/', label: 'Express', hover: 'Go back', icon: 'mdi-arrow-left', cls: 'site-switch--home' }
@@ -32,8 +34,8 @@ function runSearch() {
 <template>
   <header class="site-header">
     <div class="site-header__inner">
-      <NuxtLink to="/" class="site-brand" aria-label="Express Tradecom home">
-        <img class="site-brand__logo" :src="logoUrl" alt="Express Tradecom Private Limited">
+      <NuxtLink :to="p('/')" class="site-brand" :aria-label="inAmbiance ? 'Ambiance home' : 'Express Tradecom home'">
+        <img class="site-brand__logo" :class="{ 'site-brand__logo--ambiance': inAmbiance }" :src="logoUrl" :alt="inAmbiance ? 'Ambiance' : 'Express Tradecom Private Limited'">
       </NuxtLink>
       
       <nav class="site-nav" aria-label="Primary navigation">

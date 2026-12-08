@@ -1,4 +1,4 @@
-import { categories, heroSlides, products, testimonials as mockTestimonials } from '~/data/mock'
+import { categories, products, testimonials as mockTestimonials } from '~/data/mock'
 import type { Brand, Category, Testimonial, HeroSlide, Job, PdfMatch, Product, ProductDocument, SpecGroup } from '~/types'
 
 export interface ProductParams {
@@ -171,6 +171,7 @@ interface BannerDto {
   alt?: string
   button_label?: string
   link_url?: string
+  is_ambiance?: boolean
 }
 
 // The API has a single `title`; the hero highlights its last part (after " for ", " by " or " & ", else the last two words).
@@ -184,30 +185,29 @@ function splitTitle(title: string) {
   return { headline: words.slice(0, -2).join(' '), highlightedText: words.slice(-2).join(' ') }
 }
 
-const toSlide = (b: BannerDto): HeroSlide => ({
+const toSlide = (b: BannerDto, ambiance = false): HeroSlide => ({
   id: String(b.id),
   enabled: true,
   eyebrow: '',
   ...splitTitle(b.title),
   copy: b.subtitle ?? '',
   ctaLabel: b.button_label || 'Explore Products',
-  destination: b.link_url || '/products',
+  destination: b.link_url || (ambiance ? '/ambiance/products' : '/products'),
   image: b.image_desktop,
   imageMobile: b.image_mobile || undefined,
   alt: b.alt || b.title,
   mobileImagePosition: 'right center'
 })
 
-// GET /api/v1/banners/ -> { status, message, data: Banner[] }. Falls back to the built-in slides if the API is empty or down.
+// GET /api/v1/banners/?is_ambiance= -> { status, message, data: Banner[] }. Banners come only from the backend (no built-in slides).
 export async function getHeroSlides(ambiance = false): Promise<HeroSlide[]> {
-  // The Ambiance home has its own hero; the banners API has no per-vertical filter.
-  if (ambiance) return heroSlides.filter(s => s.id === 'ambiance').map(s => ({ ...s, destination: '/ambiance/products' }))
-  if (useMockForms()) return heroSlides
   try {
-    const data = await apiGet<BannerDto[]>('/banners/')
-    return data?.length ? data.map(toSlide) : heroSlides
+    const data = await apiGet<BannerDto[]>('/banners/', { is_ambiance: ambiance })
+    // Filter here too, in case the backend ignores the param but returns the field.
+    const mine = (data ?? []).filter(b => b.is_ambiance === undefined || b.is_ambiance === ambiance)
+    return mine.map(b => toSlide(b, ambiance))
   } catch {
-    return heroSlides
+    return []
   }
 }
 

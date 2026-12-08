@@ -32,10 +32,10 @@ watch(() => props.message, async (m) => {
 .ff--success { border-color: #bfe6cb; background: #effaf2; color: #1d6b38; }
 .ff--error { border-color: #f5c2c5; background: #fff1f2; color: #a8101a; }
 .ff--dark.ff--success { border-color: rgba(74, 222, 128, .4); background: rgba(22, 163, 74, .16); color: #b8f5cd; }
-.ff--dark.ff--error { border-color: rgba(255, 120, 130, .45); background: rgba(225, 6, 19, .18); color: #ffc9cd; }
+.ff--dark.ff--error { border-color: rgba(255, 120, 130, .45); background: rgba(var(--brand-red-rgb), .18); color: #ffc9cd; }
 .ff__icon { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; color: #fff; }
 .ff--success .ff__icon { background: #16a34a; animation: ff-pop .4s cubic-bezier(.2, 1.4, .4, 1); }
-.ff--error .ff__icon { background: #e10613; animation: ff-shake .45s ease; }
+.ff--error .ff__icon { background: var(--brand-red); animation: ff-shake .45s ease; }
 .ff__icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .ff__check, .ff__cross { stroke-dasharray: 30; stroke-dashoffset: 30; animation: ff-draw .4s .15s ease forwards; }
 .ff__text { flex: 1; min-width: 0; margin: 0; }

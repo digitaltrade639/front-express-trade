@@ -1,7 +1,11 @@
 <script setup lang="ts">
-import whiteLogoUrl from '~/assets/white-logo.svg'
+import expressWhiteLogoUrl from '~/assets/white-logo.svg'
+import ambianceWhiteLogoUrl from '~/assets/ambiance-logo-light.svg'
 import { subscribeNewsletter } from '~/services/api'
 
+const route = useRoute()
+const inAmbiance = computed(() => route.path === '/ambiance' || route.path.startsWith('/ambiance/'))
+const whiteLogoUrl = computed(() => inAmbiance.value ? ambianceWhiteLogoUrl : expressWhiteLogoUrl)
 const newsletter = reactive({ email: '', consent: false })
 const newsletterLoading = ref(false)
 const { message: fbMessage, type: fbType, ok, fail, clear } = useFormFeedback()
@@ -27,8 +31,8 @@ async function submitNewsletter() {
   <footer class="site-footer">
     <div class="site-footer__main">
       <div class="site-footer__brand">
-        <NuxtLink to="/" aria-label="Express Tradecom home">
-          <img class="site-footer__logo" :src="whiteLogoUrl" alt="Express Tradecom Private Limited" width="499.63" height="112.46">
+        <NuxtLink :to="inAmbiance ? '/ambiance' : '/'" :aria-label="inAmbiance ? 'Ambiance home' : 'Express Tradecom home'">
+          <img class="site-footer__logo" :class="{ 'site-footer__logo--ambiance': inAmbiance }" :src="whiteLogoUrl" :alt="inAmbiance ? 'Ambiance' : 'Express Tradecom Private Limited'" width="499.63" height="112.46">
         </NuxtLink>
         <p class="site-footer__description">Reliable electrical and lighting solutions for homes and projects.</p>
         <nav class="site-footer__socials" aria-label="Social media">

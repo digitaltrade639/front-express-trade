@@ -70,15 +70,15 @@ const title = computed(() => {
 .cat-chips { display: flex; gap: 0.5rem; margin-bottom: 1.6rem; padding-bottom: 0.2rem; overflow-x: auto; scrollbar-width: none; }
 .cat-chips::-webkit-scrollbar { display: none; }
 .cat-chips a { flex: none; padding: 0.55rem 1.05rem; border: 1px solid #e6e2dc; border-radius: 999px; background: #fff; color: #4c4945; font-size: 0.82rem; font-weight: 600; text-decoration: none; transition: all 0.18s ease; }
-.cat-chips a:hover { border-color: #e10613; color: #e10613; }
-.cat-chips a.is-active { border-color: #e10613; background: #e10613; color: #fff; box-shadow: 0 6px 16px rgb(225 6 19 / 25%); }
+.cat-chips a:hover { border-color: var(--brand-red); color: var(--brand-red); }
+.cat-chips a.is-active { border-color: var(--brand-red); background: var(--brand-red); color: #fff; box-shadow: 0 6px 16px rgba(var(--brand-red-rgb), 25%); }
 .cat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
 .cat-empty { display: grid; justify-items: center; padding: 4rem 1rem; border: 1px dashed #dedad4; border-radius: 12px; background: #fff; text-align: center; }
 .cat-empty__icon { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: 50%; background: #f5f2ee; color: #77736f; }
 .cat-empty h3 { margin: 1rem 0 0.35rem; color: #242321; font-size: 1.1rem; }
 .cat-empty p { margin: 0; color: #77736f; font-size: 0.86rem; }
 .cat-back { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 2rem; padding: 0.7rem 1.2rem; border: 1px solid #e6e2dc; border-radius: 999px; background: #fff; color: #33302c; font-size: 0.85rem; font-weight: 650; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
-.cat-back:hover { border-color: #e10613; color: #e10613; }
+.cat-back:hover { border-color: var(--brand-red); color: var(--brand-red); }
 @media (max-width: 1100px) { .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) { .cat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; } .cat-total { margin-top: 1.4rem; } }
 @media (max-width: 380px) { .cat-grid { grid-template-columns: 1fr; } }

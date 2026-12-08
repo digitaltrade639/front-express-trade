@@ -54,7 +54,7 @@ function onClick(event: MouseEvent, product: Product) {
 .catalogue-product:hover .home-product__image img { transform: scale(1.06); }
 .catalogue-product__badge {
   position: absolute; top: 12px; left: 12px; padding: 5px 11px; border-radius: 999px;
-  background: rgb(255 255 255 / 92%); color: #b8040f; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em;
+  background: rgb(255 255 255 / 92%); color: var(--brand-red-dark); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.02em;
   backdrop-filter: blur(6px); box-shadow: 0 2px 8px rgb(0 0 0 / 8%);
 }
 .catalogue-product .home-product__body { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; min-height: 140px; padding: 1.1rem 1.15rem 1rem; }
@@ -63,13 +63,13 @@ function onClick(event: MouseEvent, product: Product) {
   display: -webkit-box; overflow: hidden; margin: 0.5rem 0 0; color: #77736f; font-size: 0.82rem; line-height: 1.55;
   -webkit-box-orient: vertical; -webkit-line-clamp: 2;
 }
-.catalogue-product__match { display: grid; gap: 4px; margin: 0.7rem 0 0; padding: 9px 11px; border-left: 3px solid #e10613; border-radius: 4px 8px 8px 4px; background: #fff7f7; color: #5b5651; font-size: 0.74rem; line-height: 1.5; }
-.catalogue-product__match > span:first-child { display: inline-flex; align-items: center; gap: 4px; color: #b8040f; font-weight: 700; }
+.catalogue-product__match { display: grid; gap: 4px; margin: 0.7rem 0 0; padding: 9px 11px; border-left: 3px solid var(--brand-red); border-radius: 4px 8px 8px 4px; background: #fff7f7; color: #5b5651; font-size: 0.74rem; line-height: 1.5; }
+.catalogue-product__match > span:first-child { display: inline-flex; align-items: center; gap: 4px; color: var(--brand-red-dark); font-weight: 700; }
 .catalogue-product__match > span:last-child { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
 .catalogue-product__match :deep(mark) { padding: 0 2px; border-radius: 2px; background: #ffe08a; color: inherit; }
 .catalogue-product .home-product__link { font-size: 0.82rem; font-weight: 650; }
 .catalogue-product .home-round-arrow { display: grid; width: 2rem; height: 2rem; place-items: center; border: 1px solid #f1c7c9; border-radius: 50%; transition: background 0.2s, color 0.2s; }
-.catalogue-product:hover .home-round-arrow { background: #e10613; border-color: #e10613; color: #fff; }
+.catalogue-product:hover .home-round-arrow { background: var(--brand-red); border-color: var(--brand-red); color: #fff; }
 .catalogue-product .home-round-arrow :deep(.v-icon) { font-size: 1rem; }
 @media (max-width: 600px) {
   .catalogue-product { border-radius: 12px; }

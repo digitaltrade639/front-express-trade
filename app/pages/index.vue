@@ -29,9 +29,9 @@ useSeoMeta(ambiance
     })
 
 const verticals = computed(() => [
-  { name: '9Greens', tagline: 'Sustainable solutions for a greener future.', available: true, to: 'https://9greens.in/', cta: 'Explore 9Greens', icon: 'mdi-leaf', image: '/images/home/hero-1-express.png' },
-  { name: 'Ambiance', tagline: 'Premium lighting for beautiful spaces.', available: true, to: settings.value?.ambianceUrl || '/ambiance', cta: 'Explore Ambiance', icon: 'mdi-lightbulb-outline', image: '/images/home/hero-2-ambiance.png' },
-  { name: 'Electrize', tagline: 'Reliable electrical solutions for every need.', available: false, icon: 'mdi-lightning-bolt-outline', image: '/images/home/hero-4-electrical.png' }
+  { name: '9Greens', tagline: 'Sustainable solutions for a greener future.', available: true, to: 'https://9greens.in/', cta: 'Explore 9Greens', icon: 'mdi-leaf', image: '/images/placeholder.svg' },
+  { name: 'Ambiance', tagline: 'Premium lighting for beautiful spaces.', available: true, to: settings.value?.ambianceUrl || '/ambiance', cta: 'Explore Ambiance', icon: 'mdi-lightbulb-outline', image: '/images/placeholder.svg' },
+  { name: 'Electrize', tagline: 'Reliable electrical solutions for every need.', available: false, icon: 'mdi-lightning-bolt-outline', image: '/images/placeholder.svg' }
 ])
 
 const tRail = ref<HTMLElement | null>(null)
@@ -45,7 +45,7 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
 
 <template>
   <div class="home-page">
-    <HeroCarousel v-if="slides" :slides="slides" />
+    <HeroCarousel v-if="slides?.length" :slides="slides" />
 
     <section class="home-section home-section--categories">
       <div class="home-container">
@@ -162,7 +162,7 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
           <h2>Multiple locations across India for better service and support.</h2>
           <NuxtLink to="/contact" class="home-button home-button--light">View Branch Locations <v-icon icon="mdi-arrow-right" /></NuxtLink>
         </div>
-        <img src="/images/home/hero-4-electrical.png" alt="Express Tradecom location image placeholder" loading="lazy">
+        <img src="/images/placeholder.svg" alt="Express Tradecom location image placeholder" loading="lazy">
       </div>
     </section>
   </div>
@@ -171,15 +171,15 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
 <style scoped>
 .home-brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
 .home-brand { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #ece8e2; border-radius: 14px; background: #fff; color: #242321; text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }
-.home-brand:hover { border-color: #e10613; box-shadow: 0 10px 26px rgb(34 33 31 / 8%); transform: translateY(-2px); }
+.home-brand:hover { border-color: var(--brand-red); box-shadow: 0 10px 26px rgb(34 33 31 / 8%); transform: translateY(-2px); }
 .home-brand__logo { display: grid; flex: none; width: 56px; height: 56px; place-items: center; border-radius: 12px; background: #f5f2ee; overflow: hidden; }
 .home-brand__logo img { max-width: 78%; max-height: 78%; object-fit: contain; }
-.home-brand__logo strong { color: #e10613; font-size: 1.5rem; font-weight: 700; }
+.home-brand__logo strong { color: var(--brand-red); font-size: 1.5rem; font-weight: 700; }
 .home-brand__name { flex: 1; font-size: 1rem; font-weight: 650; }
 .home-brand__arrow { color: #9a958e; font-size: 1.1rem; transition: color .2s, transform .2s; }
-.home-brand:hover .home-brand__arrow { color: #e10613; transform: translate(2px, -2px); }
+.home-brand:hover .home-brand__arrow { color: var(--brand-red); transform: translate(2px, -2px); }
 @media (max-width: 600px) { .home-brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .home-brand { padding: 10px; gap: 10px; } .home-brand__logo { width: 44px; height: 44px; } .home-brand__name { font-size: .9rem; } .home-brand__arrow { display: none; } }
-.home-section--testimonials { scroll-margin-top: 90px; }
+.home-section--testimonials { scroll-margin-top: 90px; padding-bottom: clamp(36px, 5vw, 64px); }
 /* 3 cards per view; arrows (or swipe) move one view at a time. */
 .home-testimonial-track { display: flex; align-items: stretch; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 10px; }
 .home-testimonial-track::-webkit-scrollbar { display: none; }

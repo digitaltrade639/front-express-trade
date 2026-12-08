@@ -56,15 +56,15 @@ onClickOutside(root, () => { open.value = false })
 .app-select { position: relative; display: inline-block; }
 .app-select__trigger { display: flex; align-items: center; gap: 0.6rem; width: 100%; height: 3.1rem; padding: 0 1rem 0 0.95rem; border: 1px solid #e6e2dc; border-radius: 999px; background: #fff; color: #4c4945; font: inherit; font-size: 0.86rem; font-weight: 600; text-align: left; cursor: pointer; box-shadow: 0 2px 10px rgb(34 33 31 / 4%); transition: border-color 0.2s, box-shadow 0.2s; }
 .app-select__trigger:hover { border-color: #d3cec6; }
-.app-select__trigger:focus-visible, .app-select.is-open .app-select__trigger { border-color: #e10613; outline: 0; box-shadow: 0 0 0 4px rgb(225 6 19 / 10%); }
+.app-select__trigger:focus-visible, .app-select.is-open .app-select__trigger { border-color: var(--brand-red); outline: 0; box-shadow: 0 0 0 4px rgba(var(--brand-red-rgb), 10%); }
 .app-select__icon { color: #9a958e; font-size: 1.15rem; }
 .app-select__value { flex: 1; min-width: 6.5rem; white-space: nowrap; }
 .app-select__chevron { color: #9a958e; font-size: 1.2rem; transition: transform 0.2s; }
-.app-select.is-open .app-select__chevron { transform: rotate(180deg); color: #e10613; }
+.app-select.is-open .app-select__chevron { transform: rotate(180deg); color: var(--brand-red); }
 .app-select__menu { position: absolute; z-index: 30; top: calc(100% + 0.45rem); right: 0; min-width: 100%; margin: 0; padding: 0.35rem; border: 1px solid #ece8e2; border-radius: 14px; background: #fff; box-shadow: 0 16px 40px rgb(34 33 31 / 14%); list-style: none; transform-origin: top right; }
 .app-select__menu li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 0.8rem; border-radius: 10px; color: #4c4945; font-size: 0.86rem; font-weight: 550; white-space: nowrap; cursor: pointer; }
 .app-select__menu li.is-active { background: #f5f2ee; }
-.app-select__menu li.is-selected { color: #e10613; font-weight: 650; }
+.app-select__menu li.is-selected { color: var(--brand-red); font-weight: 650; }
 .app-select__menu li .v-icon { font-size: 1.05rem; }
 .app-select-pop-enter-active, .app-select-pop-leave-active { transition: opacity 0.15s, transform 0.15s; }
 .app-select-pop-enter-from, .app-select-pop-leave-to { opacity: 0; transform: translateY(-6px) scale(0.98); }

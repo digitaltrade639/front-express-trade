@@ -53,7 +53,7 @@ const clock = computed(() => `${Math.floor(elapsed.value / 60)}:${String(elapsed
 </template>
 
 <style scoped>
-.mp { border: 1px solid #ececef; border-radius: 14px; padding: 16px; background: linear-gradient(135deg, #fff, #fff5f5); box-shadow: 0 6px 20px rgba(225, 6, 19, .08); }
+.mp { border: 1px solid #ececef; border-radius: 14px; padding: 16px; background: linear-gradient(135deg, #fff, #fff5f5); box-shadow: 0 6px 20px rgba(var(--brand-red-rgb), .08); }
 .mp--ready { background: linear-gradient(135deg, #fff, #f1fbf4); box-shadow: 0 6px 20px rgba(22, 163, 74, .12); }
 .mp__row { display: flex; align-items: center; gap: 14px; }
 .mp__text { flex: 1; min-width: 0; }
@@ -61,23 +61,23 @@ const clock = computed(() => `${Math.floor(elapsed.value / 60)}:${String(elapsed
 .mp__title--plain { font-weight: 600; }
 .mp__sub { margin: 2px 0 0; font-size: 12.5px; color: #6b7076; }
 
-.mp__pulse { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #E10613; color: #fff; }
-.mp__pulse::before, .mp__pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #E10613; animation: mp-ring 1.8s ease-out infinite; }
+.mp__pulse { position: relative; flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--brand-red); color: #fff; }
+.mp__pulse::before, .mp__pulse::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--brand-red); animation: mp-ring 1.8s ease-out infinite; }
 .mp__pulse::after { animation-delay: .9s; }
 @keyframes mp-ring { from { transform: scale(1); opacity: .6; } to { transform: scale(1.9); opacity: 0; } }
 
 .mp__dots { display: inline-flex; gap: 3px; margin-left: 4px; vertical-align: middle; }
-.mp__dots i { width: 5px; height: 5px; border-radius: 50%; background: #E10613; animation: mp-bounce 1.2s infinite ease-in-out; }
+.mp__dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--brand-red); animation: mp-bounce 1.2s infinite ease-in-out; }
 .mp__dots i:nth-child(2) { animation-delay: .15s; }
 .mp__dots i:nth-child(3) { animation-delay: .3s; }
 @keyframes mp-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: .4; } 40% { transform: translateY(-5px); opacity: 1; } }
 
-.mp__live { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: #fee9ea; color: #E10613; font-size: 11px; font-weight: 800; letter-spacing: .08em; }
-.mp__live b { width: 7px; height: 7px; border-radius: 50%; background: #E10613; animation: mp-blink 1.2s infinite; }
+.mp__live { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; background: #fee9ea; color: var(--brand-red); font-size: 11px; font-weight: 800; letter-spacing: .08em; }
+.mp__live b { width: 7px; height: 7px; border-radius: 50%; background: var(--brand-red); animation: mp-blink 1.2s infinite; }
 @keyframes mp-blink { 50% { opacity: .2; } }
 
 .mp__bar { height: 5px; margin-top: 14px; border-radius: 999px; background: #f0d9db; overflow: hidden; }
-.mp__bar span { position: relative; display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #E10613, #ff6b73); transition: width 1s linear; overflow: hidden; }
+.mp__bar span { position: relative; display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--brand-red), var(--brand-red-light)); transition: width 1s linear; overflow: hidden; }
 .mp__bar span::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .6), transparent); animation: mp-shimmer 1.4s infinite; }
 @keyframes mp-shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 .mp__time { margin: 6px 0 0; font-size: 11.5px; color: #8a8f95; font-variant-numeric: tabular-nums; }

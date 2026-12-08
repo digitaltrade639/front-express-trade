@@ -134,7 +134,7 @@ useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electric
 .catalogue-empty-icon { display: grid; width: 3rem; height: 3rem; place-items: center; border-radius: 50%; background: #f5f2ee; color: #77736f; }
 .catalogue-empty h2 { margin: 1rem 0 0.35rem; color: #242321; font-size: 1.1rem; }
 .catalogue-empty p { margin: 0; color: #77736f; font-size: 0.86rem; }
-.catalogue-empty-action { margin-top: 1rem; padding: 0.55rem 0.9rem; border: 0; border-radius: 6px; background: #e10613; color: #fff; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+.catalogue-empty-action { margin-top: 1rem; padding: 0.55rem 0.9rem; border: 0; border-radius: 6px; background: var(--brand-red); color: #fff; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
 @media (max-width: 380px) {
   .catalogue-total { margin-top: 1rem; }
   .catalogue-grid { grid-template-columns: 1fr; }
@@ -144,16 +144,16 @@ useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electric
 .catalogue-search { position: relative; display: flex; flex: 1; align-items: center; min-width: 0; }
 .catalogue-search > .v-icon { position: absolute; left: 1rem; color: #9a958e; font-size: 1.2rem; pointer-events: none; }
 .catalogue-search input { width: 100%; height: 3.1rem; padding: 0 2.8rem 0 2.9rem; border: 1px solid #e6e2dc; border-radius: 999px; background: #fff; color: #242321; font: inherit; font-size: 0.92rem; box-shadow: 0 2px 10px rgb(34 33 31 / 4%); transition: border-color 0.2s, box-shadow 0.2s; }
-.catalogue-search input:focus { border-color: #e10613; outline: 0; box-shadow: 0 0 0 4px rgb(225 6 19 / 10%); }
+.catalogue-search input:focus { border-color: var(--brand-red); outline: 0; box-shadow: 0 0 0 4px rgba(var(--brand-red-rgb), 10%); }
 .catalogue-search button { position: absolute; right: 0.55rem; display: grid; width: 2rem; height: 2rem; place-items: center; border: 0; border-radius: 50%; background: #f3f1ed; color: #6b6762; cursor: pointer; }
 .catalogue-sort { flex: none; }
 .catalogue-chips { display: flex; gap: 0.5rem; margin-bottom: 1.4rem; padding-bottom: 0.2rem; overflow-x: auto; scrollbar-width: none; }
 .catalogue-chips::-webkit-scrollbar { display: none; }
 .catalogue-chips button { flex: none; padding: 0.55rem 1.05rem; border: 1px solid #e6e2dc; border-radius: 999px; background: #fff; color: #4c4945; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.18s ease; }
-.catalogue-chips button:hover { border-color: #e10613; color: #e10613; }
-.catalogue-chips button.is-active { border-color: #e10613; background: #e10613; color: #fff; box-shadow: 0 6px 16px rgb(225 6 19 / 25%); }
+.catalogue-chips button:hover { border-color: var(--brand-red); color: var(--brand-red); }
+.catalogue-chips button.is-active { border-color: var(--brand-red); background: var(--brand-red); color: #fff; box-shadow: 0 6px 16px rgba(var(--brand-red-rgb), 25%); }
 .catalogue-toolbar { min-height: 2.4rem; }
-.catalogue-clear { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.7rem; border: 0; border-radius: 999px; background: #fff0f1; color: #b8040f; font: inherit; font-size: 0.78rem; font-weight: 650; cursor: pointer; }
+.catalogue-clear { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.4rem 0.7rem; border: 0; border-radius: 999px; background: var(--brand-red-tint); color: var(--brand-red-dark); font: inherit; font-size: 0.78rem; font-weight: 650; cursor: pointer; }
 .catalogue-skeleton { overflow: hidden; border: 1px solid #ece8e2; border-radius: 16px; background: #fff; }
 .catalogue-skeleton span { display: block; aspect-ratio: 4 / 3; background: linear-gradient(100deg, #f1eee9 30%, #faf8f5 50%, #f1eee9 70%) 0 0 / 200% 100%; animation: cat-shimmer 1.3s infinite linear; }
 .catalogue-skeleton i { display: block; height: 0.8rem; margin: 1rem 1.1rem 0; border-radius: 6px; background: #f1eee9; animation: cat-shimmer 1.3s infinite linear; }
@@ -161,7 +161,7 @@ useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electric
 @keyframes cat-shimmer { to { background-position: -200% 0; } }
 .catalogue-pager { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2.2rem; color: #77736f; font-size: 0.85rem; }
 .catalogue-pager button { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.65rem 1.1rem; border: 1px solid #e6e2dc; border-radius: 999px; background: #fff; color: #33302c; font: inherit; font-size: 0.82rem; font-weight: 650; cursor: pointer; }
-.catalogue-pager button:hover:not(:disabled) { border-color: #e10613; color: #e10613; }
+.catalogue-pager button:hover:not(:disabled) { border-color: var(--brand-red); color: var(--brand-red); }
 .catalogue-pager button:disabled { opacity: 0.45; cursor: not-allowed; }
 @media (max-width: 1100px) { .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {

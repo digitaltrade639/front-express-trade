@@ -37,7 +37,7 @@ const focusAreas = [
           </div>
         </div>
         <div class="about-hero__visual">
-          <img src="/images/home/hero-1-express.png" alt="Warm lighting in a contemporary living space">
+          <img src="/images/placeholder.svg" alt="Warm lighting in a contemporary living space">
           <div class="about-hero__badge">
             <v-icon icon="mdi-lightning-bolt" />
             <span>Lighting <i></i> Electricals <i></i> Automation</span>

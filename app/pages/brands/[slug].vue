@@ -77,10 +77,10 @@ useSeoMeta({
 .brand-empty { display: grid; justify-items: center; padding: 4rem 1rem; border: 1px dashed #dedad4; border-radius: 12px; background: #fff; text-align: center; }
 .brand-empty h2 { margin: 0 0 0.35rem; color: #242321; font-size: 1.1rem; }
 .brand-empty p { margin: 0; color: #77736f; font-size: 0.86rem; }
-.brand-empty a { margin-top: 1rem; padding: 0.55rem 0.9rem; border-radius: 6px; background: #e10613; color: #fff; font-size: 0.82rem; font-weight: 600; text-decoration: none; }
+.brand-empty a { margin-top: 1rem; padding: 0.55rem 0.9rem; border-radius: 6px; background: var(--brand-red); color: #fff; font-size: 0.82rem; font-weight: 600; text-decoration: none; }
 .brand-pager { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2.2rem; color: #77736f; font-size: 0.85rem; }
 .brand-pager button { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.65rem 1.1rem; border: 1px solid #e6e2dc; border-radius: 999px; background: #fff; color: #33302c; font: inherit; font-size: 0.82rem; font-weight: 650; cursor: pointer; }
-.brand-pager button:hover:not(:disabled) { border-color: #e10613; color: #e10613; }
+.brand-pager button:hover:not(:disabled) { border-color: var(--brand-red); color: var(--brand-red); }
 .brand-pager button:disabled { opacity: 0.45; cursor: not-allowed; }
 @media (max-width: 1100px) { .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {

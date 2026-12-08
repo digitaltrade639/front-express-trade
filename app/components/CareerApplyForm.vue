@@ -154,8 +154,8 @@ async function submit() {
 
 <style scoped>
 #apply-form { width: 100%; scroll-margin-top: 90px; }
-.apply-chip { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; border-radius: 10px; background: #fff0f1; color: #b8040f; font-size: 14px; font-weight: 650; }
+.apply-chip { display: flex; align-items: center; gap: 8px; margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--brand-red-tint); color: var(--brand-red-dark); font-size: 14px; font-weight: 650; }
 .apply-chip span { flex: 1; min-width: 0; }
 .apply-chip button { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
-.apply-chip button:hover { background: rgba(225, 6, 19, .12); }
+.apply-chip button:hover { background: rgba(var(--brand-red-rgb), .12); }
 </style>

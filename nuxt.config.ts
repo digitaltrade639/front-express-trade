@@ -48,7 +48,8 @@ export default defineNuxtConfig({
   },
   fonts: {
     families: [
-      { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700] }
+      { name: 'Inter', provider: 'google', weights: [400, 500, 600, 700] },
+      { name: 'Manrope', provider: 'google', weights: [400, 500, 600, 700, 800] }
     ]
   },
   vuetify: {
@@ -63,6 +64,15 @@ export default defineNuxtConfig({
               primary: '#E10613',
               secondary: '#2E2E2E',
               surface: '#FFFFFF'
+            }
+          },
+          ambiance: {
+            dark: false,
+            colors: {
+              primary: '#CC9D58',
+              secondary: '#252525',
+              surface: '#FFFFFF',
+              background: '#F5F1EA'
             }
           }
         }

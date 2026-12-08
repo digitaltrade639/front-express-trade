@@ -1,15 +1,5 @@
 [
-  {
-    "title": "Modern Solutions for Brighter Spaces",
-    "subtitle": "Explore lighting, ceiling fans, home automation and electrical products for homes and workplaces.",
-    "image_desktop": "<upload: public/images/home/hero-1-express.png>",
-    "image_mobile": null,
-    "alt": "Modern living room with ring pendant lights",
-    "button_label": "Explore Products",
-    "link_url": "/products",
-    "order": 1,
-    "is_active": true
-  },
+  
   {
     "title": "Decorative Lighting by Ambiance",
     "subtitle": "Discover lighting that brings character to living rooms, dining areas and hospitality interiors.",
