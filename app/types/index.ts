@@ -92,6 +92,7 @@ export interface Brand {
   name: string
   slug: string
   logo: string
+  image: string
   description: string
 }
 

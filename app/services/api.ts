@@ -134,8 +134,8 @@ export async function getCategories(ambiance = false): Promise<Category[]> {
     .filter(c => found.categories.has(c.slug) || c.subcategories?.length)
 }
 
-interface BrandDto { id: number; name: string; slug: string; logo?: string | null; description?: string }
-const toBrand = (b: BrandDto): Brand => ({ id: String(b.id), name: b.name, slug: b.slug, logo: b.logo || '', description: b.description ?? '' })
+interface BrandDto { id: number; name: string; slug: string; logo?: string | null; image?: string | null; description?: string }
+const toBrand = (b: BrandDto): Brand => ({ id: String(b.id), name: b.name, slug: b.slug, logo: b.logo || '', image: b.image || '', description: b.description ?? '' })
 
 // GET /api/v1/brands/ and /brands/{slug}/ (no mock: with no API configured there are no brands).
 export async function getBrands(ambiance = false): Promise<Brand[]> {

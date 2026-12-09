@@ -76,14 +76,7 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
           <NuxtLink :to="sitePath('/brands')" class="home-text-link">View All Brands <v-icon icon="mdi-arrow-right" /></NuxtLink>
         </div>
         <div class="home-brand-grid">
-          <NuxtLink v-for="brand in brands" :key="brand.id" :to="sitePath(`/brands/${brand.slug}`)" class="home-brand">
-            <span class="home-brand__logo">
-              <img v-if="brand.logo" :src="brand.logo" :alt="brand.name" loading="lazy">
-              <strong v-else>{{ brand.name.charAt(0) }}</strong>
-            </span>
-            <span class="home-brand__name">{{ brand.name }}</span>
-            <v-icon icon="mdi-arrow-top-right" class="home-brand__arrow" aria-hidden="true" />
-          </NuxtLink>
+          <BrandCard v-for="brand in brands" :key="brand.id" :brand="brand" />
         </div>
       </div>
     </section>
@@ -169,16 +162,8 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
 </template>
 
 <style scoped>
-.home-brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; }
-.home-brand { position: relative; display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid #ece8e2; border-radius: 14px; background: #fff; color: #242321; text-decoration: none; transition: border-color .2s, box-shadow .2s, transform .2s; }
-.home-brand:hover { border-color: var(--brand-red); box-shadow: 0 10px 26px rgb(34 33 31 / 8%); transform: translateY(-2px); }
-.home-brand__logo { display: grid; flex: none; width: 56px; height: 56px; place-items: center; border-radius: 12px; background: #f5f2ee; overflow: hidden; }
-.home-brand__logo img { max-width: 78%; max-height: 78%; object-fit: contain; }
-.home-brand__logo strong { color: var(--brand-red); font-size: 1.5rem; font-weight: 700; }
-.home-brand__name { flex: 1; font-size: 1rem; font-weight: 650; }
-.home-brand__arrow { color: #9a958e; font-size: 1.1rem; transition: color .2s, transform .2s; }
-.home-brand:hover .home-brand__arrow { color: var(--brand-red); transform: translate(2px, -2px); }
-@media (max-width: 600px) { .home-brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .home-brand { padding: 10px; gap: 10px; } .home-brand__logo { width: 44px; height: 44px; } .home-brand__name { font-size: .9rem; } .home-brand__arrow { display: none; } }
+.home-brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
+@media (max-width: 600px) { .home-brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 .home-section--testimonials { scroll-margin-top: 90px; padding-bottom: clamp(36px, 5vw, 64px); }
 /* 3 cards per view; arrows (or swipe) move one view at a time. */
 .home-testimonial-track { display: flex; align-items: stretch; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 10px; }
