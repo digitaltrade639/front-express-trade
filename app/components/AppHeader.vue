@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import expressLogoUrl from '~/assets/logo.svg'
 import ambianceLogoUrl from '~/assets/ambiance-logo-dark.svg'
-import { getSiteSettings } from '~/services/api'
+import { getSiteSettings, getProducts } from '~/services/api'
+import type { Product } from '~/types'
 
 const route = useRoute()
 const { data: settings } = useAsyncData('site-settings', getSiteSettings)
@@ -18,14 +19,42 @@ const searchOpen = ref(false)
 const query = ref('')
 const searchInput = ref<HTMLInputElement | null>(null)
 
+const results = ref<Product[]>([])
+const searching = ref(false)
+const searched = ref(false)
+let timer: ReturnType<typeof setTimeout> | undefined
+let seq = 0
+
+watch(query, (value) => {
+  clearTimeout(timer)
+  const q = value.trim()
+  if (q.length < 2) { results.value = []; searching.value = false; searched.value = false; return }
+  searching.value = true
+  timer = setTimeout(async () => {
+    const id = ++seq
+    try {
+      const res = await getProducts({ ambiance: inAmbiance.value, search: q })
+      if (id === seq) results.value = res.items.slice(0, 6)
+    } catch {
+      if (id === seq) results.value = []
+    } finally {
+      if (id === seq) { searching.value = false; searched.value = true }
+    }
+  }, 300)
+})
+
+function closeSearch() { searchOpen.value = false; query.value = '' }
+
 async function toggleSearch() {
-  searchOpen.value = !searchOpen.value
-  if (searchOpen.value) { await nextTick(); searchInput.value?.focus() }
+  if (searchOpen.value) return closeSearch()
+  searchOpen.value = true
+  await nextTick()
+  searchInput.value?.focus()
 }
 function runSearch() {
   const q = query.value.trim()
   if (!q) return
-  searchOpen.value = false
+  closeSearch()
   menuOpen.value = false
   navigateTo({ path: p('/products'), query: { q } })
 }
@@ -51,9 +80,20 @@ function runSearch() {
 
       <div class="site-header__actions">
         <form class="site-searchbox" :class="{ 'site-searchbox--open': searchOpen }" role="search" @submit.prevent="runSearch">
-          <input ref="searchInput" v-model="query" type="search" placeholder="Search products..." aria-label="Search products" :tabindex="searchOpen ? 0 : -1" @keydown.esc="searchOpen = false">
+          <input ref="searchInput" v-model="query" type="search" placeholder="Search products..." aria-label="Search products" :tabindex="searchOpen ? 0 : -1" @keydown.esc="closeSearch">
           <button v-if="searchOpen && query" type="submit" class="site-search" aria-label="Search"><v-icon icon="mdi-arrow-right" /></button>
           <button v-else type="button" class="site-search" aria-label="Search products" :aria-expanded="searchOpen" @click="toggleSearch"><v-icon :icon="searchOpen ? 'mdi-close' : 'mdi-magnify'" /></button>
+          <div v-if="searchOpen && query.trim().length >= 2" class="site-search-results" role="listbox">
+            <p v-if="searching" class="site-search-results__msg">Searching...</p>
+            <template v-else-if="results.length">
+              <NuxtLink v-for="item in results" :key="item.id" :to="productPath(item)" class="site-search-results__item" @click="closeSearch">
+                <img v-if="item.image" :src="item.image" :alt="item.name" loading="lazy">
+                <span><strong>{{ item.name }}</strong><small>{{ item.brand }}<template v-if="item.category"> · {{ item.category }}</template></small></span>
+              </NuxtLink>
+              <NuxtLink :to="{ path: p('/products'), query: { q: query.trim() } }" class="site-search-results__all" @click="closeSearch">View all results</NuxtLink>
+            </template>
+            <p v-else-if="searched" class="site-search-results__msg">No products found.</p>
+          </div>
         </form>
         <ExternalLink :to="switcher.to" class="site-switch" :class="switcher.cls" :aria-label="`${switcher.hover}: ${switcher.label}`">
           <span class="site-switch__logo"><v-icon :icon="switcher.icon" aria-hidden="true" /></span>
@@ -66,10 +106,6 @@ function runSearch() {
       </div>
     </div>
     <nav v-if="menuOpen" class="site-mobile-menu" aria-label="Mobile navigation">
-      <form class="site-mobile-search" role="search" @submit.prevent="runSearch">
-        <input v-model="query" type="search" placeholder="Search products..." aria-label="Search products">
-        <button type="submit" aria-label="Search"><v-icon icon="mdi-magnify" /></button>
-      </form>
       <NuxtLink :to="p('/products')" @click="menuOpen=false">Products</NuxtLink>
       <NuxtLink :to="p('/categories')" @click="menuOpen=false">Categories</NuxtLink>
       <NuxtLink :to="p('/brands')" @click="menuOpen=false">Brands</NuxtLink>
@@ -78,10 +114,6 @@ function runSearch() {
         <NuxtLink to="/careers" @click="menuOpen=false">Careers</NuxtLink>
         <NuxtLink to="/contact" @click="menuOpen=false">Contact</NuxtLink>
       </template>
-      <ExternalLink :to="switcher.to" class="site-switch site-switch--mobile" :class="switcher.cls" @click="menuOpen=false">
-        <span class="site-switch__logo"><v-icon :icon="switcher.icon" aria-hidden="true" /></span>
-        <span class="site-switch__text"><span>{{ inAmbiance ? 'Back to Express Tradecom' : 'Explore Ambiance' }}</span></span>
-      </ExternalLink>
     </nav>
   </header>
   <nav class="mobile-tabs" aria-label="Quick navigation">
