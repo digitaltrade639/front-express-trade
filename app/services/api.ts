@@ -192,7 +192,8 @@ const toSlide = (b: BannerDto, ambiance = false): HeroSlide => ({
   ...splitTitle(b.title),
   copy: b.subtitle ?? '',
   ctaLabel: b.button_label || 'Explore Products',
-  destination: b.link_url || (ambiance ? '/ambiance/products' : '/products'),
+  // Ambiance banners always open the Ambiance product list, whatever link_url the backend sends.
+  destination: ambiance ? '/ambiance/products' : (b.link_url || '/products'),
   image: b.image_desktop,
   imageMobile: b.image_mobile || undefined,
   alt: b.alt || b.title,
