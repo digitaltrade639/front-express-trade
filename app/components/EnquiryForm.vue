@@ -3,7 +3,7 @@ import { submitProductEnquiry } from '~/services/api'
 import type { FormResponse } from '~/services/api'
 const props = defineProps<{ productSlug: string }>()
 const loading = ref(false)
-const status = ref('')
+const { message: fbMessage, type: fbType, ok, fail, clear } = useFormFeedback()
 const meetingPoll = useMeetingPoll()
 onMounted(() => meetingPoll.resume())
 const form = reactive({ name: '', email: '', phone: '', method: 'Call', dateTime: '', message: '', website: '' })
@@ -17,7 +17,7 @@ function updatePhone(event: Event) {
 async function submit() {
   if (form.website) return
   loading.value = true
-  status.value = ''
+  clear()
   try {
     const response = await submitProductEnquiry({
       product: props.productSlug,
@@ -29,14 +29,14 @@ async function submit() {
       message: form.message
     })
     const result = response as FormResponse
-    status.value = result.message
+    ok(result.message)
     trackEvent('enquiry_success', { form: 'product_enquiry', product: props.productSlug })
     const meeting = result.data?.meeting
     // Only live Google Meet enquiries (no callback_at) return a `meeting` to poll.
     if (meeting?.poll_url?.startsWith('/api/v1/meetings/')) meetingPoll.start(meeting)
     Object.assign(form, { name: '', email: '', phone: '', method: 'Call', dateTime: '', message: '', website: '' })
   } catch {
-    status.value = 'We could not submit your enquiry. Please try again.'
+    fail('We could not submit your enquiry. Please try again.')
   } finally {
     loading.value = false
   }
@@ -52,7 +52,7 @@ async function submit() {
     <label v-if="form.method !== 'Email'" class="text-sm font-medium">Preferred date and time<input v-model="form.dateTime" type="datetime-local" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-3"></label>
     <label class="text-sm font-medium">Requirement<textarea v-model="form.message" rows="3" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-3"></textarea></label>
     <button type="submit" :disabled="loading" class="rounded-lg bg-brand-red px-5 py-4 font-semibold text-white">{{ loading ? 'Submitting...' : 'Submit Enquiry' }}</button>
-    <p v-if="status" role="status" class="text-sm text-brand-dark">{{ status }}</p>
+    <FormFeedback :message="fbMessage" :type="fbType" @dismiss="clear" />
     <MeetingStatusPanel :state="meetingPoll.state.value" :meet-link="meetingPoll.meetLink.value" :message="meetingPoll.message.value" :wait-seconds="meetingPoll.waitSeconds.value" />
   </form>
 </template>
