@@ -942,6 +942,7 @@ select {
     overflow: hidden;
     min-height: 350px;
     background: #f3f0eb;
+    touch-action: pan-y;
 }
 .home-hero__image {
     position: absolute;

@@ -12,6 +12,7 @@ export type MeetingState = 'idle' | 'waiting' | 'ready' | 'delayed' | 'closed'
 
 const STORAGE_KEY = 'express_live_meeting'
 const MEET_PREFIX = 'https://meet.google.com/'
+const READY_VISIBLE_MS = 30 * 60_000 // the "Meet is ready" panel hides itself 30 minutes after the link first appears
 const DELAYED_MESSAGE = 'Our team will email you the link shortly.'
 
 /**
@@ -33,8 +34,27 @@ export function useMeetingPoll() {
   let delayedAt = 0
   let readyAt = 0
   let stopped = true
+  let hideTimer: ReturnType<typeof setTimeout> | null = null
 
   const clear = () => { if (timer) { clearTimeout(timer); timer = null } }
+
+  function persist() {
+    if (!meeting || typeof sessionStorage === 'undefined') return
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ meeting, startedAt, readyAt }))
+  }
+
+  function clearHideTimer() { if (hideTimer) { clearTimeout(hideTimer); hideTimer = null } }
+
+  // Hide the ready panel for good once READY_VISIBLE_MS have passed since it first appeared.
+  function armHideTimer() {
+    clearHideTimer()
+    hideTimer = setTimeout(() => {
+      stop(true)
+      state.value = 'idle'
+      meetLink.value = ''
+      message.value = ''
+    }, Math.max(0, readyAt + READY_VISIBLE_MS - Date.now()))
+  }
 
   function schedule(ms?: number) {
     clear()
@@ -52,6 +72,7 @@ export function useMeetingPoll() {
   function stop(forget = false) {
     stopped = true
     clear()
+    if (forget) clearHideTimer()
     if (forget && typeof sessionStorage !== 'undefined') sessionStorage.removeItem(STORAGE_KEY)
   }
 
@@ -68,7 +89,8 @@ export function useMeetingPoll() {
       const s = data.state ?? data.status
 
       if (s === 'ready' && data.meet_link?.startsWith(MEET_PREFIX)) {
-        if (state.value !== 'ready') readyAt = Date.now()
+        if (!readyAt) { readyAt = Date.now(); persist() }
+        if (!hideTimer) armHideTimer()
         state.value = 'ready'
         meetLink.value = data.meet_link
         message.value = body?.message ?? ''
@@ -116,27 +138,33 @@ export function useMeetingPoll() {
     if (!document.hidden && !stopped) { clear(); poll() }
   }
 
-  function start(m: LiveMeeting) {
+  function start(m: LiveMeeting, savedReadyAt = 0) {
     if (!m.poll_url?.startsWith('/api/v1/meetings/')) return
     stop()
     meeting = m
     baseInterval = interval = Math.max(1, m.poll_after_seconds || 3) * 1000
     errors = 0
     startedAt = Date.now()
-    delayedAt = readyAt = 0
+    delayedAt = 0
+    readyAt = savedReadyAt
+    clearHideTimer()
     stopped = false
     waitSeconds.value = m.wait_seconds || 300
     state.value = 'waiting'
     message.value = 'Preparing your meeting...'
     meetLink.value = ''
-    sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ meeting: m, startedAt }))
+    persist()
+    if (readyAt) armHideTimer()
     poll()
   }
 
   function resume() {
     try {
       const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || 'null')
-      if (saved?.meeting?.poll_url) start(saved.meeting)
+      if (!saved?.meeting?.poll_url) return
+      // Already shown for 30 minutes: don't bring it back after a reload.
+      if (saved.readyAt && Date.now() - saved.readyAt >= READY_VISIBLE_MS) { sessionStorage.removeItem(STORAGE_KEY); return }
+      start(saved.meeting, saved.readyAt || 0)
     }
     catch { sessionStorage.removeItem(STORAGE_KEY) }
   }
@@ -144,6 +172,7 @@ export function useMeetingPoll() {
   onMounted(() => document.addEventListener('visibilitychange', onVisibility))
   onBeforeUnmount(() => {
     document.removeEventListener('visibilitychange', onVisibility)
+    clearHideTimer()
     stop()
   })
 

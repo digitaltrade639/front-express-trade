@@ -18,6 +18,31 @@ const start = () => {
 }
 const next = () => { index.value = (index.value + 1) % enabled.value.length }
 const previous = () => { index.value = (index.value - 1 + enabled.value.length) % enabled.value.length }
+
+// Swipe left/right on touch screens to change the slide (vertical scrolling still works).
+let touchX = 0
+let touchY = 0
+let touching = false
+const onTouchStart = (e: TouchEvent) => {
+  const t = e.touches[0]
+  if (!t || enabled.value.length < 2) return
+  touchX = t.clientX
+  touchY = t.clientY
+  touching = true
+  stop()
+}
+const onTouchEnd = (e: TouchEvent) => {
+  if (!touching) return
+  touching = false
+  const t = e.changedTouches[0]
+  if (t) {
+    const dx = t.clientX - touchX
+    const dy = t.clientY - touchY
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) dx < 0 ? next() : previous()
+  }
+  start()
+}
+const onTouchCancel = () => { touching = false; start() }
 onMounted(start)
 onBeforeUnmount(stop)
 const slide = computed(() => enabled.value[index.value])
@@ -35,6 +60,9 @@ const slide = computed(() => enabled.value[index.value])
     @focusout="start"
     @keydown.left.prevent="previous"
     @keydown.right.prevent="next"
+    @touchstart.passive="onTouchStart"
+    @touchend.passive="onTouchEnd"
+    @touchcancel.passive="onTouchCancel"
   >
     <picture>
       <source v-if="slide.imageMobile" media="(max-width: 767px)" :srcset="slide.imageMobile">
