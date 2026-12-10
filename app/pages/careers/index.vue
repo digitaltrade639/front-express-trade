@@ -10,6 +10,11 @@ const highlights = [
   { icon: 'mdi-trending-up', title: 'Room to grow', text: 'Learn across lighting, fans, automation and electrical products as we expand.' },
   { icon: 'mdi-handshake-outline', title: 'Lasting relationships', text: 'We build long-term trust with customers, partners and each other.' }
 ]
+const talentSteps = [
+  { title: 'Fill the application form', text: 'Share your details and resume (PDF, DOC or image, up to 5 MB).' },
+  { title: 'We review your profile', text: 'Our team keeps promising profiles on file.' },
+  { title: 'We reach out', text: 'When a role matches your skills, we contact you.' }
+]
 // Photo slots: replace `src` with real employee and HR-activity photos when supplied.
 const photos = [
   { src: '', icon: 'mdi-account-group', caption: 'Our team' },
@@ -51,8 +56,21 @@ const photos = [
 
     <section class="careers-split info-shell" id="openings">
       <div class="jobs-list">
-        <h2>Open positions</h2>
-        <p v-if="!jobs?.length" class="jobs-empty">No openings right now. You can still send us a general application.</p>
+        <template v-if="jobs?.length">
+          <h2>Open positions</h2>
+        </template>
+        <div v-else class="talent">
+          <p class="home-kicker">Join our talent pool</p>
+          <h2>Don't see the right role? Tell us about yourself.</h2>
+          <p class="talent__lead">We don't have a vacancy listed at the moment, but we're always happy to meet people who care about dependable work. Send us your resume and we'll keep it on file for upcoming roles.</p>
+          <ol class="talent__steps">
+            <li v-for="(step, i) in talentSteps" :key="step.title">
+              <span class="talent__num">{{ i + 1 }}</span>
+              <div><strong>{{ step.title }}</strong><small>{{ step.text }}</small></div>
+            </li>
+          </ol>
+          <a href="#apply-form" class="info-button talent__cta">Send your resume <v-icon icon="mdi-arrow-right" /></a>
+        </div>
         <article v-for="job in jobs" :key="job.slug" class="job-card">
           <h3>{{ job.title }}</h3>
           <p class="job-card__meta">
