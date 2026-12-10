@@ -155,7 +155,6 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
           <h2>Multiple locations across India for better service and support.</h2>
           <NuxtLink to="/contact" class="home-button home-button--light">View Branch Locations <v-icon icon="mdi-arrow-right" /></NuxtLink>
         </div>
-        <img src="/images/placeholder.svg" alt="Express Tradecom location image placeholder" loading="lazy">
       </div>
     </section>
   </div>

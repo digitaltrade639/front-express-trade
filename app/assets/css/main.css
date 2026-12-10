@@ -1349,7 +1349,7 @@ select {
     display: flex;
     align-items: center;
     overflow: hidden;
-    background: var(--brand-red);
+    background: linear-gradient(90deg, var(--brand-red) 0%, var(--brand-red) 55%, #fff 100%);
 }
 .home-branches > div {
     position: relative;
@@ -1365,19 +1365,6 @@ select {
     margin: 0;
     font-size: 14px;
     line-height: 1.3;
-}
-.home-branches > img {
-    position: absolute;
-    right: 0;
-    width: 35%;
-    height: 100%;
-    object-fit: cover;
-}
-.home-branches::after {
-    position: absolute;
-    inset: 0 20% 0 50%;
-    content: "";
-    background: linear-gradient(90deg, var(--brand-red), rgba(var(--brand-red-rgb), 0));
 }
 .home-bottom .home-button {
     min-height: 25px;
@@ -1626,9 +1613,6 @@ select {
     .home-branches > div {
         width: 72%;
         padding-left: 14px;
-    }
-    .home-branches > img {
-        width: 30%;
     }
 }
 @media (prefers-reduced-motion: reduce) {
