@@ -84,7 +84,7 @@ async function submitNewsletter() {
           <a href="mailto:digital@etplraipur.in"><v-icon icon="mdi-email-outline" aria-hidden="true" /><span><small>Support email</small>digital@etplraipur.in</span></a>
           <a href="tel:+919389408114"><v-icon icon="mdi-phone-in-talk-outline" aria-hidden="true" /><span><small>Additional contact</small>+91 93894 08114</span></a>
         </div>
-        <div class="site-footer__newsletter">
+        <div id="newsletter-signup" class="site-footer__newsletter">
           <h2>Newsletter</h2>
           <form class="site-footer__form" :class="{ 'form-busy': newsletterLoading }" @submit.prevent="submitNewsletter">
             <label class="sr-only" for="newsletter">Email address</label>

@@ -12,6 +12,7 @@ export type AnalyticsEvent =
   | 'meeting_request'
   | 'career_application'
   | 'newsletter_signup'
+  | 'newsletter_confirmed'
 
 type Gtag = (...args: unknown[]) => void
 

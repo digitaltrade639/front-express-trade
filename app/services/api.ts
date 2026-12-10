@@ -311,6 +311,12 @@ export const requestMeeting = requestScheduledMeeting
 export const getMeetingStatus = (pollUrl: string) => $fetch.raw(pollUrl, { baseURL: formsApiBase(), cache: 'no-store', credentials: 'omit' })
 export const subscribeNewsletter = (body: { email: string; consent: boolean }) => useMockForms() ? mockSubmit('You have been subscribed.') : $fetch('/api/v1/newsletter/subscribe/', { baseURL: formsApiBase(), method: 'POST', body })
 
+// POST only: the confirmation link in the email opens /newsletter/confirm/<token>, which calls this.
+export const confirmNewsletter = (token: string) => useMockForms() ? mockSubmit('Your subscription is confirmed. Thank you!') : $fetch<FormResponse>(`/api/v1/newsletter/confirm/${encodeURIComponent(token)}/`, { baseURL: formsApiBase(), method: 'POST' })
+
+// POST only (idempotent): the unsubscribe link in newsletter emails opens /newsletter/unsubscribe/<token>.
+export const unsubscribeNewsletter = (token: string) => useMockForms() ? mockSubmit('You have been unsubscribed and will no longer receive our emails.') : $fetch<FormResponse>(`/api/v1/newsletter/unsubscribe/${encodeURIComponent(token)}/`, { baseURL: formsApiBase(), method: 'POST' })
+
 export interface SiteSettings { ambianceUrl: string; contactPhone: string; contactEmail: string; address: string }
 
 // GET /api/v1/site-settings/. `ambiance_url` may be an internal path ("/ambiance") or the separate Ambiance domain.
