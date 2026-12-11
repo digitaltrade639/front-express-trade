@@ -12,30 +12,8 @@ export default defineNuxtPlugin((nuxtApp) => {
   const pageView = () => w.gtag?.('event', 'page_view', {
     page_title: document.title,
     page_location: location.href,
-    page_path: location.pathname + location.search,
-    visitor_type: getVisitorType()
+    page_path: location.pathname + location.search
   })
-
-  // Visitor type as a GA4 user property too (unknown until the visitor picks one).
-  const setVisitorProperty = () => w.gtag?.('set', 'user_properties', { visitor_type: getVisitorType() })
-
-  // Scroll depth: one event per threshold per page.
-  const thresholds = [25, 50, 75, 90]
-  let sent = new Set<number>()
-  function onScroll() {
-    if (!loaded) return
-    const doc = document.documentElement
-    const scrollable = doc.scrollHeight - window.innerHeight
-    if (scrollable <= 0) return
-    const percent = (window.scrollY / scrollable) * 100
-    for (const t of thresholds) {
-      if (percent >= t && !sent.has(t)) {
-        sent.add(t)
-        trackEvent('scroll_depth', { percent: t, page_path: location.pathname })
-      }
-    }
-  }
-  window.addEventListener('scroll', onScroll, { passive: true })
 
   function load(sendCurrentPage: boolean) {
     if (loaded) return
@@ -46,7 +24,6 @@ export default defineNuxtPlugin((nuxtApp) => {
     w.gtag('js', new Date())
     // Page views are sent by hand below, on every route change (the site is a single-page app).
     w.gtag('config', ga4Id, { anonymize_ip: true, send_page_view: false })
-    setVisitorProperty()
     const script = document.createElement('script')
     script.async = true
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`
@@ -61,28 +38,7 @@ export default defineNuxtPlugin((nuxtApp) => {
   window.addEventListener('express:consent', () => load(true))
 
   // Every page and route change (after the page title has updated).
-  nuxtApp.hook('page:finish', () => {
-    sent = new Set()
-    if (!loaded) return
-    setTimeout(pageView, 0)
-    // Category navigation: /products/<category>
-    const category = location.pathname.match(/^\/products\/([^/]+)\/?$/)?.[1]
-    if (category) trackEvent('category_navigation', { category: decodeURIComponent(category) })
-  })
-
-  // Visitor picked (or changed) their type in the popup.
-  window.addEventListener('express:visitor-type', () => { if (loaded) setVisitorProperty() })
-
-  // Enquiry interactions: first time a visitor starts filling in a form (main content only, not search/footer).
-  const startedForms = new WeakSet<Element>()
-  document.addEventListener('focusin', (event) => {
-    const field = event.target as HTMLInputElement | null
-    if (!loaded || !field?.matches?.('input, textarea, select') || field.type === 'search') return
-    const form = field.closest('form')
-    if (!form || startedForms.has(form) || form.closest('footer, header, nav')) return
-    startedForms.add(form)
-    trackEvent('enquiry_form_start', { page_path: location.pathname })
-  })
+  nuxtApp.hook('page:finish', () => { if (loaded) setTimeout(pageView, 0) })
 
   // Call, email, WhatsApp and document links, wherever they are on the site.
   document.addEventListener('click', (event) => {

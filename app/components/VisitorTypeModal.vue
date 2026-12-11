@@ -16,7 +16,6 @@ const types: { type: VisitorType; description: string; icon: string }[] = [
 function choose(type: VisitorType) {
     stored.value = type;
     open.value = false;
-    window.dispatchEvent(new Event("express:visitor-type"));
 }
 </script>
 <template>
