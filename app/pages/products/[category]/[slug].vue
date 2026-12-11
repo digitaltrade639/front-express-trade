@@ -178,6 +178,18 @@ useSeoMeta({
 @media (max-width: 768px) {
   .catalogue-view__inner.catalogue-view__body { width: 100%; }
 }
+@media (max-width: 600px) {
+  .catalogue-view__bar { padding: 14px 0 12px; }
+  .catalogue-view__crumbs { font-size: 12px; margin-bottom: 8px; }
+  .catalogue-view__head { flex-wrap: wrap; align-items: flex-start; gap: 14px; padding: 4px 0 12px; }
+  .catalogue-view__thumb { width: 84px; height: 84px; border-radius: 14px; }
+  .catalogue-view__info { flex: 1 1 0; }
+  .catalogue-view h1 { font-size: 21px; }
+  .catalogue-view__cats { font-size: 14px; margin-top: 4px; }
+  .catalogue-view__desc { margin-top: 8px; font-size: 14px; }
+  .catalogue-view__download { flex: 1 0 100%; justify-content: center; min-height: 46px; font-size: 15px; }
+  .catalogue-view__body { padding-bottom: 32px; }
+}
 .catalogue-view__spin { animation: cv-spin 1s linear infinite; }
 @keyframes cv-spin { to { transform: rotate(360deg); } }
 .catalogue-view__empty { text-align: center; background: #fff; border-radius: 16px; padding: 56px 24px; box-shadow: 0 10px 30px rgba(20,20,30,.08); display: grid; justify-items: center; gap: 10px; }

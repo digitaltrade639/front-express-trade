@@ -158,6 +158,23 @@ async function submit() {
 .pem-enter-from .pem__card { transform: translateY(24px) scale(.97); }
 @keyframes pem-pop { from { transform: scale(.3); } to { transform: scale(1); } }
 @keyframes pem-draw { to { stroke-dashoffset: 0; } }
-@media (max-width: 520px) { .pem__row { grid-template-columns: 1fr; } .pem__card { padding: 22px 18px; } }
+@media (max-width: 520px) {
+  /* Phones: bottom sheet that slides up, scrolls inside, and never lets the keyboard/zoom break the form. */
+  .pem { place-items: end stretch; padding: 0; }
+  .pem__card { width: 100%; margin: 0; max-height: 94vh; max-height: 94dvh; overflow-y: auto; overscroll-behavior: contain; padding: 20px 16px calc(18px + env(safe-area-inset-bottom)); border-radius: 22px 22px 0 0; }
+  .pem__card::before { content: ''; display: block; width: 40px; height: 4px; margin: -8px auto 14px; border-radius: 999px; background: #d9d9d9; }
+  .pem__close { top: 14px; right: 12px; width: 40px; height: 40px; }
+  .pem__head { gap: 12px; padding-right: 44px; }
+  .pem__head img { width: 52px; height: 52px; }
+  .pem__head h2 { font-size: 17px; }
+  .pem__lead { margin-top: 12px; font-size: 13.5px; }
+  .pem__row { grid-template-columns: 1fr; }
+  .pem__form { gap: 14px; }
+  .pem__form input:not([type='radio']), .pem__form textarea { padding: 13px 12px; font-size: 16px; } /* 16px stops iOS zooming into the field */
+  .pem__method label { flex: 1; }
+  .pem__method span { justify-content: center; width: 100%; padding: 12px 10px; }
+  .pem__submit { min-height: 52px; }
+  .pem-enter-from .pem__card, .pem-leave-to .pem__card { transform: translateY(100%); }
+}
 @media (prefers-reduced-motion: reduce) { .pem *, .pem-enter-active, .pem-leave-active { animation: none !important; transition: none !important; } .pem__tick path { stroke-dashoffset: 0; } }
 </style>

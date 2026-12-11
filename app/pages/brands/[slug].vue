@@ -84,6 +84,9 @@ useSeoMeta({
 .brand-pager button:disabled { opacity: 0.45; cursor: not-allowed; }
 @media (max-width: 1100px) { .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 600px) {
+  .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+}
+@media (max-width: 340px) {
   .brand-grid { grid-template-columns: 1fr; }
 }
 </style>

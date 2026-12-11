@@ -14,6 +14,10 @@ const switcher = computed(() => inAmbiance.value
   ? { to: '/', label: 'Express', hover: 'Go back', icon: 'mdi-arrow-left', cls: 'site-switch--home' }
   : { to: settings.value?.ambianceUrl || '/ambiance', label: 'Ambiance', hover: 'Explore', icon: 'mdi-lightbulb-on-outline', cls: '' })
 
+// Bottom tab bar: highlight the tab of the page the visitor is on (sub-pages count, e.g. a product highlights "Products").
+const tabActive = (path: string, exact = false) => exact ? route.path === path : route.path === path || route.path.startsWith(`${path}/`)
+const onContact = computed(() => route.path === '/contact' || route.path === '/contact/')
+
 const menuOpen = ref(false)
 const searchOpen = ref(false)
 const query = ref('')
@@ -119,15 +123,15 @@ function runSearch() {
     </nav>
   </header>
   <nav class="mobile-tabs" aria-label="Quick navigation">
-    <NuxtLink :to="p('/')"><v-icon icon="mdi-home" /><span>Home</span></NuxtLink>
-    <NuxtLink :to="p('/products')"><v-icon icon="mdi-view-grid-outline" /><span>Products</span></NuxtLink>
+    <NuxtLink :to="p('/')" :class="{ 'is-active': tabActive(p('/'), true) }" :aria-current="tabActive(p('/'), true) ? 'page' : undefined"><v-icon icon="mdi-home" /><span>Home</span></NuxtLink>
+    <NuxtLink :to="p('/products')" :class="{ 'is-active': tabActive(p('/products')) }" :aria-current="tabActive(p('/products')) ? 'page' : undefined"><v-icon icon="mdi-view-grid-outline" /><span>Products</span></NuxtLink>
     <template v-if="inAmbiance">
-      <NuxtLink :to="p('/brands')"><v-icon icon="mdi-tag-outline" /><span>Brands</span></NuxtLink>
-      <NuxtLink :to="p('/categories')"><v-icon icon="mdi-shape-outline" /><span>Categories</span></NuxtLink>
+      <NuxtLink :to="p('/brands')" :class="{ 'is-active': tabActive(p('/brands')) }" :aria-current="tabActive(p('/brands')) ? 'page' : undefined"><v-icon icon="mdi-tag-outline" /><span>Brands</span></NuxtLink>
+      <NuxtLink :to="p('/categories')" :class="{ 'is-active': tabActive(p('/categories')) }" :aria-current="tabActive(p('/categories')) ? 'page' : undefined"><v-icon icon="mdi-shape-outline" /><span>Categories</span></NuxtLink>
     </template>
     <template v-else>
-      <NuxtLink to="/contact"><v-icon icon="mdi-email-outline" /><span>Enquiry</span></NuxtLink>
-      <NuxtLink to="/contact"><v-icon icon="mdi-phone-outline" /><span>Contact</span></NuxtLink>
+      <NuxtLink to="/contact#enquiry" :class="{ 'is-active': onContact && route.hash === '#enquiry' }"><v-icon icon="mdi-email-outline" /><span>Enquiry</span></NuxtLink>
+      <NuxtLink to="/contact" :class="{ 'is-active': onContact && route.hash !== '#enquiry' }"><v-icon icon="mdi-phone-outline" /><span>Contact</span></NuxtLink>
     </template>
   </nav>
 </template>

@@ -37,6 +37,20 @@ const verticals = computed(() => [
 const tRail = ref<HTMLElement | null>(null)
 const scrollTestimonials = (dir: number) => tRail.value?.scrollBy({ left: dir * tRail.value.clientWidth, behavior: 'smooth' })
 
+// Mobile: which testimonial is in view (for the dots under the slider).
+const tActive = ref(0)
+function onTestimonialScroll() {
+  const el = tRail.value
+  const first = el?.firstElementChild as HTMLElement | null
+  if (!el || !first) return
+  tActive.value = Math.round(el.scrollLeft / (first.offsetWidth + 12))
+}
+const goToTestimonial = (i: number) => {
+  const el = tRail.value
+  const first = el?.firstElementChild as HTMLElement | null
+  if (el && first) el.scrollTo({ left: i * (first.offsetWidth + 12), behavior: 'smooth' })
+}
+
 const rail = ref<HTMLElement | null>(null)
 const scrollRail = (dir: number) => rail.value?.scrollBy({ left: dir * Math.max(240, rail.value.clientWidth * 0.8), behavior: 'smooth' })
 
@@ -132,10 +146,13 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
         </div>
         <div class="home-category-rail">
           <button type="button" class="home-category-rail__arrow home-category-rail__arrow--prev" aria-label="Previous testimonials" @click="scrollTestimonials(-1)"><v-icon icon="mdi-chevron-left" /></button>
-          <div ref="tRail" class="home-testimonial-track">
+          <div ref="tRail" class="home-testimonial-track" @scroll.passive="onTestimonialScroll">
             <TestimonialCard v-for="t in testimonials" :key="t.id" :testimonial="t" />
           </div>
           <button type="button" class="home-category-rail__arrow home-category-rail__arrow--next" aria-label="Next testimonials" @click="scrollTestimonials(1)"><v-icon icon="mdi-chevron-right" /></button>
+        </div>
+        <div v-if="testimonials.length > 1" class="home-testimonial-dots" aria-hidden="true">
+          <button v-for="(t, i) in testimonials" :key="t.id" type="button" tabindex="-1" :class="{ 'is-active': i === tActive }" @click="goToTestimonial(i)" />
         </div>
       </div>
     </section>
@@ -169,5 +186,18 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
 .home-testimonial-track::-webkit-scrollbar { display: none; }
 .home-testimonial-track > * { flex: 0 0 calc((100% - 36px) / 3); scroll-snap-align: start; }
 @media (max-width: 1000px) { .home-testimonial-track > * { flex-basis: calc((100% - 18px) / 2); } }
-@media (max-width: 640px) { .home-testimonial-track > * { flex-basis: 88%; } }
+@media (max-width: 640px) { .home-testimonial-track > * { flex-basis: 86%; } }
+.home-testimonial-dots { display: none; }
+@media (max-width: 600px) {
+  .home-testimonial-track { gap: 12px; padding: 4px 0 8px; }
+  .home-testimonial-track :deep(.testimonial) { padding: 1.1rem 1.1rem 1rem; border-radius: 16px; }
+  .home-testimonial-track :deep(.testimonial__quote) { font-size: 2rem; margin-bottom: 0.2rem; }
+  .home-testimonial-track :deep(.testimonial blockquote) { margin-bottom: 1rem; font-size: 0.9rem; line-height: 1.6; }
+  .home-testimonial-track :deep(.testimonial figcaption) { padding-top: 0.8rem; }
+  .home-testimonial-track :deep(.testimonial figcaption strong) { font-size: 0.9rem; }
+  .home-testimonial-track :deep(.testimonial figcaption small) { font-size: 0.75rem; }
+  .home-testimonial-dots { display: flex; justify-content: center; gap: 6px; margin-top: 10px; }
+  .home-testimonial-dots button { width: 7px; height: 7px; padding: 0; border: 0; border-radius: 999px; background: #d8d3cc; transition: width 0.2s, background 0.2s; }
+  .home-testimonial-dots button.is-active { width: 20px; background: var(--brand-red); }
+}
 </style>

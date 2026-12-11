@@ -69,7 +69,7 @@ useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electric
       <div class="catalogue-controls">
         <label class="catalogue-search">
           <v-icon icon="mdi-magnify" aria-hidden="true" />
-          <input v-model="search" type="search" placeholder="Search products, models or catalogue content" aria-label="Search products" autocomplete="off">
+          <input v-model="search" type="search" placeholder="Search products or catalogues" aria-label="Search products" autocomplete="off">
           <button v-if="search" type="button" aria-label="Clear search" @click="search = ''; query = ''"><v-icon icon="mdi-close" /></button>
         </label>
         <AppSelect v-model="sort" class="catalogue-sort" label="Sort products" icon="mdi-sort-variant" :options="sortOptions" />
@@ -175,4 +175,17 @@ useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electric
   .catalogue-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
 }
 @media (max-width: 380px) { .catalogue-grid { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  /* The result count already shows in the toolbar below, so drop the duplicate beside the heading. */
+  .catalogue-total { display: none; }
+  .catalogue-controls { gap: 0.6rem; margin-bottom: 0.8rem; }
+  .catalogue-search input { height: 2.9rem; font-size: 16px; } /* 16px stops iOS zooming into the field */
+  /* Category chips: swipe edge to edge, bigger tap targets. */
+  .catalogue-chips { margin: 0 -14px 0.6rem; padding: 0.15rem 14px 0.4rem; scroll-snap-type: x proximity; }
+  .catalogue-chips button { padding: 0.6rem 1rem; scroll-snap-align: start; }
+  .catalogue-toolbar { min-height: 0; margin: 0.4rem 0 0.8rem; }
+  .catalogue-pager { gap: 0.6rem; margin-top: 1.6rem; }
+  .catalogue-pager button { flex: 1; justify-content: center; min-height: 44px; }
+  .catalogue-empty { padding: 2.5rem 1rem; }
+}
 </style>
