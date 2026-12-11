@@ -35,7 +35,7 @@ export default defineNuxtConfig({
       apiBase: '',
       formsApiBase: 'https://backend-express-trade.onrender.com',
       whatsappNumber: '',
-      ga4Id: '',
+      ga4Id: 'G-D8C9C9E5JP',
       contactEmail: 'hello@expresstradecom.com'
     }
   },
