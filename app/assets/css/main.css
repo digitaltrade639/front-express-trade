@@ -2347,6 +2347,14 @@ select {
     min-height: 430px;
     padding-block: 58px;
 }
+.contact-hero .info-hero__inner,
+.careers-hero .info-hero__inner {
+    width: 100%;
+    max-width: none;
+    padding-inline: clamp(16px, 5vw, 80px);
+    min-height: 100vh;
+    min-height: 100svh;
+}
 .info-eyebrow {
     display: flex;
     align-items: center;
@@ -3655,7 +3663,7 @@ select {
 .careers-gallery figure:nth-child(3) .careers-gallery__ph { background: linear-gradient(135deg, #1f3a5f, #4aa3df); }
 .careers-gallery figure:nth-child(4) .careers-gallery__ph { background: linear-gradient(135deg, #1d6b4f, #7bd88f); }
 .site-header { backdrop-filter: saturate(160%) blur(10px); background: rgba(255,255,255,.88); }
-.site-nav a { position: relative; font-size: 13px; }
+.site-nav a { position: relative; font-size: 15px; }
 .site-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -6px; height: 2px; background: var(--brand-red); transform: scaleX(0); transition: transform .25s; }
 .site-nav a:hover::after, .site-nav a.router-link-active::after { transform: scaleX(1); }
 .home-category-rail__arrow { backdrop-filter: blur(6px); }
@@ -3837,4 +3845,11 @@ select {
     .catalogue-product { display: flex; flex-direction: column; }
     .catalogue-product .home-product__body { flex: 1; }
     .catalogue-product__badge { top: 8px; left: 8px; padding: 4px 9px; font-size: 10px; }
+}
+
+/* Home hero: full screen height */
+.home-hero,
+.home-hero__content {
+    min-height: 100vh !important;
+    min-height: 100svh !important;
 }
