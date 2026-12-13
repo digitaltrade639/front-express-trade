@@ -14,7 +14,7 @@ if (ambiance && /^https?:\/\//i.test(settings.value?.ambianceUrl ?? '')) await n
 
 useSeoMeta(ambiance
   ? {
-      title: 'Ambiance | Decorative Lighting',
+      title: 'Decorative Lighting',
       description: 'Explore decorative lighting for residential, commercial and hospitality spaces from Ambiance.',
       ogTitle: 'Ambiance',
       ogDescription: 'Premium lighting for beautiful spaces.',
