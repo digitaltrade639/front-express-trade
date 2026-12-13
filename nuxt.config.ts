@@ -50,7 +50,9 @@ export default defineNuxtConfig({
     url: 'https://expresstradecom.com',
     name: 'Express Tradecom',
     description: 'Modern, reliable electrical, lighting and home automation solutions.',
-    defaultLocale: 'en'
+    defaultLocale: 'en',
+    // Not live in production yet: keep search engines out. Change to true at launch.
+    indexable: false
   },
   sitemap: {
     sources: ['/api/__sitemap__/urls'],
