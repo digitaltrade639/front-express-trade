@@ -42,8 +42,47 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   // Call, email, WhatsApp and document links, wherever they are on the site.
   document.addEventListener('click', (event) => {
-    const link = (event.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null
-    if (!link || !loaded) return
+    if (!loaded) return
+    const target = event.target as Element | null
+
+    // Generic event for every click on a link, button or other clickable element.
+    const clickable = target?.closest?.('a, button, [role="button"], [role="tab"], [role="menuitem"], summary, label, input[type="submit"], input[type="button"]')
+    const el = clickable || target
+    if (el) {
+      const text = (el.getAttribute?.('aria-label') || (el as HTMLElement).innerText || el.getAttribute?.('title') || '')
+        .replace(/\s+/g, ' ').trim().slice(0, 100)
+      trackEvent('click', {
+        element_tag: el.tagName.toLowerCase(),
+        element_text: text,
+        element_id: el.id || '',
+        element_classes: (typeof el.className === 'string' ? el.className : '').slice(0, 100),
+        link_url: el.getAttribute?.('href') || '',
+        page_path: location.pathname
+      })
+    }
+
+    // Header clicks get their own event, with the part of the header they came from.
+    if (el && target?.closest?.('.site-header, .mobile-tabs')) {
+      const section = target.closest('.site-nav') ? 'main_nav'
+        : target.closest('.site-mobile-menu') ? 'mobile_menu'
+        : target.closest('.mobile-tabs') ? 'bottom_tabs'
+        : target.closest('.site-brand') ? 'logo'
+        : target.closest('.site-searchbox') ? 'search'
+        : target.closest('.site-switch') ? 'site_switch'
+        : target.closest('.site-contact') ? 'get_in_touch'
+        : target.closest('.site-menu-toggle') ? 'menu_toggle'
+        : 'other'
+      const label = (el.getAttribute?.('aria-label') || (el as HTMLElement).innerText || '').replace(/\s+/g, ' ').trim().slice(0, 100)
+      trackEvent('header_click', {
+        header_section: section,
+        element_text: label,
+        link_url: el.getAttribute?.('href') || '',
+        page_path: location.pathname
+      })
+    }
+
+    const link = target?.closest?.('a[href]') as HTMLAnchorElement | null
+    if (!link) return
     const href = link.getAttribute('href') || ''
     const where = location.pathname
     if (href.startsWith('tel:')) trackEvent('call_click', { link_url: href, page_path: where })

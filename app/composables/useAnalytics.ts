@@ -1,5 +1,7 @@
 export type AnalyticsEvent =
   | 'page_view'
+  | 'click'
+  | 'header_click'
   | 'scroll_depth'
   | 'product_view'
   | 'category_navigation'
