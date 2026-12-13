@@ -2347,6 +2347,7 @@ select {
     min-height: 430px;
     padding-block: 58px;
 }
+.about-hero .info-hero__inner,
 .contact-hero .info-hero__inner,
 .careers-hero .info-hero__inner {
     width: 100%;
@@ -3847,9 +3848,22 @@ select {
     .catalogue-product__badge { top: 8px; left: 8px; padding: 4px 9px; font-size: 10px; }
 }
 
-/* Home hero: full screen height */
+/* Home hero: slightly shorter than the screen so the controls (arrows) are visible without scrolling */
 .home-hero,
-.home-hero__content {
-    min-height: 100vh !important;
-    min-height: 100svh !important;
+.home-hero__content
+.about-hero .info-hero__inner,
+.contact-hero .info-hero__inner,
+.careers-hero .info-hero__inner 
+ {
+    min-height: calc(100vh - 70px) !important;
+    min-height: calc(100svh - 70px) !important;
+}
+@media (max-height: 560px) {
+    .home-hero,
+    .home-hero__content,
+    .about-hero .info-hero__inner,
+    .contact-hero .info-hero__inner,
+    .careers-hero .info-hero__inner {
+        min-height: 420px !important;
+    }
 }

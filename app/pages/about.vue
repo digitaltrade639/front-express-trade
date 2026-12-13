@@ -1,8 +1,15 @@
 <script setup lang="ts">
+import { getHeroSlides } from '~/services/api'
+
 useSeoMeta({
   title: 'About Us | Express Tradecom',
   description: 'Learn how Express Tradecom brings dependable electrical and lighting solutions together for homes, retailers and project teams.'
 })
+
+// Reuse a banner image from the home page carousel instead of the placeholder.
+const ambiance = inAmbiancePath()
+const { data: heroSlides } = await useAsyncData(`about-hero-slides-${ambiance}`, () => getHeroSlides(ambiance))
+const heroImage = computed(() => heroSlides.value?.find(s => s.enabled && s.image)?.image || '/images/placeholder.svg')
 
 const focusAreas = [
   {
@@ -37,7 +44,7 @@ const focusAreas = [
           </div>
         </div>
         <div class="about-hero__visual">
-          <img src="/images/placeholder.svg" alt="Warm lighting in a contemporary living space">
+          <img :src="heroImage" alt="Warm lighting in a contemporary living space">
           <div class="about-hero__badge">
             <v-icon icon="mdi-lightning-bolt" />
             <span>Lighting <i></i> Electricals <i></i> Automation</span>
