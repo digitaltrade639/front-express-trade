@@ -3,7 +3,7 @@ import { getCategories } from '~/services/api'
 
 const ambiance = inAmbiancePath()
 const { data: categories } = await useAsyncData(`all-categories-${ambiance}`, () => getCategories(ambiance))
-useSeoMeta({ title: 'All Categories | Express Tradecom', description: 'Browse every product category from Express Tradecom.' })
+useSeoMeta({ title: 'All Categories', description: 'Browse every product category from Express Tradecom.' })
 </script>
 
 <template>

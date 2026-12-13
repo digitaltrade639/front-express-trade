@@ -2,7 +2,7 @@
 import { getHeroSlides } from '~/services/api'
 
 useSeoMeta({
-  title: 'About Us | Express Tradecom',
+  title: 'About Us',
   description: 'Learn how Express Tradecom brings dependable electrical and lighting solutions together for homes, retailers and project teams.'
 })
 

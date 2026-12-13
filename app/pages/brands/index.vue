@@ -4,7 +4,7 @@ import { getBrands } from '~/services/api'
 const ambiance = inAmbiancePath()
 const { data: brands } = await useAsyncData(`brands-${ambiance}`, () => getBrands(ambiance))
 
-useSeoMeta({ title: 'Brands | Express Tradecom', description: 'Explore the trusted brands we supply at Express Tradecom.' })
+useSeoMeta({ title: 'Brands', description: 'Explore the trusted brands we supply at Express Tradecom.' })
 </script>
 
 <template>

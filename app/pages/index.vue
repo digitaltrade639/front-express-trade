@@ -14,14 +14,14 @@ if (ambiance && /^https?:\/\//i.test(settings.value?.ambianceUrl ?? '')) await n
 
 useSeoMeta(ambiance
   ? {
-      title: 'Ambiance | Decorative Lighting by Express Tradecom',
+      title: 'Ambiance | Decorative Lighting',
       description: 'Explore decorative lighting for residential, commercial and hospitality spaces from Ambiance.',
       ogTitle: 'Ambiance',
       ogDescription: 'Premium lighting for beautiful spaces.',
       ogType: 'website'
     }
   : {
-      title: 'Express Tradecom | Modern Electrical and Lighting Solutions',
+      title: 'Modern Electrical and Lighting Solutions',
       description: 'Explore lighting, ceiling fans, home automation and electrical products from Express Tradecom.',
       ogTitle: 'Express Tradecom',
       ogDescription: 'Modern, reliable electrical and lighting solutions.',

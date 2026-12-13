@@ -3,6 +3,10 @@ export default defineNuxtConfig({
   devtools: { enabled: true },
   app: {
     head: {
+      htmlAttrs: { lang: 'en' },
+      meta: [
+        { name: 'description', content: 'Express Tradecom supplies electrical, lighting, ceiling fan and home automation products for homes, retailers and project teams.' }
+      ],
       link: [
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'shortcut icon', href: '/favicon.ico' }
@@ -44,7 +48,13 @@ export default defineNuxtConfig({
   },
   site: {
     url: 'https://expresstradecom.com',
-    name: 'Express Tradecom'
+    name: 'Express Tradecom',
+    description: 'Modern, reliable electrical, lighting and home automation solutions.',
+    defaultLocale: 'en'
+  },
+  sitemap: {
+    sources: ['/api/__sitemap__/urls'],
+    exclude: ['/newsletter/**']
   },
   fonts: {
     families: [

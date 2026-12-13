@@ -79,11 +79,23 @@ async function downloadPdf() {
 }
 
 useSeoMeta({
-  title: `${product.value.name} | Express Tradecom`,
+  title: product.value.brand ? `${product.value.name} by ${product.value.brand}` : product.value.name,
   description: product.value.description || htmlToText(product.value.overview).slice(0, 155),
   ogTitle: product.value.name,
-  ogImage: product.value.image
+  ogDescription: product.value.description || htmlToText(product.value.overview).slice(0, 155),
+  ogImage: hasImage.value ? product.value.image : undefined,
+  twitterCard: 'summary_large_image'
 })
+
+useSchemaOrg([
+  defineProduct({
+    name: product.value.name,
+    description: product.value.description || htmlToText(product.value.overview).slice(0, 300),
+    image: hasImage.value ? product.value.image : undefined,
+    brand: product.value.brand ? { '@type': 'Brand', name: product.value.brand } : undefined,
+    category: product.value.category
+  })
+])
 </script>
 
 <template>

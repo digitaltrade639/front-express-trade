@@ -3,7 +3,7 @@ import { getJobs } from '~/services/api'
 
 const { data: jobs } = await useAsyncData('career-jobs', getJobs)
 
-useSeoMeta({ title: 'Careers | Express Tradecom', description: 'Explore career opportunities with Express Tradecom.' })
+useSeoMeta({ title: 'Careers', description: 'Explore career opportunities with Express Tradecom.' })
 
 const highlights = [
   { icon: 'mdi-account-group-outline', title: 'People first', text: 'A close-knit team in Raipur that values dependable work and honest service.' },

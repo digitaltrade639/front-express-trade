@@ -7,7 +7,7 @@ if (!job.value) throw createError({ statusCode: 404, statusMessage: 'Job not fou
 
 const postedOn = computed(() => new Date(job.value!.createdAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }))
 
-useSeoMeta({ title: `${job.value.title} | Careers | Express Tradecom`, description: htmlToText(job.value.description).slice(0, 155) })
+useSeoMeta({ title: `${job.value.title} | Careers`, description: htmlToText(job.value.description).slice(0, 155) })
 </script>
 
 <template>

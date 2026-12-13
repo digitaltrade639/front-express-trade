@@ -50,7 +50,7 @@ function goTo(next: number) {
   if (import.meta.client) window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
-useSeoMeta({ title: 'Products | Express Tradecom', description: 'Browse electrical, lighting and automation products.' })
+useSeoMeta({ title: 'Products', description: 'Browse electrical, lighting and automation products.' })
 </script>
 <template>
   <div class="catalogue-page">

@@ -24,7 +24,7 @@ function goTo(next: number) {
 const router = useRouter()
 
 useSeoMeta({
-  title: `${brand.value.name} Products | Express Tradecom`,
+  title: `${brand.value.name} Products`,
   description: brand.value.description || `Browse ${brand.value.name} products at Express Tradecom.`
 })
 </script>

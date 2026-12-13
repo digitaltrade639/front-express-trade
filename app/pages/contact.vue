@@ -112,7 +112,7 @@ function getBranchDirectionsUrl(query: string) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
 }
 
-useSeoMeta({ title: 'Contact Us | Express Tradecom', description: 'Get in touch with Express Tradecom for product and project enquiries.' })
+useSeoMeta({ title: 'Contact Us', description: 'Get in touch with Express Tradecom for product and project enquiries.' })
 </script>
 
 <template>

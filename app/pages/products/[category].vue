@@ -5,9 +5,9 @@ const route = useRoute()
 const ambiance = inAmbiancePath()
 // The nested product page (/products/:category/:slug) renders through <NuxtPage>; only list when no slug.
 const { data: result } = await useAsyncData(
-  () => `category-products-${ambiance}-${route.params.category}`,
+  () => `category-products-${ambiance}-${route.params.category}-${route.params.slug ? 'detail' : 'list'}`,
   () => route.params.slug ? Promise.resolve(null) : getProducts({ ambiance, category: route.params.category as string, sort: 'name' }),
-  { watch: [() => route.params.category] }
+  { watch: [() => route.params.category, () => route.params.slug] }
 )
 
 const { data: allCategories } = await useAsyncData(`all-categories-${ambiance}`, () => getCategories(ambiance))
@@ -22,6 +22,14 @@ const title = computed(() => {
   const { parent, active } = current.value
   return parent?.slug === active ? parent.name : parent?.subcategories?.find(s => s.slug === active)?.name ?? active.replaceAll('-', ' ')
 })
+
+// The nested product page sets its own meta; only the category listing needs it here.
+if (!route.params.slug) {
+  useSeoMeta({
+    title: () => `${title.value.replace(/\b\w/g, c => c.toUpperCase())} Products`,
+    description: () => `Browse ${title.value} products from Express Tradecom. Explore the range and enquire about availability and project requirements.`
+  })
+}
 </script>
 
 <template>
