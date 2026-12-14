@@ -4038,3 +4038,57 @@ select {
 .home-hero__dots button.is-active::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--brand-red), #ff7a4d); transform-origin: left; animation: hero-progress 10s linear both; }
 @keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (prefers-reduced-motion: reduce) { .hero-slide-enter-active, .hero-slide-leave-active { transition: none; } .home-hero__dots button.is-active::after { animation: none; display: none; } }
+
+/* ---------- Other pages: gradients and motion ---------- */
+
+/* Scroll reveal (see plugins/reveal.client.ts). */
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease, border-color .2s, box-shadow .2s, background-color .2s; }
+.rv.rv-in { opacity: 1; transform: none; }
+.rv-kids:not(.rv-in) > * { opacity: 0; }
+.rv-kids.rv-in > * { animation: rv-pop .6s ease backwards; animation-delay: calc(var(--i, 0) * 70ms); }
+.rv-kids > :nth-child(1) { --i: 0; } .rv-kids > :nth-child(2) { --i: 1; } .rv-kids > :nth-child(3) { --i: 2; }
+.rv-kids > :nth-child(4) { --i: 3; } .rv-kids > :nth-child(5) { --i: 4; } .rv-kids > :nth-child(n + 6) { --i: 5; }
+@keyframes rv-pop { from { opacity: 0; transform: translateY(18px); } }
+
+/* Soft gradient backgrounds. */
+.catalogue-page { background: radial-gradient(900px 320px at 88% -40px, rgba(var(--brand-red-rgb), .09), transparent 70%), linear-gradient(180deg, #fff6f5 0, #fff 420px); }
+.about-story { background: linear-gradient(180deg, #fff 0%, #faf5ef 100%); }
+.about-focus { background: linear-gradient(160deg, #e9edf1 0%, #f4f0ec 100%); }
+.info-cta { background: linear-gradient(120deg, #ff2b3a, var(--brand-red) 40%, #a30310 100%); background-size: 180% 180%; animation: band-drift 14s ease-in-out infinite alternate; position: relative; overflow: hidden; }
+.info-cta::before { content: ''; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .22), transparent 68%); animation: band-float 9s ease-in-out infinite alternate; }
+.info-cta__inner { position: relative; z-index: 1; }
+.catalogue-heading h2, .about-story__label h2 { background: linear-gradient(90deg, #1b1b1b 55%, var(--brand-red)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Dark hero banners (About, Contact, Careers): drifting glow, content rises in on load. */
+.info-hero::before { content: ''; position: absolute; left: -120px; bottom: -160px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(var(--brand-red-rgb), .28), transparent 66%); animation: band-float 11s ease-in-out infinite alternate; pointer-events: none; }
+.info-hero__inner > * { animation: hero-rise .8s ease both; }
+.info-hero__inner > :nth-child(2) { animation-delay: .18s; }
+.info-hero__inner > :first-child > * { animation: hero-rise .8s ease both; }
+.info-hero__inner > :first-child > :nth-child(2) { animation-delay: .1s; }
+.info-hero__inner > :first-child > :nth-child(3) { animation-delay: .2s; }
+.info-hero__inner > :first-child > :nth-child(4) { animation-delay: .3s; }
+.info-hero__inner > :first-child > :nth-child(5) { animation-delay: .4s; }
+.info-hero h1 span { background: linear-gradient(90deg, var(--brand-red-light), #ffb08a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Buttons: red gradient with a shine sweep. */
+.info-button { position: relative; overflow: hidden; }
+.info-button:not(.info-button--outline):not(.info-button--light) { background: linear-gradient(135deg, #ff2b3a 0%, var(--brand-red) 45%, #b80410 100%); box-shadow: 0 6px 16px rgba(var(--brand-red-rgb), .26); }
+.info-button::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .4), transparent); transform: skewX(-18deg); pointer-events: none; }
+.info-button:hover:not(:disabled)::after { left: 130%; transition: left .7s ease; }
+
+/* Card hovers. */
+.about-focus__card { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.about-focus__card:hover { transform: translateY(-5px); border-color: rgba(var(--brand-red-rgb), .4); box-shadow: 0 16px 34px rgba(var(--brand-red-rgb), .14); }
+.about-focus__icon { transition: transform .3s ease, background .3s ease, color .3s ease; }
+.about-focus__card:hover .about-focus__icon { transform: rotate(-8deg) scale(1.1); background: var(--brand-red); color: #fff; }
+.job-card:hover { transform: translateY(-3px); }
+.category-tile img { transition: transform .5s ease; }
+.category-tile:hover img { transform: scale(1.06); }
+.catalogue-chips button { transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease; }
+.catalogue-chips button:hover { transform: translateY(-2px); }
+
+@media (prefers-reduced-motion: reduce) {
+    .rv, .rv-kids > * { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+    .info-cta, .info-cta::before, .info-hero::before, .info-hero__inner > *, .info-hero__inner > :first-child > * { animation: none !important; }
+    .info-button::after { display: none; }
+}
