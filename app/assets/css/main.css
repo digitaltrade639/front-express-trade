@@ -1503,16 +1503,19 @@ select {
         object-position: var(--hero-mobile-position, right center);
     }
     .home-hero__shade {
+        /* Text sits in the vertical middle now, so darken the whole banner evenly for readability. */
         background: linear-gradient(
-            0deg,
-            rgba(20, 20, 20, 0.82) 0%,
-            rgba(20, 20, 20, 0.52) 38%,
-            rgba(20, 20, 20, 0.04) 80%
+            90deg,
+            rgba(20, 20, 20, 0.78) 0%,
+            rgba(20, 20, 20, 0.55) 60%,
+            rgba(20, 20, 20, 0.3) 100%
         );
     }
     .home-hero__content {
         min-height: 500px !important;
-        justify-content: flex-end;
+        justify-content: center;
+        align-items: flex-start;
+        text-align: left;
         padding: 0 0 67px;
     }
     .home-hero__eyebrow {
@@ -1806,6 +1809,7 @@ select {
         min-height: 460px !important;
     }
     .home-hero__content {
+        padding-top: 0;
         padding-bottom: 72px;
     }
     .home-hero__eyebrow {
@@ -3850,11 +3854,10 @@ select {
 
 /* Home hero: slightly shorter than the screen so the controls (arrows) are visible without scrolling */
 .home-hero,
-.home-hero__content
+.home-hero__content,
 .about-hero .info-hero__inner,
 .contact-hero .info-hero__inner,
-.careers-hero .info-hero__inner 
- {
+.careers-hero .info-hero__inner {
     min-height: calc(100vh - 70px) !important;
     min-height: calc(100svh - 70px) !important;
 }
@@ -3867,3 +3870,43 @@ select {
         min-height: 420px !important;
     }
 }
+
+/* Tablets (761-1023px): the full menu does not fit next to the logo and buttons, so use the hamburger menu like on phones. */
+@media (min-width: 761px) and (max-width: 1023px) {
+    .site-header__inner { gap: 12px; }
+    .site-nav { display: none; }
+    .site-header__actions { margin-left: auto; }
+    .site-menu-toggle { display: grid; place-items: center; }
+    .site-mobile-menu { display: grid; gap: 14px; padding: 12px 24px 18px; }
+    .site-mobile-menu a { font-size: 15px; }
+}
+
+/* Phones / small tablets: categories, brands and featured products are a 2-column grid, first 6 only (no scrolling). */
+@media (max-width: 760px) {
+    .home-page .home-section--categories .home-category-rail__arrow,
+    .home-page .home-brand-rail .home-category-rail__arrow { display: none; }
+    .home-page .home-section--categories .home-category-rail__track,
+    .home-page .home-brand-grid,
+    .home-page .home-product-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; overflow: visible; padding: 0; }
+    .home-page .home-section--categories .home-category-rail__track > :nth-child(n + 7),
+    .home-page .home-brand-grid > :nth-child(n + 7),
+    .home-page .home-product-grid > :nth-child(n + 7) { display: none; }
+}
+
+/* Category card hover / keyboard focus: the arrow fills red and turns to point right. */
+.home-category { transition: border-color .25s, box-shadow .25s, transform .25s; }
+.home-category .home-round-arrow { transition: background .25s, color .25s, border-color .25s, transform .25s, box-shadow .25s; }
+.home-category .home-round-arrow .v-icon { transition: transform .25s; }
+.home-category:hover, .home-category:focus-visible { border-color: rgba(var(--brand-red-rgb), 0.45); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09); transform: translateY(-2px); outline: 0; }
+.home-category:hover .home-round-arrow, .home-category:focus-visible .home-round-arrow { background: var(--brand-red); border-color: var(--brand-red); color: #fff; transform: scale(1.12); box-shadow: 0 4px 10px rgba(var(--brand-red-rgb), 0.35); }
+.home-category:hover .home-round-arrow .v-icon, .home-category:focus-visible .home-round-arrow .v-icon { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .home-category, .home-category .home-round-arrow, .home-category .home-round-arrow .v-icon { transition: none; } }
+
+/* Product card hover / keyboard focus: same as category cards — the arrow fills red and turns to point right. */
+.home-product:not(.catalogue-product) { transition: border-color .25s, box-shadow .25s, transform .25s; }
+.home-product .home-round-arrow { transition: background .25s, color .25s, border-color .25s, transform .25s, box-shadow .25s; }
+.home-product .home-round-arrow .v-icon { transition: transform .25s; }
+.home-product:not(.catalogue-product):hover, .home-product:not(.catalogue-product):focus-within { border-color: rgba(var(--brand-red-rgb), 0.45); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09); transform: translateY(-2px); }
+.home-product:hover .home-round-arrow, .home-product:focus-within .home-round-arrow { background: var(--brand-red); border-color: var(--brand-red); color: #fff; transform: scale(1.12); box-shadow: 0 4px 10px rgba(var(--brand-red-rgb), 0.35); }
+.home-product:hover .home-round-arrow .v-icon, .home-product:focus-within .home-round-arrow .v-icon { transform: rotate(45deg); }
+@media (prefers-reduced-motion: reduce) { .home-product, .home-product .home-round-arrow, .home-product .home-round-arrow .v-icon { transition: none; } }

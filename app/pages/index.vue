@@ -54,6 +54,9 @@ const goToTestimonial = (i: number) => {
 const rail = ref<HTMLElement | null>(null)
 const scrollRail = (dir: number) => rail.value?.scrollBy({ left: dir * Math.max(240, rail.value.clientWidth * 0.8), behavior: 'smooth' })
 
+const brandRail = ref<HTMLElement | null>(null)
+const scrollBrands = (dir: number) => brandRail.value?.scrollBy({ left: dir * Math.max(240, brandRail.value.clientWidth * 0.8), behavior: 'smooth' })
+
 const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
 </script>
 
@@ -89,8 +92,12 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
           </div>
           <NuxtLink :to="sitePath('/brands')" class="home-text-link">View All Brands <v-icon icon="mdi-arrow-right" /></NuxtLink>
         </div>
-        <div class="home-brand-grid">
-          <BrandCard v-for="brand in brands" :key="brand.id" :brand="brand" />
+        <div class="home-category-rail home-brand-rail">
+          <button type="button" class="home-category-rail__arrow home-category-rail__arrow--prev" aria-label="Scroll brands left" @click="scrollBrands(-1)"><v-icon icon="mdi-chevron-left" /></button>
+          <div ref="brandRail" class="home-brand-grid">
+            <BrandCard v-for="brand in brands" :key="brand.id" :brand="brand" />
+          </div>
+          <button type="button" class="home-category-rail__arrow home-category-rail__arrow--next" aria-label="Scroll brands right" @click="scrollBrands(1)"><v-icon icon="mdi-chevron-right" /></button>
         </div>
       </div>
     </section>
@@ -178,8 +185,13 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
 </template>
 
 <style scoped>
-.home-brand-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; }
-@media (max-width: 600px) { .home-brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+.home-brand-grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px; }
+.home-brand-grid::-webkit-scrollbar { display: none; }
+/* Desktop: one scrolling row, 5 brands per view (arrows or swipe). */
+.home-brand-grid > * { flex: 0 0 calc((100% - 64px) / 5); scroll-snap-align: start; }
+@media (max-width: 1050px) { .home-brand-grid > * { flex-basis: calc((100% - 32px) / 3); } }
+/* Phones: back to the 2-column grid. */
+@media (max-width: 760px) { .home-brand-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; overflow: visible; padding: 0; } .home-brand-grid > * { flex: none; } }
 .home-section--testimonials { scroll-margin-top: 90px; padding-bottom: clamp(36px, 5vw, 64px); }
 /* 3 cards per view; arrows (or swipe) move one view at a time. */
 .home-testimonial-track { display: flex; align-items: stretch; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 4px 2px 10px; }
