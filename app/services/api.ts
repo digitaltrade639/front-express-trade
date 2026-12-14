@@ -1,5 +1,5 @@
 import { categories, products, testimonials as mockTestimonials } from '~/data/mock'
-import type { Brand, Category, Testimonial, HeroSlide, Job, PdfMatch, Product, ProductDocument, SpecGroup } from '~/types'
+import type { Brand, Category, Subcategory, Testimonial, HeroSlide, Job, PdfMatch, Product, ProductDocument, SpecGroup } from '~/types'
 
 export interface ProductParams {
   search?: string
@@ -38,6 +38,9 @@ interface ProductDetailDto extends ProductListDto {
   documents?: { title: string; file: string; doc_type?: string; html?: string }[]
   related_products?: ProductListDto[]
 }
+
+// List endpoints may answer with a plain array or a paginated { results } object.
+const asList = <T>(data: T[] | { results: T[] }): T[] => Array.isArray(data) ? data : data.results ?? []
 
 const mockCategoryImage = (slug: string) => categories.find(c => c.slug === slug)?.image
 
@@ -126,8 +129,8 @@ export async function getCategories(ambiance = false): Promise<Category[]> {
   if (useMockForms()) {
     return ambiance ? categories.filter(c => products.some(p => p.isAmbiance && p.categorySlug === c.slug)) : categories
   }
-  const [raw, found] = await Promise.all([apiGet<CategoryDto[]>('/categories/'), ambiance ? ambianceSlugs() : null])
-  const list = raw.map(toCategory)
+  const [raw, found] = await Promise.all([apiGet<CategoryDto[] | { results: CategoryDto[] }>('/categories/'), ambiance ? ambianceSlugs() : null])
+  const list = asList(raw).map(toCategory)
   if (!found) return list
   return list
     .map(c => ({ ...c, subcategories: c.subcategories?.filter(sc => found.subcategories.has(sc.slug)) }))
@@ -138,12 +141,28 @@ interface BrandDto { id: number; name: string; slug: string; logo?: string | nul
 const toBrand = (b: BrandDto): Brand => ({ id: String(b.id), name: b.name, slug: b.slug, logo: b.logo || '', image: b.image || '', description: b.description ?? '' })
 
 // GET /api/v1/brands/ and /brands/{slug}/ (no mock: with no API configured there are no brands).
-export async function getBrands(ambiance = false): Promise<Brand[]> {
+// With `category` (and optionally `subcategory`) only the brands that have products there come back:
+// GET /api/v1/brands/?category=fans&subcategory=ceiling-fans
+export async function getBrands(ambiance = false, filter: { category?: string; subcategory?: string } = {}): Promise<Brand[]> {
   if (useMockForms()) return []
-  const [raw, found] = await Promise.all([apiGet<BrandDto[]>('/brands/'), ambiance ? ambianceSlugs() : null])
-  const list = raw.map(toBrand)
+  const [raw, found] = await Promise.all([
+    apiGet<BrandDto[] | Paginated<BrandDto>>('/brands/', { category: filter.category || undefined, subcategory: filter.subcategory || undefined }),
+    ambiance ? ambianceSlugs() : null
+  ])
+  const list = asList(raw).map(toBrand)
   if (!found) return list
   return list.filter(b => found.brands.has(b.slug))
+}
+
+// GET /api/v1/subcategories/?category=fans -> the sub-categories of one category (empty when it has none).
+export async function getSubcategories(category: string, ambiance = false): Promise<Subcategory[]> {
+  if (useMockForms()) return categories.find(c => c.slug === category)?.subcategories ?? []
+  const [raw, found] = await Promise.all([
+    apiGet<SubcategoryDto[] | Paginated<SubcategoryDto>>('/subcategories/', { category }),
+    ambiance ? ambianceSlugs() : null
+  ])
+  const list = asList(raw).map(sc => ({ id: String(sc.id), name: sc.name, slug: sc.slug, image: sc.image || undefined }))
+  return found ? list.filter(sc => found.subcategories.has(sc.slug)) : list
 }
 
 export async function getBrandBySlug(slug: string): Promise<Brand | null> {
@@ -218,7 +237,7 @@ export async function getProducts(params: ProductParams = {}): Promise<{ items: 
   const ambiance = !!params.ambiance
   if (useMockForms()) {
     let items = ambiance ? products.filter(p => p.isAmbiance) : [...products]
-    if (params.brand) items = items.filter(p => p.brand.toLowerCase().replaceAll(' ', '-') === params.brand)
+    if (params.brand) items = items.filter(p => params.brand!.split(',').includes(p.brand.toLowerCase().replaceAll(' ', '-')))
     if (params.category) items = items.filter(p => p.category.toLowerCase().replaceAll(' ', '-') === params.category)
     if (params.application) items = items.filter(p => p.application.includes(params.application!))
     if (params.finish) items = items.filter(p => p.finish.includes(params.finish!))
@@ -227,9 +246,10 @@ export async function getProducts(params: ProductParams = {}): Promise<{ items: 
     if (params.search) items = items.filter(p => `${p.name} ${p.description}`.toLowerCase().includes(params.search!.toLowerCase()))
     return { items, total: items.length, hasNext: false, hasPrev: false }
   }
-  // The API has no application/finish filter, so only category, sort and page are sent.
+  // The API has no application/finish filter. `brand` may hold several slugs, comma separated (brand=usha,bajaj).
   const data = await apiGet<Paginated<ProductListDto>>('/products/', {
-    category: params.subcategory || params.category || undefined,
+    category: params.category || undefined,
+    subcategory: params.subcategory || undefined,
     brand: params.brand || undefined,
     is_ambiance: ambiance || undefined,
     search: params.search || undefined,

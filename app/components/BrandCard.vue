@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import type { Brand } from '~/types'
-defineProps<{ brand: Brand }>()
+// `to` overrides the default link (the brand's own page), e.g. to open the product list for a category + brand.
+defineProps<{ brand: Brand; to?: string }>()
 </script>
 
 <template>
-  <NuxtLink :to="sitePath(`/brands/${brand.slug}`)" class="brand-tile">
+  <NuxtLink :to="to || sitePath(`/brands/${brand.slug}`)" class="brand-tile">
     <span class="brand-tile__media" :class="{ 'has-image': brand.image }">
       <img v-if="brand.logo" class="brand-tile__image" :src="brand.logo" :alt="brand.name" loading="lazy">
       <strong v-else-if="!brand.image" class="brand-tile__initial">{{ brand.name.charAt(0) }}</strong>

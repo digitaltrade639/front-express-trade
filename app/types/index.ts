@@ -13,6 +13,7 @@ export interface Subcategory {
   id: string
   name: string
   slug: string
+  image?: string
 }
 
 export interface ProductVariant {

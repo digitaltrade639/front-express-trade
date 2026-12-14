@@ -9,14 +9,18 @@ const { data: categories } = await useAsyncData(`categories-${ambiance}`, () => 
 const sortOptions = [{ value: 'newest', label: 'Newest' }, { value: 'name', label: 'Name, A–Z' }]
 const sort = ref((route.query.sort as 'name' | 'newest') || 'newest')
 const category = ref((route.query.category as string) || '')
+// Set when arriving from Category -> Sub-category -> Brand. `brand` may list several slugs, comma separated.
+const subcategory = ref((route.query.subcategory as string) || '')
+const brand = ref((route.query.brand as string) || '')
+const pretty = (slug: string) => slug.replaceAll('-', ' ').replace(/\b\w/g, ch => ch.toUpperCase())
 const search = ref((route.query.q as string) || '')
 const query = ref(search.value) // debounced copy that actually hits the API
 const page = ref(Number(route.query.page) || 1)
 
 const { data: result, status } = await useAsyncData(
   `products-list-${ambiance}`,
-  () => getProducts({ ambiance, sort: sort.value, category: category.value, search: query.value, page: page.value }),
-  { watch: [sort, category, query, page] }
+  () => getProducts({ ambiance, sort: sort.value, category: category.value, subcategory: subcategory.value, brand: brand.value, search: query.value, page: page.value }),
+  { watch: [sort, category, subcategory, brand, query, page] }
 )
 const loading = computed(() => status.value === 'pending')
 
@@ -25,23 +29,33 @@ watch(search, (value) => {
   clearTimeout(timer)
   timer = setTimeout(() => { query.value = value.trim(); page.value = 1 }, 350)
 })
-watch([sort, category], () => { page.value = 1 })
+watch([sort, category, subcategory, brand], () => { page.value = 1 })
 onBeforeUnmount(() => clearTimeout(timer))
 
 // Keep the URL shareable.
-watch([sort, category, query, page], () => {
+watch([sort, category, subcategory, brand, query, page], () => {
   router.replace({ query: {
     ...(category.value ? { category: category.value } : {}),
+    ...(subcategory.value ? { subcategory: subcategory.value } : {}),
+    ...(brand.value ? { brand: brand.value } : {}),
     ...(query.value ? { q: query.value } : {}),
     ...(sort.value !== 'newest' ? { sort: sort.value } : {}),
     ...(page.value > 1 ? { page: String(page.value) } : {})
   } })
 })
 
-const hasFilters = computed(() => Boolean(category.value || query.value))
+const hasFilters = computed(() => Boolean(category.value || subcategory.value || brand.value || query.value))
 const activeCategory = computed(() => categories.value?.find(c => c.slug === category.value))
+// Picking another category drops the sub-category and brand that belonged to the previous one.
+function setCategory(slug: string) {
+  category.value = slug
+  subcategory.value = ''
+  brand.value = ''
+}
 function clearFilters() {
   category.value = ''
+  subcategory.value = ''
+  brand.value = ''
   search.value = ''
   query.value = ''
 }
@@ -76,8 +90,8 @@ useSeoMeta({ title: 'Products', description: 'Browse electrical, lighting and au
       </div>
 
       <div class="catalogue-chips" role="group" aria-label="Filter by category">
-        <button type="button" :class="{ 'is-active': !category }" @click="category = ''">All</button>
-        <button v-for="item in categories" :key="item.id" type="button" :class="{ 'is-active': category === item.slug }" @click="category = item.slug">{{ item.name }}</button>
+        <button type="button" :class="{ 'is-active': !category }" @click="setCategory('')">All</button>
+        <button v-for="item in categories" :key="item.id" type="button" :class="{ 'is-active': category === item.slug }" @click="setCategory(item.slug)">{{ item.name }}</button>
       </div>
 
       <section class="catalogue-results" aria-label="Product results" :aria-busy="loading">
@@ -85,6 +99,8 @@ useSeoMeta({ title: 'Products', description: 'Browse electrical, lighting and au
           <p>
             <strong>{{ result?.total ?? 0 }}</strong> {{ result?.total === 1 ? 'product' : 'products' }}
             <span v-if="activeCategory">in {{ activeCategory.name }}</span>
+            <span v-if="subcategory">/ {{ pretty(subcategory) }}</span>
+            <span v-if="brand">by {{ brand.split(',').map(pretty).join(', ') }}</span>
             <span v-if="query">for “{{ query }}”</span>
           </p>
           <button v-if="hasFilters" type="button" class="catalogue-clear" @click="clearFilters"><v-icon icon="mdi-close-circle-outline" /> Clear filters</button>

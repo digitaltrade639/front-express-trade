@@ -21,12 +21,12 @@ useSeoMeta({ title: 'All Categories', description: 'Browse every product categor
 
     <section class="categories-page__grid">
       <article v-for="category in categories" :key="category.id" class="category-tile">
-        <NuxtLink :to="sitePath(`/products/${category.slug}`)" class="category-tile__main">
+        <NuxtLink :to="sitePath(`/categories/${category.slug}`)" class="category-tile__main">
           <img :src="category.image" :alt="category.name" loading="lazy">
           <span>{{ category.name }} <v-icon icon="mdi-arrow-top-right" /></span>
         </NuxtLink>
         <div v-if="category.subcategories?.length" class="category-tile__subs">
-          <NuxtLink v-for="sub in category.subcategories" :key="sub.id" :to="sitePath(`/products/${sub.slug}`)">{{ sub.name }}</NuxtLink>
+          <NuxtLink v-for="sub in category.subcategories" :key="sub.id" :to="sitePath(`/categories/${category.slug}/${sub.slug}`)">{{ sub.name }}</NuxtLink>
         </div>
       </article>
       <p v-if="!categories?.length" class="jobs-empty">Categories will appear here soon.</p>
