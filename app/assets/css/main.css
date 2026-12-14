@@ -3912,9 +3912,9 @@ select {
 @media (prefers-reduced-motion: reduce) { .home-product, .home-product .home-round-arrow, .home-product .home-round-arrow .v-icon { transition: none; } }
 
 /* Business verticals: each card has its own accent colour, a logo panel on the right, and gentle motion. */
-.home-vertical { --v-accent: #419247; --v-tint: #e9f4e6; --v-glow: rgba(65, 146, 71, .22); isolation: isolate; border-color: #ece8e2; background: linear-gradient(115deg, var(--v-tint) 0%, #fbfaf7 55%, #fff 100%); transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; animation: v-rise .6s ease both; }
-.home-vertical:nth-child(2) { --v-accent: #c4903f; --v-tint: #fbf0dc; --v-glow: rgba(241, 191, 113, .3); animation-delay: .1s; }
-.home-vertical:nth-child(3) { --v-accent: #2b2d33; --v-tint: #eceef2; --v-glow: rgba(43, 45, 51, .24); animation-delay: .2s; }
+.home-vertical { --v-accent: #419247; --v-tint: #e9f4e6; --v-glow: rgba(65, 146, 71, .22); isolation: isolate; border-color: #ece8e2; background: linear-gradient(115deg, var(--v-tint) 0%, #fbfaf7 55%, #fff 100%); transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.home-vertical:nth-child(2) { --v-accent: #c4903f; --v-tint: #fbf0dc; --v-glow: rgba(241, 191, 113, .3); }
+.home-vertical:nth-child(3) { --v-accent: #2b2d33; --v-tint: #eceef2; --v-glow: rgba(43, 45, 51, .24); }
 .home-vertical:nth-child(3) .home-vertical__icon { background: #25272c !important; color: #ffed00 !important; }
 .home-vertical::before { content: ''; position: absolute; z-index: 0; left: 0; top: 0; bottom: 0; width: 4px; background: var(--v-accent); transform: scaleY(.35); transform-origin: center; opacity: .75; transition: transform .35s ease, opacity .35s ease; }
 .home-vertical::after { content: ''; position: absolute; z-index: 3; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .55), transparent); transform: skewX(-18deg); pointer-events: none; }
@@ -3943,3 +3943,98 @@ select {
 .home-vertical__coming::before { content: ''; flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #ffed00; box-shadow: 0 0 0 0 rgba(255, 237, 0, .6); animation: v-pulse 1.8s ease-out infinite; }
 @keyframes v-pulse { 70% { box-shadow: 0 0 0 7px rgba(255, 237, 0, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 237, 0, 0); } }
 @media (prefers-reduced-motion: reduce) { .home-vertical__coming::before { animation: none; } }
+
+/* ---------- Home page: gradients and motion ---------- */
+
+/* Soft gradient bands behind each section. */
+.home-page .home-section--categories { padding-bottom: 26px; background: linear-gradient(180deg, #fff 0%, #fbf6f0 100%); }
+.home-page .home-section--brands { padding-bottom: 26px; background: linear-gradient(180deg, #fbf6f0 0%, #fff 100%); }
+.home-page .home-section--verticals { padding-bottom: 26px; background: linear-gradient(180deg, #fff 0%, #f4f6fa 100%); }
+.home-page .home-section--products { background: linear-gradient(180deg, #f4f6fa 0%, #fff 45%, #fff3f3 100%); }
+.home-page .home-section--testimonials { background: linear-gradient(180deg, #fff3f3 0%, #fff 70%); }
+
+/* Kicker gets a small gradient bar that grows in. */
+.home-page .home-section .home-kicker { display: flex; align-items: center; gap: 8px; }
+.home-page .home-section .home-kicker::before { content: ''; width: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--brand-red), #ff8a5c); transform-origin: left; }
+.home-page .reveal .home-kicker::before { transform: scaleX(0); transition: transform .6s .25s ease; }
+.home-page .reveal.in .home-kicker::before { transform: scaleX(1); }
+.home-text-link .v-icon { transition: transform .25s ease; }
+.home-text-link:hover .v-icon { transform: translateX(4px); }
+
+/* Scroll reveal. */
+.home-page .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.home-page .reveal.in { opacity: 1; transform: none; }
+.home-page .home-bottom > .reveal:nth-child(2) { transition-delay: .12s; }
+.home-page .reveal .home-vertical,
+.home-page .reveal .home-product,
+.home-page .reveal .home-category,
+.home-page .reveal .brand-tile,
+.home-page .reveal .testimonial { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease, border-color .25s, box-shadow .25s; transition-delay: calc(var(--i, 0) * 70ms); }
+.home-page .reveal.in .home-vertical,
+.home-page .reveal.in .home-product,
+.home-page .reveal.in .home-category,
+.home-page .reveal.in .brand-tile,
+.home-page .reveal.in .testimonial { opacity: 1; transform: none; }
+.home-page .reveal.in .home-vertical:hover,
+.home-page .reveal.in .home-product:hover,
+.home-page .reveal.in .home-category:hover { transition-delay: 0s; }
+.home-page .reveal :is(.home-vertical, .home-product, .home-category, .brand-tile, .testimonial):nth-child(1) { --i: 0; }
+.home-page .reveal :is(.home-vertical, .home-product, .home-category, .brand-tile, .testimonial):nth-child(2) { --i: 1; }
+.home-page .reveal :is(.home-vertical, .home-product, .home-category, .brand-tile, .testimonial):nth-child(3) { --i: 2; }
+.home-page .reveal :is(.home-vertical, .home-product, .home-category, .brand-tile, .testimonial):nth-child(4) { --i: 3; }
+.home-page .reveal :is(.home-vertical, .home-product, .home-category, .brand-tile, .testimonial):nth-child(5) { --i: 4; }
+.home-page .reveal :is(.home-vertical, .home-product, .home-category, .brand-tile, .testimonial):nth-child(n + 6) { --i: 5; }
+
+/* Buttons: red gradient with a shine sweep. */
+.home-button:not(.home-button--light) { position: relative; overflow: hidden; background: linear-gradient(135deg, #ff2b3a 0%, var(--brand-red) 45%, #b80410 100%); box-shadow: 0 6px 16px rgba(var(--brand-red-rgb), .28); transition: transform .25s ease, box-shadow .25s ease; }
+.home-button::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent); transform: skewX(-18deg); }
+.home-button:hover { transform: translateY(-2px); }
+.home-button:not(.home-button--light):hover { box-shadow: 0 10px 22px rgba(var(--brand-red-rgb), .38); }
+.home-button:hover::after { left: 130%; transition: left .7s ease; }
+.home-button .v-icon { transition: transform .25s ease; }
+.home-button:hover .v-icon { transform: translateX(4px); }
+
+/* Hero: slow zoom on the picture, text rises in each time the slide changes. */
+.home-hero__image { animation: hero-zoom 11s cubic-bezier(.22, .61, .36, 1) both; transform-origin: 70% 50%; will-change: transform; }
+.home-hero__content > * { animation: hero-rise .7s ease both; }
+.home-hero__content > :nth-child(2) { animation-delay: .1s; }
+.home-hero__content > :nth-child(3) { animation-delay: .2s; }
+.home-hero__content > :nth-child(4) { animation-delay: .3s; }
+.home-hero h1 span { background: linear-gradient(90deg, var(--brand-red), #ff7a4d); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.home-hero__dots button.is-active { background: linear-gradient(90deg, var(--brand-red), #ff7a4d); }
+@keyframes hero-zoom { from { transform: scale(1.2) translate3d(3%, 1.5%, 0); } to { transform: scale(1) translate3d(0, 0, 0); } }
+@keyframes hero-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* Bottom band: deeper gradients, and a slowly drifting glow on the red side. */
+.home-clients { background: linear-gradient(135deg, #2f2f2f 0%, #1b1b1b 100%); }
+.home-branches { background: linear-gradient(120deg, #ff2b3a, var(--brand-red) 40%, #a30310 100%); background-size: 180% 180%; animation: band-drift 14s ease-in-out infinite alternate; }
+.home-branches::before { content: ''; position: absolute; right: -60px; top: -60px; width: 220px; height: 220px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .22), transparent 68%); animation: band-float 9s ease-in-out infinite alternate; }
+.home-client-marks span { transition: transform .25s ease, opacity .25s ease; }
+.home-client-marks span:hover { transform: translateY(-2px) scale(1.06); }
+@keyframes band-drift { from { background-position: 0% 50%; } to { background-position: 100% 50%; } }
+@keyframes band-float { from { transform: translate(0, 0); } to { transform: translate(-40px, 30px); } }
+
+@media (prefers-reduced-motion: reduce) {
+    .home-page .reveal, .home-page .reveal * { opacity: 1 !important; transform: none !important; transition: none !important; }
+    .home-hero picture, .home-hero__image, .home-hero__content > *, .home-branches, .home-branches::before { animation: none !important; }
+    .home-button::after { display: none; }
+}
+
+/* Keep the card hover lift working after the reveal (which resets transform to none). */
+.home-page .reveal.in .home-category:hover, .home-page .reveal.in .home-product:not(.catalogue-product):hover { transform: translateY(-2px); }
+.home-page .reveal.in .home-vertical:hover, .home-page .reveal.in .brand-tile:hover { transform: translateY(-4px); }
+
+/* Hero carousel: slides move across (new one in, old one out) every 10 seconds. */
+.home-hero__slide { position: relative; display: block; }
+.hero-slide-enter-active, .hero-slide-leave-active { transition: transform .9s cubic-bezier(.65, 0, .25, 1), opacity .9s ease; }
+.hero-slide-leave-active { position: absolute; inset: 0; z-index: 1; }
+.home-hero--next .hero-slide-enter-from { transform: translateX(14%); opacity: 0; }
+.home-hero--next .hero-slide-leave-to { transform: translateX(-14%); opacity: 0; }
+.home-hero--prev .hero-slide-enter-from { transform: translateX(-14%); opacity: 0; }
+.home-hero--prev .hero-slide-leave-to { transform: translateX(14%); opacity: 0; }
+/* Active dot fills over the 10 seconds until the next slide. */
+.home-hero__dots button.is-active { position: relative; overflow: hidden; background: #c9c9c9; }
+.home-hero__dots button.is-active::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, var(--brand-red), #ff7a4d); transform-origin: left; animation: hero-progress 10s linear both; }
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .hero-slide-enter-active, .hero-slide-leave-active { transition: none; } .home-hero__dots button.is-active::after { animation: none; display: none; } }

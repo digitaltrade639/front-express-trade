@@ -60,6 +60,24 @@ const scrollRail = (dir: number) => rail.value?.scrollBy({ left: dir * Math.max(
 const brandRail = ref<HTMLElement | null>(null)
 const scrollBrands = (dir: number) => brandRail.value?.scrollBy({ left: dir * Math.max(240, brandRail.value.clientWidth * 0.8), behavior: 'smooth' })
 
+// Scroll reveal: headings, rails and grids fade up as they come into view (skipped when the visitor prefers reduced motion).
+let revealObserver: IntersectionObserver | undefined
+onMounted(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return
+  revealObserver = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue
+      entry.target.classList.add('in')
+      revealObserver?.unobserve(entry.target)
+    }
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' })
+  document.querySelectorAll('.home-page .home-section__heading, .home-page .home-category-rail, .home-page .home-product-grid, .home-page .home-vertical-grid, .home-page .home-testimonial-dots, .home-page .home-bottom > *').forEach((el) => {
+    el.classList.add('reveal')
+    revealObserver!.observe(el)
+  })
+})
+onBeforeUnmount(() => revealObserver?.disconnect())
+
 const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
 </script>
 

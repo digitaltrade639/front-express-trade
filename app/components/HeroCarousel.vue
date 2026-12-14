@@ -4,6 +4,8 @@ import type { HeroSlide } from '~/types'
 const props = defineProps<{ slides: HeroSlide[] }>()
 const enabled = computed(() => props.slides.filter(slide => slide.enabled))
 const index = ref(0)
+// 'next' slides in from the right, 'prev' from the left.
+const direction = ref<'next' | 'prev'>('next')
 const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
 let timer: ReturnType<typeof setInterval> | undefined
 
@@ -14,10 +16,11 @@ const stop = () => {
 const start = () => {
   stop()
   if (reduceMotion.value || enabled.value.length < 2) return
-  timer = setInterval(() => index.value = (index.value + 1) % enabled.value.length, 6000)
+  timer = setInterval(next, 10000)
 }
-const next = () => { index.value = (index.value + 1) % enabled.value.length }
-const previous = () => { index.value = (index.value - 1 + enabled.value.length) % enabled.value.length }
+const next = () => { direction.value = 'next'; index.value = (index.value + 1) % enabled.value.length }
+const previous = () => { direction.value = 'prev'; index.value = (index.value - 1 + enabled.value.length) % enabled.value.length }
+const goTo = (i: number) => { if (i === index.value) return; direction.value = i > index.value ? 'next' : 'prev'; index.value = i; start() }
 
 // Swipe left/right on touch screens to change the slide (vertical scrolling still works).
 let touchX = 0
@@ -52,6 +55,7 @@ const slide = computed(() => enabled.value[index.value])
   <section
     v-if="slide"
     class="home-hero"
+    :class="`home-hero--${direction}`"
     aria-roledescription="carousel"
     aria-label="Featured content"
     @mouseenter="stop"
@@ -64,6 +68,8 @@ const slide = computed(() => enabled.value[index.value])
     @touchend.passive="onTouchEnd"
     @touchcancel.passive="onTouchCancel"
   >
+    <Transition name="hero-slide">
+    <div :key="slide.id" class="home-hero__slide">
     <picture>
       <source v-if="slide.imageMobile" media="(max-width: 767px)" :srcset="slide.imageMobile">
       <img
@@ -82,6 +88,8 @@ const slide = computed(() => enabled.value[index.value])
       <p class="home-hero__copy">{{ slide.copy }}</p>
       <NuxtLink :to="slide.destination" class="home-button">{{ slide.ctaLabel }} <v-icon icon="mdi-arrow-right" /></NuxtLink>
     </div>
+    </div>
+    </Transition>
     <div class="home-hero__controls">
       <span class="home-hero__count">{{ String(index + 1).padStart(2, '0') }} / {{ String(enabled.length).padStart(2, '0') }}</span>
       <div class="home-hero__dots">
@@ -91,7 +99,7 @@ const slide = computed(() => enabled.value[index.value])
           type="button"
           :class="{ 'is-active': itemIndex === index }"
           :aria-label="`Go to slide ${itemIndex + 1}`"
-          @click="index = itemIndex"
+          @click="goTo(itemIndex)"
         />
       </div>
       <button class="home-hero__arrow" type="button" aria-label="Previous slide" @click="previous"><v-icon icon="mdi-chevron-left" /></button>
