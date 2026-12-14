@@ -301,6 +301,7 @@ useSeoMeta({ title: 'Contact Us', description: 'Get in touch with Express Tradec
             </template>
           </div>
           <a
+            v-if="branch.name !== 'Godown'"
             class="branch-location-card__directions"
             :href="getBranchDirectionsUrl(branch.mapQuery)"
             target="_blank"
