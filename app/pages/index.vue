@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import greensLogoUrl from '~/assets/9greens.svg'
+import ambianceLogoUrl from '~/assets/ambiance-logo-dark.svg'
+import electrizeLogoUrl from '~/assets/Electrize.svg'
 import { getHeroSlides, getCategories, getBrands, getFeaturedProducts, getSiteSettings, getTestimonials } from '~/services/api'
 
 const ambiance = inAmbiancePath()
@@ -29,9 +32,9 @@ useSeoMeta(ambiance
     })
 
 const verticals = computed(() => [
-  { name: '9Greens', tagline: 'Sustainable solutions for a greener future.', available: true, to: 'https://9greens.in/', cta: 'Explore 9Greens', icon: 'mdi-leaf', image: '/images/placeholder.svg' },
-  { name: 'Ambiance', tagline: 'Premium lighting for beautiful spaces.', available: true, to: settings.value?.ambianceUrl || '/ambiance', cta: 'Explore Ambiance', icon: 'mdi-lightbulb-outline', image: '/images/placeholder.svg' },
-  { name: 'Electrize', tagline: 'Reliable electrical solutions for every need.', available: false, icon: 'mdi-lightning-bolt-outline', image: '/images/placeholder.svg' }
+  { name: '9Greens', image: greensLogoUrl, tone: 'light', tagline: 'Sustainable solutions for a greener future.', available: true, to: 'https://9greens.in/', cta: 'Explore 9Greens', icon: 'mdi-leaf' },
+  { name: 'Ambiance', image: ambianceLogoUrl, tone: 'light', tagline: 'Premium lighting for beautiful spaces.', available: true, to: settings.value?.ambianceUrl || '/ambiance', cta: 'Explore Ambiance', icon: 'mdi-lightbulb-outline' },
+  { name: 'Electrize', image: electrizeLogoUrl, tone: 'light', tagline: 'Reliable electrical solutions for every need.', available: false, icon: 'mdi-lightning-bolt-outline' }
 ])
 
 const tRail = ref<HTMLElement | null>(null)
@@ -112,15 +115,14 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
         </div>
         <div class="home-vertical-grid">
           <article v-for="vertical in verticals" :key="vertical.name" class="home-vertical">
-            <img class="home-vertical__image" :src="vertical.image" :alt="`${vertical.name} brand`" loading="lazy">
-            <div class="home-vertical__shade"></div>
+            <div class="home-vertical__panel" :class="`home-vertical__panel--${vertical.tone}`"><img :src="vertical.image" :alt="`${vertical.name} logo`" loading="lazy"></div>
             <div class="home-vertical__content">
               <span class="home-vertical__icon"><v-icon :icon="vertical.icon" /></span>
               <div>
                 <h3>{{ vertical.name }}</h3>
                 <p>{{ vertical.tagline }}</p>
                 <ExternalLink v-if="vertical.available" :to="vertical.to!" class="home-vertical__link">{{ vertical.cta }} <v-icon icon="mdi-arrow-right" /></ExternalLink>
-                <span v-else class="home-vertical__coming">Coming soon</span>
+                <span v-else class="home-vertical__coming"><v-icon icon="mdi-clock-outline" /> Coming soon</span>
               </div>
             </div>
           </article>
