@@ -4092,3 +4092,17 @@ select {
     .info-cta, .info-cta::before, .info-hero::before, .info-hero__inner > *, .info-hero__inner > :first-child > * { animation: none !important; }
     .info-button::after { display: none; }
 }
+
+/* Ambiance theme: bronze/espresso accents instead of the red gradients used on the main site. */
+html.theme-ambiance .home-button:not(.home-button--light),
+html.theme-ambiance .info-button:not(.info-button--outline):not(.info-button--light) { border-color: transparent; background: linear-gradient(135deg, #5c3d17 0%, #3a250c 55%, #22150a 100%); color: #f5deb0; box-shadow: 0 6px 16px rgba(69, 44, 12, .32); }
+html.theme-ambiance .home-button:not(.home-button--light):hover { box-shadow: 0 10px 22px rgba(69, 44, 12, .42); }
+html.theme-ambiance .home-button::after,
+html.theme-ambiance .info-button::after { background: linear-gradient(100deg, transparent, rgba(245, 222, 176, .35), transparent); }
+/* Home banner sits on a light background, so the highlighted words need a deeper bronze to stay readable. */
+html.theme-ambiance .home-hero h1 span { background: linear-gradient(90deg, #8a5a1c, #b5802f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+html.theme-ambiance .info-hero h1 span { background: linear-gradient(90deg, #b0833d, #e6c48a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+html.theme-ambiance .home-hero__dots button.is-active::after { background: linear-gradient(90deg, #b0833d, #e6c48a); }
+html.theme-ambiance .home-page .home-section .home-kicker::before { background: linear-gradient(90deg, #b0833d, #e6c48a); }
+/* On phones the banner text sits on a dark overlay, so keep the lighter gold there. */
+@media (max-width: 760px) { html.theme-ambiance .home-hero h1 span { background: linear-gradient(90deg, #d9a95a, #f1d199); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; } }
