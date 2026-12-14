@@ -16,6 +16,9 @@ const switcher = computed(() => inAmbiance.value
 
 // Bottom tab bar: highlight the tab of the page the visitor is on (sub-pages count, e.g. a product highlights "Products").
 const tabActive = (path: string, exact = false) => exact ? route.path === path : route.path === path || route.path.startsWith(`${path}/`)
+// vue-router only marks a link active for its own route and its children; sibling pages such as /categories/products
+// or /categories/fans must keep "Categories" selected too, so match on the path prefix instead.
+const navActive = (path: string) => route.path === path || route.path.startsWith(`${path}/`)
 const onContact = computed(() => route.path === '/contact' || route.path === '/contact/')
 
 const menuOpen = ref(false)
@@ -73,9 +76,9 @@ function runSearch() {
       </NuxtLink>
       
       <nav class="site-nav" aria-label="Primary navigation">
-        <NuxtLink :to="p('/products')">Products</NuxtLink>
-        <NuxtLink :to="p('/categories')">Categories</NuxtLink>
-        <NuxtLink :to="p('/brands')">Brands</NuxtLink>
+        <NuxtLink :to="p('/products')" :class="{ 'router-link-active': navActive(p('/products')) }">Products</NuxtLink>
+        <NuxtLink :to="p('/categories')" :class="{ 'router-link-active': navActive(p('/categories')) }">Categories</NuxtLink>
+        <NuxtLink :to="p('/brands')" :class="{ 'router-link-active': navActive(p('/brands')) }">Brands</NuxtLink>
         <template v-if="!inAmbiance">
           <NuxtLink to="/about">About Us</NuxtLink>
           <NuxtLink to="/careers">Careers</NuxtLink>

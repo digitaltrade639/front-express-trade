@@ -17,7 +17,7 @@ if (!subcategory.value) throw createError({ statusCode: 404, statusMessage: 'Sub
 
 const { data: brands } = await useAsyncData(`subcategory-brands-${ambiance}-${slug}-${subSlug}`, () => getBrands(ambiance, { category: slug, subcategory: subSlug }))
 
-const productsLink = (query: Record<string, string>) => sitePath(`/products?${new URLSearchParams(query)}`)
+const productsLink = (query: Record<string, string>) => sitePath(`/categories/products?${new URLSearchParams(query)}`)
 
 useSeoMeta({
   title: () => `${subcategory.value?.name} - ${category.value?.name}`,

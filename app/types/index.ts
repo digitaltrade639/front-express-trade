@@ -46,6 +46,8 @@ export interface Product {
   category: string
   categorySlug?: string
   subcategory: string
+  subcategorySlug?: string
+  brandSlug?: string
   image: string
   gallery: string[]
   description: string

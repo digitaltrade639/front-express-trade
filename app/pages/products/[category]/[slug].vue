@@ -8,6 +8,15 @@ const { data: product } = await useAsyncData(
 )
 if (!product.value) throw createError({ statusCode: 404, statusMessage: 'Product not found' })
 
+// Same trail as the browsing pages: Home > Categories > Category > Sub-category > Brand > Product.
+const flowCrumbs = await useFlowCrumbs(() => ({
+  category: product.value?.categorySlug || (route.params.category as string),
+  subcategory: product.value?.subcategorySlug,
+  brand: product.value?.brandSlug,
+  categoryName: product.value?.category,
+  brandName: product.value?.brand
+}))
+
 // The page is the product's catalogue: the first document, rendered as a PDF (pages load lazily on scroll).
 const hasImage = computed(() => !!product.value?.image && !product.value.image.includes('placeholder'))
 const doc = computed(() => product.value?.documents[0])
@@ -105,8 +114,10 @@ useSchemaOrg([
         <nav class="catalogue-view__crumbs" aria-label="Breadcrumb">
           <NuxtLink :to="sitePath('/')">Home</NuxtLink>
           <v-icon icon="mdi-chevron-right" aria-hidden="true" />
-          <NuxtLink :to="sitePath(`/products/${route.params.category}`)">{{ product.category }}</NuxtLink>
-          <v-icon icon="mdi-chevron-right" aria-hidden="true" />
+          <template v-for="crumb in flowCrumbs" :key="crumb.to">
+            <NuxtLink :to="crumb.to">{{ crumb.label }}</NuxtLink>
+            <v-icon icon="mdi-chevron-right" aria-hidden="true" />
+          </template>
           <span>{{ product.name }}</span>
           
         </nav>

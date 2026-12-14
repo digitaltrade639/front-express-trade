@@ -14,7 +14,7 @@ const { data: subcategories } = await useAsyncData(`subcategories-${ambiance}-${
 const hasSubs = computed(() => !!subcategories.value?.length)
 const { data: brands } = await useAsyncData(`category-brands-${ambiance}-${slug}`, () => hasSubs.value ? Promise.resolve([]) : getBrands(ambiance, { category: slug }))
 
-const productsLink = (query: Record<string, string>) => sitePath(`/products?${new URLSearchParams(query)}`)
+const productsLink = (query: Record<string, string>) => sitePath(`/categories/products?${new URLSearchParams(query)}`)
 
 useSeoMeta({
   title: () => `${category.value?.name} Products`,

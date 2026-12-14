@@ -7,7 +7,7 @@ const BLOCKS = [
   '.contact-content > *', '.branch-locations__heading',
   '.careers-intro', '.careers-split > *', '.careers-gallery', '.job-card'
 ].join(',')
-const GRIDS = '.catalogue-grid, .brands-grid, .categories-page__grid, .about-focus__grid, .branch-locations__grid'
+const GRIDS = '.flow-grid, .catalogue-grid, .brands-grid, .categories-page__grid, .about-focus__grid, .branch-locations__grid'
 
 export default defineNuxtPlugin((nuxtApp) => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return

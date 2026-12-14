@@ -59,6 +59,8 @@ const toProduct = (p: ProductListDto): Product => ({
   category: p.category,
   categorySlug: p.category_slug,
   subcategory: '',
+  subcategorySlug: p.sub_category_slug || undefined,
+  brandSlug: p.brand_slug || undefined,
   image: p.primary_image || PLACEHOLDER,
   gallery: [],
   description: p.short_description ?? '',

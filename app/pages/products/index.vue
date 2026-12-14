@@ -163,7 +163,8 @@ useSeoMeta({ title: 'Products', description: 'Browse electrical, lighting and au
 .catalogue-search input:focus { border-color: var(--brand-red); outline: 0; box-shadow: 0 0 0 4px rgba(var(--brand-red-rgb), 10%); }
 .catalogue-search button { position: absolute; right: 0.55rem; display: grid; width: 2rem; height: 2rem; place-items: center; border: 0; border-radius: 50%; background: #f3f1ed; color: #6b6762; cursor: pointer; }
 .catalogue-sort { flex: none; }
-.catalogue-chips { display: flex; gap: 0.5rem; margin-bottom: 1.4rem; padding-bottom: 0.2rem; overflow-x: auto; scrollbar-width: none; }
+/* Extra padding (cancelled by the negative margin) so the hover lift and the active chip's shadow are not clipped by the scroll area. */
+.catalogue-chips { display: flex; gap: 0.5rem; margin: -0.6rem -0.5rem 0.8rem; padding: 0.6rem 0.5rem 1rem; overflow-x: auto; scrollbar-width: none; }
 .catalogue-chips::-webkit-scrollbar { display: none; }
 .catalogue-chips button { flex: none; padding: 0.55rem 1.05rem; border: 1px solid #e6e2dc; border-radius: 999px; background: #fff; color: #4c4945; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: all 0.18s ease; }
 .catalogue-chips button:hover { border-color: var(--brand-red); color: var(--brand-red); }
@@ -197,7 +198,7 @@ useSeoMeta({ title: 'Products', description: 'Browse electrical, lighting and au
   .catalogue-controls { gap: 0.6rem; margin-bottom: 0.8rem; }
   .catalogue-search input { height: 2.9rem; font-size: 16px; } /* 16px stops iOS zooming into the field */
   /* Category chips: swipe edge to edge, bigger tap targets. */
-  .catalogue-chips { margin: 0 -14px 0.6rem; padding: 0.15rem 14px 0.4rem; scroll-snap-type: x proximity; }
+  .catalogue-chips { margin: -0.4rem -14px 0.2rem; padding: 0.4rem 14px 0.8rem; scroll-snap-type: x proximity; }
   .catalogue-chips button { padding: 0.6rem 1rem; scroll-snap-align: start; }
   .catalogue-toolbar { min-height: 0; margin: 0.4rem 0 0.8rem; }
   .catalogue-pager { gap: 0.6rem; margin-top: 1.6rem; }
