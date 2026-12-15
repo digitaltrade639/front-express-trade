@@ -64,6 +64,7 @@ export interface Product {
   createdAt: string
   related?: Product[]
   pdfMatch?: PdfMatch | null
+  youtubeUrl?: string
 }
 
 export interface HeroSlide {

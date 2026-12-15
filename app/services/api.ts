@@ -26,7 +26,7 @@ interface SubcategoryDto { id: number; name: string; slug: string; image?: strin
 interface CategoryDto extends SubcategoryDto { children?: SubcategoryDto[] }
 interface ProductListDto {
   id: number; name: string; slug: string; short_description?: string
-  category: string; category_slug: string; sub_category_slug?: string | null; brand?: string; brand_slug?: string; is_ambiance: boolean; is_featured: boolean; primary_image: string | null
+  category: string; category_slug: string; sub_category_slug?: string | null; brand?: string; brand_slug?: string; is_ambiance: boolean; is_featured: boolean; primary_image: string | null; youtube_url?: string | null
   pdf_match?: { document_title?: string; snippet?: string } | null
 }
 interface ProductDetailDto extends ProductListDto {
@@ -72,6 +72,7 @@ const toProduct = (p: ProductListDto): Product => ({
   variants: [],
   documents: [],
   brand: p.brand ?? '',
+  youtubeUrl: p.youtube_url || undefined,
   isAmbiance: p.is_ambiance,
   createdAt: '',
   pdfMatch: p.pdf_match?.snippet ? { documentTitle: p.pdf_match.document_title ?? '', snippet: p.pdf_match.snippet } as PdfMatch : null

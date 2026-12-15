@@ -10,9 +10,29 @@ if (!product.value) throw createError({ statusCode: 404, statusMessage: 'Product
 
 
 // The page is the product's catalogue: the first document, rendered as a PDF (pages load lazily on scroll).
+// Gate: the detail page is only visible after the one-time enquiry. Opened directly (link, refresh, new tab)
+// without it, the enquiry popup shows over a hidden page; closing the popup sends the visitor back to the list.
+const { target: enquiryTarget, hasEnquired } = useProductEnquiry()
+const locked = ref(false)
+onMounted(() => {
+  if (hasEnquired() || !product.value) return
+  locked.value = true
+  enquiryTarget.value = product.value
+})
+watch(enquiryTarget, (t) => {
+  if (!locked.value || t) return
+  if (hasEnquired()) locked.value = false
+  else navigateTo(sitePath('/products'))
+})
+onBeforeUnmount(() => { if (locked.value && enquiryTarget.value) enquiryTarget.value = null })
+
 const hasImage = computed(() => !!product.value?.image && !product.value.image.includes('placeholder'))
 const doc = computed(() => product.value?.documents[0])
 const overviewHtml = computed(() => sanitizeHtml(product.value?.overview ?? ''))
+
+// Product video: shown as a full-screen player (same overlay style as the image viewer) when the product has a YouTube link.
+const videoId = computed(() => youtubeId(product.value?.youtubeUrl))
+const videoOpen = ref(false)
 
 // Image viewer: click the thumbnail to open it full screen; zoom with the buttons, wheel or a click, drag to pan.
 const viewerOpen = ref(false)
@@ -22,6 +42,7 @@ let drag: { x: number, y: number, moved: boolean } | null = null
 
 function openViewer() { zoom.value = 1; pan.x = pan.y = 0; viewerOpen.value = true }
 function closeViewer() { viewerOpen.value = false }
+function closeVideo() { videoOpen.value = false }
 function setZoom(z: number) {
   zoom.value = Math.min(5, Math.max(1, Math.round(z * 100) / 100))
   if (zoom.value === 1) pan.x = pan.y = 0
@@ -42,6 +63,7 @@ function onUp() {
   drag = null
 }
 function onKey(e: KeyboardEvent) {
+  if (videoOpen.value && e.key === 'Escape') return closeVideo()
   if (!viewerOpen.value) return
   if (e.key === 'Escape') closeViewer()
   else if (e.key === '+' || e.key === '=') setZoom(zoom.value + 0.5)
@@ -52,7 +74,7 @@ onMounted(() => {
   if (product.value) trackEvent('product_view', { item_id: product.value.slug, item_name: product.value.name, item_category: product.value.category })
 })
 onBeforeUnmount(() => window.removeEventListener('keydown', onKey))
-watch(viewerOpen, open => { document.body.style.overflow = open ? 'hidden' : '' })
+watch([viewerOpen, videoOpen], ([a, b]) => { document.body.style.overflow = a || b ? 'hidden' : '' })
 onBeforeUnmount(() => { document.body.style.overflow = '' })
 
 const downloading = ref(false)
@@ -100,7 +122,7 @@ useSchemaOrg([
 </script>
 
 <template>
-  <div v-if="product" class="catalogue-view">
+  <div v-if="product" v-show="!locked" class="catalogue-view">
     <div class="catalogue-view__bar">
       <div class="catalogue-view__inner">
         <nav class="catalogue-view__crumbs" aria-label="Breadcrumb">
@@ -126,14 +148,31 @@ useSchemaOrg([
             </p>
             <p v-if="product.description" class="catalogue-view__desc">{{ product.description }}</p>
           </div>
-          <button v-if="doc?.url" type="button" class="catalogue-view__download" :disabled="downloading" @click="downloadPdf">
-            <v-icon :icon="downloading ? 'mdi-loading' : 'mdi-file-pdf-box'" :class="{ 'catalogue-view__spin': downloading }" />
-            {{ downloading ? 'Preparing...' : 'Download as PDF' }}
-          </button>
+          <div v-if="doc?.url || videoId" class="catalogue-view__actions">
+            <button v-if="videoId" type="button" class="catalogue-view__download catalogue-view__download--video" @click="videoOpen = true">
+              <span class="catalogue-view__play" aria-hidden="true"><v-icon icon="mdi-play" /></span> Watch video
+            </button>
+            <button v-if="doc?.url" type="button" class="catalogue-view__download" :disabled="downloading" @click="downloadPdf">
+              <v-icon :icon="downloading ? 'mdi-loading' : 'mdi-file-pdf-box'" :class="{ 'catalogue-view__spin': downloading }" />
+              {{ downloading ? 'Preparing...' : 'Download as PDF' }}
+            </button>
+          </div>
         </header>
       </div>
     </div>
     <Teleport to="body">
+      <Transition name="cv-fade">
+        <div v-if="videoOpen && videoId" class="cv-viewer" role="dialog" aria-modal="true" :aria-label="`${product.name} video`" @click.self="closeVideo">
+          <div class="cv-viewer__tools">
+            <button type="button" aria-label="Close video" @click="closeVideo"><v-icon icon="mdi-close" /></button>
+          </div>
+          <div class="cv-viewer__stage cv-viewer__stage--video" @click.self="closeVideo">
+            <div class="cv-viewer__player">
+              <iframe :src="`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`" :title="`${product.name} video`" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+            </div>
+          </div>
+        </div>
+      </Transition>
       <Transition name="cv-fade">
         <div v-if="viewerOpen" class="cv-viewer" role="dialog" aria-modal="true" :aria-label="product.name" @click.self="closeViewer">
           <div class="cv-viewer__tools">
@@ -185,6 +224,16 @@ useSchemaOrg([
 .catalogue-view__desc { color: #666; margin-top: 10px; max-width: 640px; line-height: 1.6; }
 .catalogue-view__download { display: inline-flex; align-items: center; gap: 6px; padding: 8px 18px; border-radius: 10px; border: 0; cursor: pointer; background: var(--brand-red); color: #fff; font-weight: 600; font-size: 14px; text-decoration: none; box-shadow: 0 8px 18px rgba(var(--brand-red-rgb), .25); transition: transform .2s; }
 .catalogue-view__download:hover { transform: translateY(-2px); }
+.catalogue-view__actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.catalogue-view__actions .catalogue-view__download { min-height: 46px; padding: 6px 20px 6px 8px; border-radius: 999px; font-size: 14.5px; font-weight: 650; }
+.catalogue-view__actions .catalogue-view__download:not(.catalogue-view__download--video) { padding-left: 18px; }
+.catalogue-view__download--video { background: #fff; color: #1f2124; border: 1.5px solid #e3e5e8; box-shadow: 0 4px 14px rgba(20,20,30,.08); }
+.catalogue-view__download--video:hover { border-color: var(--brand-red); box-shadow: 0 8px 20px rgba(var(--brand-red-rgb), .18); }
+.catalogue-view__play { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brand-red); color: #fff; box-shadow: 0 4px 10px rgba(var(--brand-red-rgb), .35); }
+.catalogue-view__play .v-icon { font-size: 20px; }
+.cv-viewer__stage--video { touch-action: auto; }
+.cv-viewer__player { position: relative; width: min(1100px, 100%); aspect-ratio: 16 / 9; max-height: 100%; overflow: hidden; border-radius: 14px; background: #000; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
+.cv-viewer__player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 /* .catalogue-view { background: #f6f6f8; } */
 .catalogue-view__body { padding: 0 0 56px; }
 .catalogue-view__body > :deep(.pdf-viewer) { border: 0; box-shadow: none; }
@@ -200,7 +249,16 @@ useSchemaOrg([
   .catalogue-view h1 { font-size: 21px; }
   .catalogue-view__cats { font-size: 14px; margin-top: 4px; }
   .catalogue-view__desc { margin-top: 8px; font-size: 14px; }
-  .catalogue-view__download { flex: 1 0 100%; justify-content: center; min-height: 46px; font-size: 15px; }
+  .catalogue-view__actions { flex: 1 0 100%; }
+  .catalogue-view__actions { gap: 8px; }
+  .catalogue-view__actions .catalogue-view__download { flex: 0 1 auto; min-width: 0; justify-content: center; gap: 6px; min-height: 38px; padding: 4px 14px 4px 5px; font-size: 13px; white-space: nowrap; }
+  .catalogue-view__actions .catalogue-view__download:not(.catalogue-view__download--video) { padding-left: 14px; }
+  .catalogue-view__actions .catalogue-view__download .v-icon { font-size: 18px; }
+  .catalogue-view__play { width: 28px; height: 28px; }
+  .catalogue-view__play .v-icon { font-size: 17px !important; }
+  .catalogue-view__head > .catalogue-view__download { flex: 1 0 100%; justify-content: center; min-height: 46px; font-size: 15px; }
+  .cv-viewer__stage--video { padding: 64px 0 24px; }
+  .cv-viewer__player { border-radius: 0; }
   .catalogue-view__body { padding-bottom: 32px; }
 }
 .catalogue-view__spin { animation: cv-spin 1s linear infinite; }

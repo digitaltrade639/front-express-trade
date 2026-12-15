@@ -48,10 +48,10 @@ function choose(type: VisitorType) {
                     <v-icon class="visitor-option__arrow" icon="mdi-arrow-right" aria-hidden="true" />
                 </button>
             </div>
-            <div class="visitor-modal__footer">
+            <!-- <div class="visitor-modal__footer">
                 <span><v-icon icon="mdi-lock-outline" aria-hidden="true" /> No identity verification required</span>
                 <button type="button" @click="open = false">Ask me later</button>
-            </div>
+            </div> -->
         </div>
     </div>
 </template>
