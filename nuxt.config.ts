@@ -38,7 +38,7 @@ export default defineNuxtConfig({
     public: {
       apiBase: '',
       formsApiBase: 'https://portal.expresstradecom.in/',
-      whatsappNumber: '',
+      whatsappNumber: '917771009094', // override with NUXT_PUBLIC_WHATSAPP_NUMBER (digits with country code)
       ga4Id: 'G-D8C9C9E5JP',
       contactEmail: 'hello@expresstradecom.com'
     }

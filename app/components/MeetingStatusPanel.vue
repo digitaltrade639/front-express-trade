@@ -4,6 +4,7 @@ import type { MeetingState } from '~/composables/useMeetingPoll'
 const props = withDefaults(defineProps<{ state: MeetingState; meetLink: string; message: string; waitSeconds?: number }>(), { waitSeconds: 300 })
 
 // Local ticking timer, only while waiting (purely visual; the server decides the real state).
+const { notifyPermission, enableNotifications } = useMeetingPoll()
 const elapsed = ref(0)
 let tick: ReturnType<typeof setInterval> | null = null
 watch(() => props.state, (s) => {
@@ -32,6 +33,8 @@ const clock = computed(() => `${Math.floor(elapsed.value / 60)}:${String(elapsed
       </div>
       <div class="mp__bar" aria-hidden="true"><span :style="{ width: progress + '%' }"></span></div>
       <p class="mp__time">Waiting {{ clock }}</p>
+      <button v-if="notifyPermission === 'default'" type="button" class="mp__notify" @click="enableNotifications"><v-icon icon="mdi-bell-ring-outline" /> Notify me when the link is ready</button>
+      <p v-else-if="notifyPermission === 'granted'" class="mp__notified"><v-icon icon="mdi-bell-check-outline" /> We will notify you here and in your browser, even if you leave this page.</p>
     </template>
 
     <template v-else-if="state === 'ready' && meetLink">
@@ -85,6 +88,9 @@ const clock = computed(() => `${Math.floor(elapsed.value / 60)}:${String(elapsed
 .mp__check { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #16a34a; color: #fff; animation: mp-pop .35s ease-out; }
 .mp__check--soft { background: #eceef0; color: #5b6168; animation: none; }
 @keyframes mp-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.mp__notify { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; padding: 8px 14px; border: 1.5px solid var(--brand-red); border-radius: 999px; background: #fff; color: var(--brand-red); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .2s, color .2s; }
+.mp__notify:hover { background: var(--brand-red); color: #fff; }
+.mp__notified { display: flex; align-items: center; gap: 6px; margin: 10px 0 0; color: #16a34a; font-size: 12.5px; font-weight: 600; }
 .mp__join { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 14px; padding: 13px 18px; border-radius: 10px; background: #16a34a; color: #fff; font-weight: 700; text-decoration: none; transition: transform .15s, box-shadow .15s; }
 .mp__join:hover { transform: translateY(-1px); box-shadow: 0 8px 18px rgba(22, 163, 74, .35); }
 

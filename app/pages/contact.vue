@@ -101,6 +101,8 @@ function openMeet() {
 }
 function meetInstant() {
   if (form.website) return
+  // Ask (from this click) to be allowed to notify the visitor when the Meet link is ready, even if they leave this page.
+  if (poll.notifyPermission.value === 'default') void poll.enableNotifications()
   return send('instant', () => requestInstantMeeting(meetPayload()) as Promise<FormResponse>)
 }
 function meetScheduled() {
