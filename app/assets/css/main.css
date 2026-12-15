@@ -35,7 +35,7 @@ html.theme-ambiance .home-page {
     background: #fff;
 }
 html.theme-ambiance .site-footer {
-    background: var(--warm-dark);
+    background: #f6efe4;
 }
 html.theme-ambiance .site-contact {
     background: var(--header-btn);
@@ -2042,8 +2042,8 @@ select {
 
 .site-footer {
     border-top: 4px solid var(--brand-red);
-    background: #252525;
-    color: #fff;
+    background: #f4f5f7;
+    color: #1f2124;
 }
 .site-footer__main {
     width: min(1280px, calc(100% - 48px));
@@ -2065,7 +2065,7 @@ select {
 }
 .site-footer__description {
     margin: 14px 0 0;
-    color: #c6c6c6;
+    color: #5b6168;
     font-size: 14px;
     line-height: 1.7;
 }
@@ -2081,13 +2081,13 @@ select {
 }
 .site-footer__links a {
     width: fit-content;
-    color: #c6c6c6;
+    color: #5b6168;
     font-size: 14px;
     text-decoration: none;
     transition: color 0.2s ease;
 }
 .site-footer__links a:hover {
-    color: #fff;
+    color: var(--brand-red);
 }
 .site-footer__socials {
     display: flex;
@@ -2099,21 +2099,21 @@ select {
     width: 36px;
     height: 36px;
     place-items: center;
-    border: 1px solid #494949;
+    border: 1px solid #d5d8dc;
     border-radius: 50%;
-    color: #d3d3d3;
+    color: #4b5563;
     text-decoration: none;
     transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
 .site-footer__socials a:hover {
     border-color: var(--brand-red);
     background: rgba(var(--brand-red-rgb), 12%);
-    color: #fff;
+    color: var(--brand-red);
 }
 .site-footer__office > p,
 .site-footer__fax {
     margin: 13px 0 0;
-    color: #c6c6c6;
+    color: #5b6168;
     font-size: 12px;
     line-height: 1.7;
 }
@@ -2125,12 +2125,12 @@ select {
 .site-footer__address > .v-icon {
     flex: 0 0 auto;
     margin-top: 2px;
-    color: var(--brand-red-light);
+    color: var(--brand-red);
 }
 .site-footer__address strong {
     display: block;
     margin-bottom: 3px;
-    color: #fff;
+    color: #1f2124;
     font-size: 12px;
 }
 .site-footer__office-phones {
@@ -2141,25 +2141,25 @@ select {
 }
 .site-footer__office-phones a,
 .site-footer__fax a {
-    color: #c6c6c6;
+    color: #5b6168;
     font-size: 12px;
     text-decoration: none;
 }
 .site-footer__office-phones a:hover,
 .site-footer__fax a:hover {
-    color: #fff;
+    color: var(--brand-red);
 }
 .site-footer__map-link {
     display: inline-flex;
     align-items: center;
     gap: 5px;
     margin-top: 10px;
-    color: var(--brand-red-light);
+    color: var(--brand-red);
     font-size: 13px;
     font-weight: 600;
     text-decoration: none;
 }
-.site-footer__map-link:hover { color: #fff; }
+.site-footer__map-link:hover { color: var(--brand-red-dark); }
 .site-footer__contact-list {
     display: grid;
     gap: 12px;
@@ -2169,21 +2169,21 @@ select {
     display: flex;
     align-items: center;
     gap: 9px;
-    color: #f1f1f1;
+    color: #2b2f33;
     font-size: 12px;
     line-height: 1.45;
     text-decoration: none;
 }
-.site-footer__contact-list a:hover { color: var(--brand-red-light); }
+.site-footer__contact-list a:hover { color: var(--brand-red-dark); }
 .site-footer__contact-list a > .v-icon {
     flex: 0 0 auto;
-    color: var(--brand-red-light);
+    color: var(--brand-red);
     font-size: 18px;
 }
 .site-footer__contact-list a > span { display: grid; overflow-wrap: anywhere; }
 .site-footer__contact-list small {
     margin-bottom: 2px;
-    color: #aaa;
+    color: #6b7076;
     font-size: 10px;
 }
 .site-footer__newsletter { margin-top: 24px; }
@@ -2196,7 +2196,7 @@ select {
     min-width: 0;
     height: 44px;
     padding: 0 12px;
-    border: 1px solid #575757;
+    border: 1px solid #cfd3d7;
     border-right: 0;
     border-radius: 7px 0 0 7px;
     background: #fff;
@@ -2221,7 +2221,7 @@ select {
     align-items: flex-start;
     gap: 8px;
     margin-top: 12px;
-    color: #c6c6c6;
+    color: #5b6168;
     font-size: 12px;
     line-height: 1.5;
 }
@@ -2233,9 +2233,9 @@ select {
     accent-color: var(--brand-red);
 }
 .site-footer__bottom {
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(0, 0, 0, 0.09);
     padding: 16px 24px;
-    color: #aaa;
+    color: #6b7076;
     text-align: center;
 }
 .site-footer__bottom p {
@@ -2256,8 +2256,8 @@ select {
     .site-footer__main {
         width: calc(100% - 32px);
         grid-template-columns: minmax(0, 1fr);
-        gap: 26px;
-        padding-block: 34px 30px;
+        gap: 18px;
+        padding-block: 24px 18px;
     }
     .site-footer__brand,
     .site-footer__links,
@@ -2266,48 +2266,89 @@ select {
         grid-column: 1 / -1;
     }
     .site-footer__logo {
-        width: 200px;
+        width: 150px;
+    }
+    .site-footer__logo.site-footer__logo--ambiance {
+        height: 46px;
     }
     .site-footer__description {
-        font-size: 13px;
+        margin-top: 8px;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+    .site-footer__socials {
+        margin-top: 10px;
+    }
+    .site-footer__socials a {
+        width: 32px;
+        height: 32px;
     }
     .site-footer__main h2 {
-        font-size: 14px;
-    }
-    .site-footer__links a {
         font-size: 13px;
     }
+    .site-footer__links a {
+        font-size: 12px;
+    }
     .site-footer__links > div {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        grid-template-columns: repeat(4, auto);
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 8px;
     }
     .site-footer__address {
         gap: 6px;
+        margin-top: 8px;
+        line-height: 1.45;
     }
     .site-footer__address strong,
     .site-footer__address,
     .site-footer__office-phones a,
     .site-footer__fax,
     .site-footer__fax a {
-        font-size: 12px;
+        font-size: 11.5px;
     }
     .site-footer__office-phones {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 7px 10px;
+        gap: 4px 10px;
+        margin-top: 8px;
+    }
+    .site-footer__fax {
+        margin-top: 4px;
+    }
+    .site-footer__map-link {
+        margin-top: 8px;
+        font-size: 12px;
     }
     .site-footer__contact-list {
-        gap: 14px;
+        gap: 9px;
+        margin-top: 8px;
+    }
+    .site-footer__contact-list a {
+        font-size: 12.5px;
+    }
+    .site-footer__contact-list small {
+        font-size: 10.5px;
     }
     .site-footer__newsletter {
-        margin-top: 22px;
+        margin-top: 14px;
     }
     .site-footer__form input {
-        height: 46px;
+        height: 40px;
+        font-size: 14px;
+    }
+    .site-footer__form button {
+        font-size: 13px;
+    }
+    .site-footer__consent {
+        font-size: 11.5px;
     }
     .site-footer__bottom {
-        padding: 15px 16px calc(70px + env(safe-area-inset-bottom));
+        padding: 10px 16px calc(66px + env(safe-area-inset-bottom));
         text-align: left;
+    }
+    .site-footer__bottom p {
+        font-size: 11px;
     }
 }
 
@@ -2315,12 +2356,8 @@ select {
     .site-footer__main {
         width: calc(100% - 24px);
     }
-    .site-footer__logo {
-        width: 180px;
-    }
-    .site-footer__links > div,
-    .site-footer__office-phones {
-        grid-template-columns: minmax(0, 1fr);
+    .site-footer__links > div {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 

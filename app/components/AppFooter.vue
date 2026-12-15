@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import expressWhiteLogoUrl from '~/assets/white-logo.svg'
-import ambianceWhiteLogoUrl from '~/assets/ambiance-logo-light.svg'
+import expressWhiteLogoUrl from '~/assets/logo.svg'
+import ambianceWhiteLogoUrl from '~/assets/ambiance-logo-dark.svg'
 import { subscribeNewsletter } from '~/services/api'
 
 const route = useRoute()
