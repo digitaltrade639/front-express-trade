@@ -32,9 +32,9 @@ useSeoMeta({ title: 'Brands', description: 'Explore the trusted brands we supply
 <style scoped>
 .brands-total { display: flex; align-items: center; gap: 0.7rem; flex: 0 0 auto; margin-bottom: 0.25rem; color: #77736f; font-size: 0.75rem; line-height: 1.35; }
 .brands-total strong { color: #242321; font-size: 2rem; font-weight: 600; letter-spacing: -0.06em; }
-.brands-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+.brands-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem 1.25rem; }
 .brands-empty { padding: 3rem 0; color: #77736f; text-align: center; }
-@media (max-width: 1100px) { .brands-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 800px) { .brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; } }
+@media (max-width: 1100px) { .brands-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .brands-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .brands-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; } }
 </style>

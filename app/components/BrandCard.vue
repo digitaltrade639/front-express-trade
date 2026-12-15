@@ -18,19 +18,18 @@ defineProps<{ brand: Brand; to?: string }>()
 </template>
 
 <style scoped>
-.brand-tile { position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid #ece8e2; border-radius: 16px; background: #fff; color: #242321; text-decoration: none; box-shadow: 0 1px 2px rgb(34 33 31 / 4%); transition: border-color .25s, box-shadow .25s, transform .25s; }
-.brand-tile::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--brand-red); transform: scaleX(0); transform-origin: left; transition: transform .3s; }
-.brand-tile:hover, .brand-tile:focus-visible { border-color: #e3d9cd; box-shadow: 0 14px 30px rgb(34 33 31 / 12%); transform: translateY(-4px); outline: 0; }
-.brand-tile:hover::after, .brand-tile:focus-visible::after { transform: scaleX(1); }
-.brand-tile__media { position: relative; display: grid; aspect-ratio: 4 / 3; place-items: center; background: linear-gradient(145deg, #faf8f5, #efeae3); overflow: hidden; }
-.brand-tile__image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-.brand-tile:hover .brand-tile__image { transform: scale(1.06); }
-.brand-tile__media.has-image::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(0 0 0 / 22%)); }
-.brand-tile__initial { position: relative; z-index: 1; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--brand-red); font-size: 1.8rem; font-weight: 700; box-shadow: 0 4px 14px rgb(34 33 31 / 10%); }
-.brand-tile__body { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 13px 14px 14px; }
-.brand-tile__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: .98rem; font-weight: 650; letter-spacing: -.01em; }
-.brand-tile__arrow { flex: 0 0 auto; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #f4f1ec; color: #6d6860; font-size: 1rem; transition: background .25s, color .25s, transform .25s; }
-.brand-tile:hover .brand-tile__arrow, .brand-tile:focus-visible .brand-tile__arrow { background: var(--brand-red); color: #fff; transform: rotate(45deg); }
-@media (max-width: 600px) { .brand-tile { border-radius: 12px; } .brand-tile__body { padding: 10px; } .brand-tile__name { font-size: .88rem; } .brand-tile__arrow { display: none; } .brand-tile__initial { width: 52px; height: 52px; font-size: 1.5rem; } }
-@media (prefers-reduced-motion: reduce) { .brand-tile, .brand-tile__image, .brand-tile__arrow, .brand-tile::after { transition: none; } }
+/* Logo-only tile: no card background, border or shadow; the logo sits on the page itself. */
+.brand-tile { position: relative; display: flex; flex-direction: column; align-items: center; gap: 8px; height: 100%; padding: 6px; border-radius: 14px; background: transparent; color: #242321; text-decoration: none; transition: transform .25s; }
+.brand-tile:hover, .brand-tile:focus-visible { transform: translateY(-4px); outline: 0; }
+.brand-tile:focus-visible { box-shadow: 0 0 0 3px rgba(var(--brand-red-rgb), .25); }
+.brand-tile__media { position: relative; display: grid; width: 100%; aspect-ratio: 3 / 2; place-items: center; }
+.brand-tile__image { position: absolute; inset: 8%; width: 84%; height: 84%; object-fit: contain; filter: saturate(.95); transition: transform .35s, filter .35s; }
+.brand-tile:hover .brand-tile__image, .brand-tile:focus-visible .brand-tile__image { transform: scale(1.08); filter: none; }
+.brand-tile__initial { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--brand-red-tint); color: var(--brand-red); font-size: 1.6rem; font-weight: 700; }
+.brand-tile__body { display: flex; align-items: center; justify-content: center; max-width: 100%; }
+.brand-tile__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #5b6168; font-size: .82rem; font-weight: 600; transition: color .2s; }
+.brand-tile:hover .brand-tile__name, .brand-tile:focus-visible .brand-tile__name { color: var(--brand-red); }
+.brand-tile__arrow { display: none; }
+@media (max-width: 600px) { .brand-tile { padding: 4px; gap: 6px; } .brand-tile__name { font-size: .76rem; } .brand-tile__initial { width: 46px; height: 46px; font-size: 1.3rem; } }
+@media (prefers-reduced-motion: reduce) { .brand-tile, .brand-tile__image { transition: none; } }
 </style>
