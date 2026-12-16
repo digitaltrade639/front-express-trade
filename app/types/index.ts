@@ -1,5 +1,5 @@
 // Values are what the backend expects in `visitor_type`.
-export type VisitorType = 'customer' | 'retailer' | 'trader' | 'distributor' | 'premium_retailer'
+export type VisitorType = 'consumer' | 'consultant' | 'retailer' | 'project_partner' | 'industrial_partner'
 
 export interface Category {
   id: string

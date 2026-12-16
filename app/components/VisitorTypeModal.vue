@@ -4,14 +4,15 @@ const consent = useCookie<boolean>("express_cookie_consent");
 const stored = useCookie<VisitorType | "">("express_visitor_type", { maxAge: 60 * 60 * 24 }); // forgotten after 24 hours
 const open = ref(false);
 onMounted(() => {
+    if (stored.value && !(stored.value in visitorTypeLabels)) stored.value = ""; // old type from before the list changed
     open.value = !!consent.value && !stored.value;
 });
 const types: { type: VisitorType; description: string; icon: string }[] = [
-    { type: "customer", description: "For home and personal projects", icon: "mdi-home-outline" },
+    { type: "consumer", description: "For home and personal projects", icon: "mdi-home-outline" },
+    { type: "consultant", description: "For architects, designers and advisors", icon: "mdi-account-tie-outline" },
     { type: "retailer", description: "For your shop or showroom", icon: "mdi-storefront-outline" },
-    { type: "trader", description: "For trade and product sourcing", icon: "mdi-handshake-outline" },
-    { type: "distributor", description: "For supply and partnerships", icon: "mdi-truck-outline" },
-    { type: "premium_retailer", description: "For premium brand collections", icon: "mdi-star-outline" },
+    { type: "project_partner", description: "For project and contracting requirements", icon: "mdi-handshake-outline" },
+    { type: "industrial_partner", description: "For industrial and bulk requirements", icon: "mdi-factory" },
 ];
 function choose(type: VisitorType) {
     stored.value = type;
