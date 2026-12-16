@@ -32,6 +32,8 @@ export interface ProductDocument {
   url: string
   type: 'Datasheet' | 'Catalogue' | 'Other'
   html?: string
+  // Page layout of the PDF, set in the admin panel. Missing = detected from the first page in the viewer.
+  orientation?: 'horizontal' | 'vertical'
 }
 
 export interface PdfMatch {

@@ -192,7 +192,7 @@ useSchemaOrg([
       </Transition>
     </Teleport>
     <div class="catalogue-view__inner catalogue-view__body">
-      <PdfViewer v-if="doc?.url" :source="doc.url" />
+      <PdfViewer v-if="doc?.url" :source="doc.url" :orientation="doc.orientation" />
       <div v-else class="catalogue-view__empty">
         <v-icon icon="mdi-file-document-outline" />
         <h2>Catalogue coming soon</h2>

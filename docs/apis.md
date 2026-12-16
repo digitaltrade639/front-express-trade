@@ -185,6 +185,8 @@ Every product response must provide the following fields:
 
 Allowed `documents[].type` values are `Datasheet` and `Catalogue`.
 
+Each document may also carry `orientation`: `horizontal` (landscape) or `vertical` (portrait). The PDF viewer lays pages out accordingly; if it is missing, the viewer reads it from the first page.
+
 ## Form submission endpoints
 
 The backend wraps successful form responses in a common JSON envelope. The

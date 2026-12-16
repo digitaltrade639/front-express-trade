@@ -35,7 +35,7 @@ interface ProductDetailDto extends ProductListDto {
   images?: { image: string; is_primary?: boolean }[]
   specs?: { group?: string; key: string; value: string }[]
   variants?: { name: string; sku?: string; attributes?: Record<string, unknown> | null }[]
-  documents?: { title: string; file: string; doc_type?: string; html?: string }[]
+  documents?: { title: string; file: string; doc_type?: string; html?: string; orientation?: string }[]
   related_products?: ProductListDto[]
 }
 
@@ -78,6 +78,13 @@ const toProduct = (p: ProductListDto): Product => ({
   pdfMatch: p.pdf_match?.snippet ? { documentTitle: p.pdf_match.document_title ?? '', snippet: p.pdf_match.snippet } as PdfMatch : null
 })
 
+// Backend: 'horizontal' / 'vertical' (landscape / portrait accepted too). Anything else = unknown.
+const toOrientation = (v?: string): ProductDocument['orientation'] => {
+  const o = (v ?? '').toLowerCase()
+  if (o.startsWith('horizontal') || o.startsWith('landscape')) return 'horizontal'
+  if (o.startsWith('vertical') || o.startsWith('portrait')) return 'vertical'
+  return undefined
+}
 const DOC_TYPES: Record<string, ProductDocument['type']> = { datasheet: 'Datasheet', catalogue: 'Catalogue', other: 'Other' }
 
 function groupSpecs(specs: NonNullable<ProductDetailDto['specs']>): SpecGroup[] {
@@ -106,7 +113,7 @@ const toProductDetail = (p: ProductDetailDto): Product => {
       value: Object.values(v.attributes ?? {}).join(' / ') || v.sku || '',
       sku: v.sku || undefined
     })),
-    documents: (p.documents ?? []).map(d => ({ name: d.title, url: d.file, type: DOC_TYPES[d.doc_type ?? ''] ?? 'Other', html: d.html || undefined })),
+    documents: (p.documents ?? []).map(d => ({ name: d.title, url: d.file, type: DOC_TYPES[d.doc_type ?? ''] ?? 'Other', html: d.html || undefined, orientation: toOrientation(d.orientation) })),
     related: (p.related_products ?? []).map(toProduct)
   }
 }
