@@ -46,8 +46,7 @@ function onClick(event: MouseEvent, product: Product) {
 }
 .catalogue-product:hover {
   transform: translateY(-4px);
-  border-color: #e9c3c6;
-  box-shadow: 0 18px 36px rgb(34 33 31 / 11%);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.08);
 }
 .catalogue-product .home-product__image { position: relative; display: block; height: auto; aspect-ratio: 4 / 3; overflow: hidden; background: #f3f1ed; }
 .catalogue-product .home-product__image img { width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform 0.5s ease; }

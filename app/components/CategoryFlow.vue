@@ -66,7 +66,7 @@ const count = computed(() => showSubs.value ? props.subcategories!.length : prop
 /* Brand cards: same size and grid as the Brands page. */
 .flow-brand-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem 1.25rem; }
 .flow-sub { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #ece8e2; border-radius: 16px; background: #fff; color: #242321; text-decoration: none; box-shadow: 0 1px 2px rgb(34 33 31 / 4%); transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
-.flow-sub:hover { transform: translateY(-4px); border-color: #e3d9cd; box-shadow: 0 14px 30px rgb(34 33 31 / 12%); }
+.flow-sub:hover { transform: translateY(-4px); box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.08); }
 .flow-sub__media { display: grid; aspect-ratio: 4 / 3; place-items: center; overflow: hidden; background: linear-gradient(145deg, #faf8f5, #efeae3); }
 .flow-sub__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
 .flow-sub:hover .flow-sub__media img { transform: scale(1.06); }

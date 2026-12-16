@@ -3948,7 +3948,7 @@ html.theme-ambiance .site-footer {
 .home-category { transition: border-color .25s, box-shadow .25s, transform .25s; }
 .home-category .home-round-arrow { transition: background .25s, color .25s, border-color .25s, transform .25s, box-shadow .25s; }
 .home-category .home-round-arrow .v-icon { transition: transform .25s; }
-.home-category:hover, .home-category:focus-visible { border-color: rgba(var(--brand-red-rgb), 0.45); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09); transform: translateY(-2px); outline: 0; }
+.home-category:hover, .home-category:focus-visible { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.08); transform: translateY(-2px); outline: 0; }
 .home-category:hover .home-round-arrow, .home-category:focus-visible .home-round-arrow { background: var(--brand-red); border-color: var(--brand-red); color: #fff; transform: scale(1.12); box-shadow: 0 4px 10px rgba(var(--brand-red-rgb), 0.35); }
 .home-category:hover .home-round-arrow .v-icon, .home-category:focus-visible .home-round-arrow .v-icon { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) { .home-category, .home-category .home-round-arrow, .home-category .home-round-arrow .v-icon { transition: none; } }
