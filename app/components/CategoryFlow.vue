@@ -46,7 +46,7 @@ const count = computed(() => showSubs.value ? props.subcategories!.length : prop
           <span class="flow-sub__name">{{ sub.name }} <v-icon icon="mdi-arrow-top-right" aria-hidden="true" /></span>
         </NuxtLink>
       </div>
-      <div v-else-if="showBrands" class="flow-grid">
+      <div v-else-if="showBrands" class="flow-brand-grid">
         <BrandCard v-for="brand in brands" :key="brand.id" :brand="brand" :to="brandLink?.(brand)" />
       </div>
       <div v-else class="flow-empty">
@@ -63,6 +63,8 @@ const count = computed(() => showSubs.value ? props.subcategories!.length : prop
 .flow-total { display: flex; align-items: center; gap: 0.7rem; flex: 0 0 auto; margin-bottom: 0.25rem; color: #77736f; font-size: 0.75rem; line-height: 1.35; }
 .flow-total strong { color: #242321; font-size: 2rem; font-weight: 600; letter-spacing: -0.06em; }
 .flow-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+/* Brand cards: same size and grid as the Brands page. */
+.flow-brand-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1rem 1.25rem; }
 .flow-sub { display: flex; flex-direction: column; overflow: hidden; border: 1px solid #ece8e2; border-radius: 16px; background: #fff; color: #242321; text-decoration: none; box-shadow: 0 1px 2px rgb(34 33 31 / 4%); transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; }
 .flow-sub:hover { transform: translateY(-4px); border-color: #e3d9cd; box-shadow: 0 14px 30px rgb(34 33 31 / 12%); }
 .flow-sub__media { display: grid; aspect-ratio: 4 / 3; place-items: center; overflow: hidden; background: linear-gradient(145deg, #faf8f5, #efeae3); }
@@ -77,7 +79,7 @@ const count = computed(() => showSubs.value ? props.subcategories!.length : prop
 .flow-empty p { margin: 0; color: #77736f; font-size: 0.86rem; }
 .flow-all { display: inline-flex; align-items: center; gap: 0.4rem; margin-top: 2rem; padding: 0.7rem 1.2rem; border: 1px solid #e6e2dc; border-radius: 999px; background: #fff; color: #33302c; font-size: 0.85rem; font-weight: 650; text-decoration: none; transition: border-color 0.2s, color 0.2s; }
 .flow-all:hover { border-color: var(--brand-red); color: var(--brand-red); }
-@media (max-width: 1100px) { .flow-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 800px) { .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 480px) { .flow-grid { gap: 0.7rem; } .flow-sub { border-radius: 12px; } .flow-sub__name { padding: 10px; font-size: 0.88rem; } .flow-sub__name .v-icon { display: none; } }
+@media (max-width: 1100px) { .flow-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .flow-brand-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 800px) { .flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .flow-brand-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 480px) { .flow-brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; } .flow-grid { gap: 0.7rem; } .flow-sub { border-radius: 12px; } .flow-sub__name { padding: 10px; font-size: 0.88rem; } .flow-sub__name .v-icon { display: none; } }
 </style>

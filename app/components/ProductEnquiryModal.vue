@@ -13,20 +13,6 @@ const first = ref<HTMLInputElement | null>(null)
 const card = ref<HTMLElement | null>(null)
 const overlay = ref<HTMLElement | null>(null)
 
-// Embed URL for the product's YouTube link (any format); null when the product has no valid video.
-const videoEmbed = computed(() => {
-  const id = youtubeId(target.value?.youtubeUrl)
-  return id ? `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&mute=1&enablejsapi=1&controls=0&disablekb=1&fs=0&modestbranding=1&iv_load_policy=3&cc_load_policy=0&showinfo=0&rel=0&playsinline=1&loop=1&playlist=${id}` : null
-})
-
-// Autoplay must start muted to be allowed; the modal opens from a user click, so we can unmute right after load.
-function unmuteVideo(e: Event) {
-  const win = (e.target as HTMLIFrameElement).contentWindow
-  if (!win) return
-  const send = (func: string, args: unknown[] = []) => win.postMessage(JSON.stringify({ event: 'command', func, args }), '*')
-  setTimeout(() => { send('unMute'); send('setVolume', [100]); send('playVideo') }, 600)
-}
-
 watch(target, async (p) => {
   if (!import.meta.client) return
   document.body.style.overflow = p ? 'hidden' : ''
@@ -34,7 +20,7 @@ watch(target, async (p) => {
     clear()
     done.value = false
     await nextTick()
-    // Always start at the top (header + video); focusing the field must not scroll the modal down to it.
+    // Always start at the top (header); focusing the field must not scroll the modal down to it.
     card.value?.scrollTo(0, 0)
     overlay.value?.scrollTo(0, 0)
     first.value?.focus({ preventScroll: true })
@@ -109,10 +95,6 @@ async function submit() {
               <button type="button" class="pem__close" aria-label="Close" :disabled="loading" @click="close"><v-icon icon="mdi-close" /></button>
             </header>
 
-            <div v-if="videoEmbed" class="pem__video" aria-hidden="true">
-              <iframe :src="videoEmbed" :title="`${target.name} video`" tabindex="-1" allow="autoplay; encrypted-media" @load="unmuteVideo" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </div>
-
             <div class="pem__body">
               <p class="pem__lead">Share your details to view the full product information. Our team will get in touch.</p>
 
@@ -157,11 +139,7 @@ async function submit() {
 .pem__close { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: #f3f4f6; color: #4b5563; cursor: pointer; transition: background .15s, transform .15s; }
 .pem__close:hover:not(:disabled) { background: #e5e7eb; transform: rotate(90deg); }
 
-/* 2. Full-width video (YouTube UI cropped out, not clickable) */
-.pem__video { position: relative; aspect-ratio: 16 / 9; container-type: size; overflow: hidden; background: #000; }
-.pem__video iframe { position: absolute; top: 50%; left: 50%; width: max(100cqw, 177.78cqh); height: max(100cqh, 56.25cqw); border: 0; pointer-events: none; transform: translate(-50%, -50%) scale(1.35); }
-
-/* 3. Form */
+/* 2. Form */
 .pem__body { padding: 20px 22px 24px; }
 .pem__lead { margin: 0; color: #6b7076; font-size: 14px; line-height: 1.6; }
 .pem__form { display: grid; gap: 14px; margin-top: 16px; }

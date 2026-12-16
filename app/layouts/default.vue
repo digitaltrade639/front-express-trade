@@ -14,6 +14,7 @@ watchEffect(() => { theme.global.name.value = inAmbiance.value ? 'ambiance' : 'e
     <main class="flex-1"><slot /></main>
     <AppFooter />
     <WhatsAppButton />
+    <ContactEnquiryModal />
     <MeetingToast />
     <CookieConsent />
     <VisitorTypeModal />

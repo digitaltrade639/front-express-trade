@@ -23,6 +23,7 @@ const state = ref<MeetingState>('idle')
 const meetLink = ref('')
 const message = ref('')
 const waitSeconds = ref(300)
+const startedAtMs = ref(0) // when the request began; survives reloads so the waiting timer does not restart
 const notifyPermission = ref<NotifyPermission>('default')
 
 let meeting: LiveMeeting | null = null
@@ -179,13 +180,14 @@ function onVisibility() {
   }
 }
 
-function start(m: LiveMeeting, savedReadyAt = 0) {
+function start(m: LiveMeeting, savedReadyAt = 0, savedStartedAt = 0) {
   if (!m.poll_url?.startsWith('/api/v1/meetings/')) return
   stop()
   meeting = m
   baseInterval = interval = Math.max(1, m.poll_after_seconds || 3) * 1000
   errors = 0
-  startedAt = Date.now()
+  startedAt = savedStartedAt || Date.now()
+  startedAtMs.value = startedAt
   delayedAt = 0
   readyAt = savedReadyAt
   clearHideTimer()
@@ -206,7 +208,7 @@ function resume() {
     if (!saved?.meeting?.poll_url) return
     // Already shown for 30 minutes: don't bring it back after a reload.
     if (saved.readyAt && Date.now() - saved.readyAt >= READY_VISIBLE_MS) { sessionStorage.removeItem(STORAGE_KEY); return }
-    start(saved.meeting, saved.readyAt || 0)
+    start(saved.meeting, saved.readyAt || 0, Number(saved.startedAt) || 0)
   }
   catch { sessionStorage.removeItem(STORAGE_KEY) }
 }
@@ -225,5 +227,5 @@ export function useMeetingPoll() {
     document.addEventListener('visibilitychange', onVisibility)
     notifyPermission.value = typeof Notification === 'undefined' ? 'unsupported' : Notification.permission as NotifyPermission
   }
-  return { state, meetLink, message, waitSeconds, notifyPermission, start, resume, stop, enableNotifications }
+  return { state, meetLink, message, waitSeconds, startedAtMs, notifyPermission, start, resume, stop, enableNotifications }
 }

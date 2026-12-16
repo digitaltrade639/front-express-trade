@@ -128,7 +128,7 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
         <div class="home-section__heading">
           <div>
             <p class="home-kicker">Express Tradecom</p>
-            <h2>Our Business Verticals</h2>
+            <h2>Our Brands</h2>
           </div>
         </div>
         <div class="home-vertical-grid">

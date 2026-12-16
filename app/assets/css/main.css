@@ -34,9 +34,6 @@ html.theme-ambiance .v-application {
 html.theme-ambiance .home-page {
     background: #fff;
 }
-html.theme-ambiance .site-footer {
-    background: #f6efe4;
-}
 html.theme-ambiance .site-contact {
     background: var(--header-btn);
 }
@@ -2042,8 +2039,22 @@ select {
 
 .site-footer {
     border-top: 4px solid var(--brand-red);
-    background: #f4f5f7;
-    color: #1f2124;
+    --ft-bg: #1a1a1a;
+    --ft-bottom-bg: #000;
+    --ft-text: #f3f4f6;
+    --ft-muted: #b6bbc2;
+    --ft-faint: #8b9098;
+    --ft-line: rgba(255, 255, 255, 0.14);
+    background: var(--ft-bg);
+    color: var(--ft-text);
+}
+html.theme-ambiance .site-footer {
+    --ft-bg: #f6efe4;
+    --ft-bottom-bg: #f6efe4;
+    --ft-text: #1f2124;
+    --ft-muted: #5b6168;
+    --ft-faint: #6b7076;
+    --ft-line: rgba(0, 0, 0, 0.14);
 }
 .site-footer__main {
     width: min(1280px, calc(100% - 48px));
@@ -2065,7 +2076,7 @@ select {
 }
 .site-footer__description {
     margin: 14px 0 0;
-    color: #5b6168;
+    color: var(--ft-muted);
     font-size: 14px;
     line-height: 1.7;
 }
@@ -2081,7 +2092,7 @@ select {
 }
 .site-footer__links a {
     width: fit-content;
-    color: #5b6168;
+    color: var(--ft-muted);
     font-size: 14px;
     text-decoration: none;
     transition: color 0.2s ease;
@@ -2099,9 +2110,9 @@ select {
     width: 36px;
     height: 36px;
     place-items: center;
-    border: 1px solid #d5d8dc;
+    border: 1px solid var(--ft-line);
     border-radius: 50%;
-    color: #4b5563;
+    color: var(--ft-muted);
     text-decoration: none;
     transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
@@ -2113,7 +2124,7 @@ select {
 .site-footer__office > p,
 .site-footer__fax {
     margin: 13px 0 0;
-    color: #5b6168;
+    color: var(--ft-muted);
     font-size: 12px;
     line-height: 1.7;
 }
@@ -2130,7 +2141,7 @@ select {
 .site-footer__address strong {
     display: block;
     margin-bottom: 3px;
-    color: #1f2124;
+    color: var(--ft-text);
     font-size: 12px;
 }
 .site-footer__office-phones {
@@ -2141,7 +2152,7 @@ select {
 }
 .site-footer__office-phones a,
 .site-footer__fax a {
-    color: #5b6168;
+    color: var(--ft-muted);
     font-size: 12px;
     text-decoration: none;
 }
@@ -2169,7 +2180,7 @@ select {
     display: flex;
     align-items: center;
     gap: 9px;
-    color: #2b2f33;
+    color: var(--ft-text);
     font-size: 12px;
     line-height: 1.45;
     text-decoration: none;
@@ -2183,7 +2194,7 @@ select {
 .site-footer__contact-list a > span { display: grid; overflow-wrap: anywhere; }
 .site-footer__contact-list small {
     margin-bottom: 2px;
-    color: #6b7076;
+    color: var(--ft-faint);
     font-size: 10px;
 }
 .site-footer__newsletter { margin-top: 24px; }
@@ -2221,7 +2232,7 @@ select {
     align-items: flex-start;
     gap: 8px;
     margin-top: 12px;
-    color: #5b6168;
+    color: var(--ft-muted);
     font-size: 12px;
     line-height: 1.5;
 }
@@ -2233,9 +2244,10 @@ select {
     accent-color: var(--brand-red);
 }
 .site-footer__bottom {
-    border-top: 1px solid rgba(0, 0, 0, 0.09);
+    background: var(--ft-bottom-bg);
+    border-top: 1px solid var(--ft-line);
     padding: 16px 24px;
-    color: #6b7076;
+    color: var(--ft-faint);
     text-align: center;
 }
 .site-footer__bottom p {
@@ -3621,7 +3633,8 @@ select {
 @media (prefers-reduced-motion: reduce) { .btn-loading::before, .btn-loading::after { animation-duration: 2.4s; } }
 
 /* ---- MOM: header search, category rail, categories page, careers intro/gallery ---- */
-.site-brand__logo { width: 200px; }
+.site-brand__logo { width: 200px; transform-origin: left center; transition: transform .25s ease; }
+.site-brand:hover .site-brand__logo, .site-brand:focus-visible .site-brand__logo { transform: scale(1.35); position: relative; z-index: 5; }
 .site-searchbox { display: flex; align-items: center; gap: 6px; }
 .site-searchbox input { width: 0; opacity: 0; padding: 0; border: 0; height: 34px; border-radius: 17px; font-size: 13px; outline: none; background: #f5f5f5; transition: width .25s ease, opacity .2s ease, padding .25s ease; }
 .site-searchbox--open input { width: 210px; opacity: 1; padding: 0 14px; border: 1px solid #e3e3e3; }

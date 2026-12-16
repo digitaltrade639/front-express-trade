@@ -53,6 +53,5 @@ async function submit() {
     <label class="text-sm font-medium">Requirement<textarea v-model="form.message" rows="3" class="mt-1 w-full rounded-lg border border-neutral-300 px-3 py-3"></textarea></label>
     <button type="submit" :disabled="loading" class="rounded-lg bg-brand-red px-5 py-4 font-semibold text-white">{{ loading ? 'Submitting...' : 'Submit Enquiry' }}</button>
     <FormFeedback :message="fbMessage" :type="fbType" @dismiss="clear" />
-    <MeetingStatusPanel :state="meetingPoll.state.value" :meet-link="meetingPoll.meetLink.value" :message="meetingPoll.message.value" :wait-seconds="meetingPoll.waitSeconds.value" />
   </form>
 </template>

@@ -1,56 +1,43 @@
 <script setup lang="ts">
-// Site-wide notice for a live-meeting request: shows on every page except /contact (which has its own panel),
-// so a visitor who leaves the form still sees when the Google Meet link is ready.
-const route = useRoute()
+// Site-wide Google Meet status (all pages, desktop and mobile): a small Meet icon above the WhatsApp button, bottom-right.
+// Tapping it opens the full status card, which can be closed back to the icon.
 const poll = useMeetingPoll()
-const { state, meetLink } = poll
+const { state, meetLink, message, waitSeconds } = poll
 
-const dismissedLink = ref('')
-const visible = computed(() => route.path !== '/contact')
-const showReady = computed(() => visible.value && state.value === 'ready' && !!meetLink.value && dismissedLink.value !== meetLink.value)
-const showWaiting = computed(() => visible.value && state.value === 'waiting')
+const expanded = ref(false)
+const show = computed(() => state.value === 'waiting' || (state.value === 'ready' && !!meetLink.value))
+watch(show, (v) => { if (!v) expanded.value = false })
 
 onMounted(() => poll.resume())
 </script>
 
 <template>
-  <Transition name="mt">
-    <div v-if="showReady" class="mt mt--ready" role="alert">
-      <span class="mt__icon"><v-icon icon="mdi-video" /></span>
-      <div class="mt__text">
-        <strong>Your Google Meet link is ready</strong>
-        <small>Join the meeting you requested.</small>
+  <div v-if="show" class="mm">
+    <Transition name="mt">
+      <div v-if="expanded" class="mm__card" role="dialog" aria-label="Google Meet status">
+        <button type="button" class="mm__x" aria-label="Close" @click="expanded = false"><v-icon icon="mdi-close" /></button>
+        <MeetingStatusPanel floating :state="state" :meet-link="meetLink" :message="message" :wait-seconds="waitSeconds" />
       </div>
-      <a :href="meetLink" target="_blank" rel="noopener noreferrer" class="mt__join" @click="dismissedLink = meetLink">Join</a>
-      <button type="button" class="mt__x" aria-label="Dismiss" @click="dismissedLink = meetLink"><v-icon icon="mdi-close" /></button>
-    </div>
-    <NuxtLink v-else-if="showWaiting" to="/contact" class="mt mt--wait" role="status">
-      <span class="mt__icon mt__icon--wait"><v-icon icon="mdi-video-outline" /></span>
-      <div class="mt__text">
-        <strong>Preparing your meeting...</strong>
-        <small>We will tell you as soon as the link is ready.</small>
-      </div>
-    </NuxtLink>
-  </Transition>
+    </Transition>
+    <button v-if="!expanded" type="button" class="mm__btn" :class="{ 'mm__btn--wait': state === 'waiting' }" :aria-label="state === 'ready' ? 'Google Meet link is ready' : 'Preparing your meeting'" @click="expanded = true">
+      <svg viewBox="0 0 87.5 72" width="20" height="17" aria-hidden="true"><path fill="#00832d" d="M49.5 36l8.53 9.75 11.47 7.33 2-17.02-2-16.64-11.69 6.44z"/><path fill="#0066da" d="M0 51.5V66c0 3.315 2.685 6 6 6h14.5l3-10.96-3-9.54-9.95-3z"/><path fill="#e94235" d="M20.5 0L0 20.5l10.55 3 9.95-3 2.95-9.41z"/><path fill="#2684fc" d="M20.5 20.5H0v31h20.5z"/><path fill="#00ac47" d="M82.6 8.68L69.5 19.42v33.66l13.16 10.79c1.97 1.54 4.85.135 4.85-2.37V11c0-2.535-2.945-3.925-4.91-2.32zM49.5 36v15.5h-29V72h43c3.315 0 6-2.685 6-6V53.08z"/><path fill="#ffba00" d="M63.5 0h-43v20.5h29V36l20-16.57V6c0-3.315-2.685-6-6-6z"/></svg>
+      <span v-if="state === 'ready'" class="mm__dot" aria-hidden="true"></span>
+    </button>
+  </div>
 </template>
 
 <style scoped>
-.mt { position: fixed; left: 18px; bottom: 92px; z-index: 45; display: flex; align-items: center; gap: 12px; width: min(360px, calc(100vw - 36px)); padding: 12px 14px; border: 1px solid #e6e8eb; border-radius: 16px; background: #fff; color: #1f2124; text-decoration: none; box-shadow: 0 18px 44px rgba(0, 0, 0, .22); }
-@media (min-width: 1024px) { .mt { bottom: 24px; left: 24px; } }
-.mt--ready { border-color: #bbf7d0; }
-.mt__icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 21px; animation: mt-pop .4s ease-out; }
-.mt__icon--wait { position: relative; background: var(--brand-red); animation: none; }
-.mt__icon--wait::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--brand-red); animation: mt-ring 1.8s ease-out infinite; }
-.mt__text { display: grid; min-width: 0; flex: 1; }
-.mt__text strong { font-size: 14px; font-weight: 750; }
-.mt__text small { color: #6b7076; font-size: 12px; }
-.mt__join { flex: none; padding: 9px 18px; border-radius: 999px; background: #16a34a; color: #fff; font-size: 13.5px; font-weight: 700; text-decoration: none; transition: background .2s; }
-.mt__join:hover { background: #15803d; }
-.mt__x { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border: 0; border-radius: 50%; background: transparent; color: #9aa0a6; cursor: pointer; }
-.mt__x:hover { background: #f3f4f6; }
+/* Sits right above the floating WhatsApp / Enquiry buttons (2 x 38px + 10px gaps = 86px, then a 10px gap). */
+.mm { position: fixed; right: 16px; bottom: 180px; z-index: 45; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+@media (min-width: 1024px) { .mm { right: 20px; bottom: 116px; } }
+.mm__btn { position: relative; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #fff; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); }
+.mm__btn--wait::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #2684fc; animation: mt-ring 1.8s ease-out infinite; }
+.mm__dot { position: absolute; top: 0; right: 0; width: 11px; height: 11px; border: 2px solid #fff; border-radius: 50%; background: #16a34a; }
+.mm__card { position: relative; width: min(270px, calc(100vw - 32px)); padding: 0; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgba(0, 0, 0, .25); transform-origin: bottom right; }
+.mm__x { position: absolute; top: 4px; right: 4px; z-index: 1; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; background: transparent; color: #6b7076; font-size: 16px; cursor: pointer; }
+.mm__card :deep(.mp) { padding-right: 28px; }
 .mt-enter-active, .mt-leave-active { transition: opacity .25s, transform .3s cubic-bezier(.2, .9, .3, 1.1); }
 .mt-enter-from, .mt-leave-to { opacity: 0; transform: translateY(14px); }
-@keyframes mt-pop { from { transform: scale(.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes mt-ring { from { transform: scale(1); opacity: .6; } to { transform: scale(1.7); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .mt__icon, .mt__icon--wait::after { animation: none; } .mt-enter-active, .mt-leave-active { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mm__btn--wait::after { animation: none; } .mt-enter-active, .mt-leave-active { transition: none; } }
 </style>

@@ -1,101 +1,46 @@
 <script setup lang="ts">
-// Floating chat launcher: opens a small menu with "Chat on WhatsApp" and "Schedule a meeting".
+// Floating chat launcher: two separate buttons: WhatsApp and Enquiry.
 const config = useRuntimeConfig()
-const route = useRoute()
 const number = computed(() => String(config.public.whatsappNumber || '').replace(/\D/g, ''))
-
-const open = ref(false)
-const root = ref<HTMLElement | null>(null)
 
 const waHref = computed(() => {
   const text = 'Hi, I would like to know more about your products.'
   return `https://wa.me/${number.value}?text=${encodeURIComponent(text)}`
 })
 
-function toggle() { open.value = !open.value }
-function close() { open.value = false }
-
 function chatOnWhatsApp() {
   trackEvent('floating_whatsapp_click')
-  close()
 }
 
-async function scheduleMeeting() {
+const enquiryModal = useContactEnquiryModal()
+function openEnquiry() {
   trackEvent('floating_meeting_click')
-  close()
-  if (route.path === '/contact') {
-    document.getElementById('enquiry')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-    return
-  }
-  await navigateTo({ path: '/contact', hash: '#enquiry' })
+  enquiryModal.open()
 }
-
-function onDocClick(e: MouseEvent) {
-  if (open.value && root.value && !root.value.contains(e.target as Node)) close()
-}
-function onKey(e: KeyboardEvent) { if (e.key === 'Escape') close() }
-onMounted(() => { document.addEventListener('click', onDocClick); document.addEventListener('keydown', onKey) })
-onBeforeUnmount(() => { document.removeEventListener('click', onDocClick); document.removeEventListener('keydown', onKey) })
-watch(() => route.fullPath, close)
 </script>
 
 <template>
-  <div ref="root" class="fab" :class="{ 'is-open': open }">
-    <Transition name="fab-pop">
-      <div v-if="open" id="fab-menu" class="fab__menu" role="menu" aria-label="Contact options">
-        <p class="fab__title">How can we help?</p>
-        <p class="fab__sub">Pick the way that suits you best.</p>
-        <a v-if="number" :href="waHref" target="_blank" rel="noopener noreferrer" class="fab__item fab__item--wa" role="menuitem" @click="chatOnWhatsApp">
-          <span class="fab__icon"><v-icon icon="mdi-whatsapp" /></span>
-          <span class="fab__text"><strong>Chat on WhatsApp</strong><small>Quick replies from our team</small></span>
-          <v-icon icon="mdi-chevron-right" class="fab__go" aria-hidden="true" />
-        </a>
-        <button type="button" class="fab__item fab__item--meet" role="menuitem" @click="scheduleMeeting">
-          <span class="fab__icon"><v-icon icon="mdi-calendar-clock-outline" /></span>
-          <span class="fab__text"><strong>Schedule a meeting</strong><small>Book a call or video meeting</small></span>
-          <v-icon icon="mdi-chevron-right" class="fab__go" aria-hidden="true" />
-        </button>
-      </div>
-    </Transition>
-
-    <button type="button" class="fab__btn" :aria-expanded="open" aria-controls="fab-menu" :aria-label="open ? 'Close contact options' : 'Talk to us'" @click="toggle">
-      <span class="fab__btn-icon"><v-icon :icon="open ? 'mdi-close' : 'mdi-headset'" /></span>
-      <span v-if="!open" class="fab__btn-label">Talk to us</span>
-      <span v-if="!open" class="fab__dot" aria-hidden="true"></span>
+  <div class="fab">
+    <a v-if="number" :href="waHref" target="_blank" rel="noopener noreferrer" class="fab__btn fab__btn--wa" aria-label="Chat on WhatsApp" title="Chat on WhatsApp" @click="chatOnWhatsApp">
+      <svg class="fab__wa" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2m0 1.67c2.2 0 4.26.86 5.82 2.42a8.2 8.2 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23-1.48 0-2.93-.39-4.19-1.15l-.3-.17-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24M8.53 7.33c-.16 0-.43.06-.66.31-.22.25-.87.86-.87 2.07 0 1.22.89 2.39 1 2.56.14.17 1.76 2.67 4.25 3.73.59.27 1.05.42 1.41.53.59.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.16-.48-.27-.25-.14-1.47-.74-1.69-.82-.23-.08-.39-.12-.56.12-.16.25-.64.81-.78.97-.15.17-.29.19-.54.07-.26-.13-1.06-.39-2.01-1.23-.74-.66-1.23-1.47-1.38-1.72-.12-.25-.01-.39.11-.5.11-.11.25-.29.37-.43s.17-.25.25-.41c.08-.17.04-.31-.02-.43s-.56-1.34-.76-1.84c-.2-.48-.4-.42-.56-.43h-.48"/></svg>
+    </a>
+    <button type="button" class="fab__btn fab__btn--enquiry" aria-label="Enquiry" title="Enquiry" @click="openEnquiry">
+      <v-icon icon="mdi-message-text" size="16" />
     </button>
   </div>
 </template>
 
-<style scoped>
-.fab { position: fixed; right: 18px; bottom: 92px; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-@media (min-width: 1024px) { .fab { right: 24px; bottom: 24px; } }
-.fab__btn { position: relative; display: inline-flex; align-items: center; gap: 10px; height: 58px; padding: 0 22px 0 7px; border: 0; border-radius: 999px; background: linear-gradient(135deg, #2fd46f, #0fa958); color: #fff; font: inherit; font-size: 15px; font-weight: 800; letter-spacing: .01em; cursor: pointer; box-shadow: 0 14px 32px rgba(16, 169, 88, .5), 0 0 0 4px rgba(255, 255, 255, .9); transition: transform .2s, box-shadow .2s; animation: fab-bob 3.2s ease-in-out infinite; }
-.fab__btn:hover { transform: translateY(-2px) scale(1.04); animation-play-state: paused; }
-.fab__btn:focus-visible { outline: 3px solid rgba(16, 169, 88, .45); outline-offset: 5px; }
-.fab__btn-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; color: #0fa958; font-size: 24px; }
-.fab.is-open .fab__btn { width: 58px; padding: 0; justify-content: center; animation: none; background: linear-gradient(135deg, #2f3640, #16191d); box-shadow: 0 12px 28px rgba(15, 18, 24, .4), 0 0 0 4px rgba(255, 255, 255, .9); }
-.fab.is-open .fab__btn-icon { background: transparent; color: #fff; }
-.fab:not(.is-open) .fab__btn::before { content: ''; position: absolute; inset: 0; border-radius: 999px; background: #2fd46f; opacity: .45; animation: fab-ping 2s ease-out infinite; z-index: -1; }
-.fab__dot { position: absolute; top: -3px; right: -3px; width: 16px; height: 16px; border: 2px solid #fff; border-radius: 50%; background: #ef4444; animation: fab-blink 1.6s ease-in-out infinite; }
-.fab__menu { width: min(300px, calc(100vw - 36px)); padding: 16px; border-radius: 20px; background: #fff; box-shadow: 0 24px 60px rgba(0, 0, 0, .25); transform-origin: bottom right; }
-.fab__title { margin: 0; color: #17181a; font-size: 17px; font-weight: 800; }
-.fab__sub { margin: 2px 0 12px; color: #77736f; font-size: 13px; }
-.fab__item { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; padding: 11px 12px; border: 1.5px solid #eceef0; border-radius: 14px; background: #fff; color: #1f2124; font: inherit; text-align: left; text-decoration: none; cursor: pointer; transition: border-color .2s, background .2s, transform .2s; }
-.fab__item:hover { transform: translateY(-1px); }
-.fab__item--wa:hover { border-color: #25d366; background: #f0fdf4; }
-.fab__item--meet:hover { border-color: var(--brand-red); background: var(--brand-red-tint); }
-.fab__icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; color: #fff; font-size: 22px; }
-.fab__item--wa .fab__icon { background: #25d366; }
-.fab__item--meet .fab__icon { background: var(--brand-red); }
-.fab__text { display: grid; min-width: 0; flex: 1; }
-.fab__text strong { font-size: 14.5px; font-weight: 700; }
-.fab__text small { color: #77736f; font-size: 12px; }
-.fab__go { color: #9aa0a6; }
-.fab-pop-enter-active, .fab-pop-leave-active { transition: opacity .18s, transform .22s cubic-bezier(.2, .9, .3, 1.1); }
-.fab-pop-enter-from, .fab-pop-leave-to { opacity: 0; transform: translateY(10px) scale(.94); }
-@keyframes fab-ping { 0% { transform: scale(1); opacity: .45; } 80%, 100% { transform: scale(1.35, 1.6); opacity: 0; } }
-@keyframes fab-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
-@keyframes fab-blink { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.25); } }
-@media (max-width: 420px) { .fab__btn { height: 52px; padding-right: 18px; font-size: 14px; } .fab__btn-icon { width: 38px; height: 38px; font-size: 21px; } }
-@media (prefers-reduced-motion: reduce) { .fab__btn, .fab__btn::before, .fab__dot { animation: none !important; } .fab__btn, .fab__item, .fab-pop-enter-active, .fab-pop-leave-active { transition: none; } }
+<style>
+.fab { position: fixed; right: 16px; bottom: 84px; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+@media (min-width: 1024px) { .fab { right: 20px; bottom: 20px; } }
+.fab__btn { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: var(--brand-red); color: #fff; font-size: 20px; cursor: pointer; text-decoration: none; box-shadow: 0 6px 16px rgba(0, 0, 0, .28); transition: transform .2s, background .2s; }
+.fab__wa { width: 20px; height: 20px; }
+.fab__btn.fab__btn--wa { background: #25d366; }
+.fab__btn.fab__btn--wa:hover { background: #1ebe5b; }
+.fab__btn.fab__btn--enquiry { background: #1a1a1a; }
+.fab__btn.fab__btn--enquiry:hover { background: #000; }
+.fab__btn:hover { background: var(--brand-red-dark); transform: scale(1.08); }
+.fab__btn:focus-visible { outline: 3px solid rgba(var(--brand-red-rgb), .45); outline-offset: 4px; }
+@media (max-width: 420px) { .fab__btn { width: 34px; height: 34px; } }
+@media (prefers-reduced-motion: reduce) { .fab__btn { transition: none; } }
 </style>

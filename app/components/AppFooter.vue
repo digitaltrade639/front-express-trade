@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import expressWhiteLogoUrl from '~/assets/logo.svg'
+import expressWhiteLogoUrl from '~/assets/white-logo.svg'
 import ambianceWhiteLogoUrl from '~/assets/ambiance-logo-dark.svg'
 import { subscribeNewsletter } from '~/services/api'
 
@@ -58,7 +58,7 @@ async function submitNewsletter() {
       <section class="site-footer__office" aria-labelledby="footer-office-title">
         <h2 id="footer-office-title">Registered office</h2>
         <p class="site-footer__address">
-          <v-icon icon="mdi-map-marker-outline" aria-hidden="true" />
+          <v-icon icon="mdi-map-marker" aria-hidden="true" />
           <span>
             <strong>Express Tradecom Private Limited</strong>
             GST Tower, Opp. Agrasen Bhawan, Electrical Market,<br>
@@ -80,9 +80,9 @@ async function submitNewsletter() {
       <div class="site-footer__contact">
         <h2>Contact us</h2>
         <div class="site-footer__contact-list">
-          <a href="tel:+917771009094"><v-icon icon="mdi-phone-outline" aria-hidden="true" /><span><small>Customer support</small>+91 77710 09094</span></a>
-          <a href="mailto:digital@etplraipur.in"><v-icon icon="mdi-email-outline" aria-hidden="true" /><span><small>Support email</small>digital@etplraipur.in</span></a>
-          <a href="tel:+919389408114"><v-icon icon="mdi-phone-in-talk-outline" aria-hidden="true" /><span><small>Additional contact</small>+91 93894 08114</span></a>
+          <a href="tel:+917771009094"><v-icon icon="mdi-phone" aria-hidden="true" /><span><small>Customer support</small>+91 77710 09094</span></a>
+          <a href="mailto:digital@etplraipur.in"><v-icon icon="mdi-email" aria-hidden="true" /><span><small>Support email</small>digital@etplraipur.in</span></a>
+          <a href="tel:+919389408114"><v-icon icon="mdi-phone-in-talk" aria-hidden="true" /><span><small>Additional contact</small>+91 93894 08114</span></a>
         </div>
         <div id="newsletter-signup" class="site-footer__newsletter">
           <h2>Newsletter</h2>
