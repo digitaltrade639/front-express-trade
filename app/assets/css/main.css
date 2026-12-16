@@ -3783,6 +3783,8 @@ html.theme-ambiance .site-footer {
 .site-switch { display: inline-flex; align-items: center; gap: 8px; padding: 4px 14px 4px 4px; border: 1px solid #d9c3a0; border-radius: 999px; background: #fffaf2; color: #31291f; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; transition: background .25s, color .25s, border-color .25s, box-shadow .25s; }
 .site-switch__logo { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #31291f; color: #e8c98f; transition: background .25s, color .25s, transform .3s; }
 .site-switch__logo .v-icon { font-size: 15px; }
+.site-switch__logo:has(.site-switch__symbol), .site-switch:hover .site-switch__logo:has(.site-switch__symbol), .site-switch:focus-visible .site-switch__logo:has(.site-switch__symbol) { background: #fff8ee; }
+.site-switch__symbol { width: 62%; height: 62%; object-fit: contain; }
 .site-switch__text { display: grid; overflow: hidden; line-height: 1.5; }
 .site-switch__text > span { grid-area: 1 / 1; transition: transform .25s ease, opacity .25s ease; }
 .site-switch__text > span:last-child { transform: translateY(100%); opacity: 0; }

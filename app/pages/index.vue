@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import greensLogoUrl from '~/assets/9greens.svg'
 import ambianceLogoUrl from '~/assets/ambiance-logo-dark.svg'
+import ambienceSymbolUrl from '~/assets/ambience-symbol.svg'
 import electrizeLogoUrl from '~/assets/Electrize.svg'
 import { getHeroSlides, getCategories, getBrands, getFeaturedProducts, getSiteSettings, getTestimonials } from '~/services/api'
 
@@ -33,7 +34,7 @@ useSeoMeta(ambiance
 
 const verticals = computed(() => [
   { name: '9Greens', image: greensLogoUrl, tone: 'light', tagline: 'Sustainable solutions for a greener future.', available: true, to: 'https://9greens.in/', cta: 'Explore 9Greens', icon: 'mdi-leaf' },
-  { name: 'Ambiance', image: ambianceLogoUrl, tone: 'light', tagline: 'Premium lighting for beautiful spaces.', available: true, to: settings.value?.ambianceUrl || '/ambiance', cta: 'Explore Ambiance', icon: 'mdi-lightbulb-outline' },
+  { name: 'Ambiance', image: ambianceLogoUrl, tone: 'light', tagline: 'Premium lighting for beautiful spaces.', available: true, to: settings.value?.ambianceUrl || '/ambiance', cta: 'Explore Ambiance', icon: 'mdi-lightbulb-outline', iconImage: ambienceSymbolUrl },
   { name: 'Electrize', image: electrizeLogoUrl, tone: 'light', tagline: 'Reliable electrical solutions for every need.', available: false, icon: 'mdi-lightning-bolt-outline' }
 ])
 
@@ -135,7 +136,7 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
           <article v-for="vertical in verticals" :key="vertical.name" class="home-vertical">
             <div class="home-vertical__panel" :class="`home-vertical__panel--${vertical.tone}`"><img :src="vertical.image" :alt="`${vertical.name} logo`" loading="lazy"></div>
             <div class="home-vertical__content">
-              <span class="home-vertical__icon"><v-icon :icon="vertical.icon" /></span>
+              <span class="home-vertical__icon"><img v-if="vertical.iconImage" class="home-vertical__symbol" :src="vertical.iconImage" alt=""><v-icon v-else :icon="vertical.icon" /></span>
               <div>
                 <h3>{{ vertical.name }}</h3>
                 <p>{{ vertical.tagline }}</p>
@@ -205,6 +206,7 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
 </template>
 
 <style scoped>
+.home-vertical__symbol { width: 62%; height: 62%; object-fit: contain; }
 .home-brand-grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px; }
 .home-brand-grid::-webkit-scrollbar { display: none; }
 /* Desktop: one scrolling row, 5 brands per view (arrows or swipe). */
