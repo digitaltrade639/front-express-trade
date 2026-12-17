@@ -13,7 +13,7 @@ const logoUrl = computed(() => inAmbiance.value ? ambianceLogoUrl : expressLogoU
 const p = (path: string) => inAmbiance.value ? (path === '/' ? '/ambiance' : `/ambiance${path}`) : path
 const switcher = computed(() => inAmbiance.value
   ? { to: '/', label: 'Express', hover: 'Go back', icon: 'mdi-arrow-left', iconImage: '', cls: 'site-switch--home' }
-  : { to: settings.value?.ambianceUrl || '/ambiance', label: 'Ambiance', hover: 'Explore', icon: 'mdi-lightbulb-on-outline', iconImage: ambienceSymbolUrl, cls: '' })
+  : { to: settings.value?.ambianceUrl || '/ambiance', label: 'Ambience', hover: 'Explore', icon: 'mdi-lightbulb-on-outline', iconImage: ambienceSymbolUrl, cls: '' })
 
 // Bottom tab bar: highlight the tab of the page the visitor is on (sub-pages count, e.g. a product highlights "Products").
 const tabActive = (path: string, exact = false) => exact ? route.path === path : route.path === path || route.path.startsWith(`${path}/`)
@@ -72,8 +72,8 @@ function runSearch() {
 <template>
   <header class="site-header">
     <div class="site-header__inner">
-      <NuxtLink :to="p('/')" class="site-brand" :aria-label="inAmbiance ? 'Ambiance home' : 'Express Tradecom home'">
-        <img class="site-brand__logo" :class="{ 'site-brand__logo--ambiance': inAmbiance }" :src="logoUrl" :alt="inAmbiance ? 'Ambiance' : 'Express Tradecom Private Limited'">
+      <NuxtLink :to="p('/')" class="site-brand" :aria-label="inAmbiance ? 'Ambience home' : 'Express Tradecom home'">
+        <img class="site-brand__logo" :class="{ 'site-brand__logo--ambiance': inAmbiance }" :src="logoUrl" :alt="inAmbiance ? 'Ambience' : 'Express Tradecom Private Limited'">
       </NuxtLink>
       
       <nav class="site-nav" aria-label="Primary navigation">

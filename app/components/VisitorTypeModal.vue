@@ -29,7 +29,7 @@ function choose(type: VisitorType) {
     >
         <div class="visitor-modal">
             <p class="visitor-modal__eyebrow">A more relevant experience</p>
-            <h2 id="visitor-title">How do you work with us?</h2>
+            <h2 id="visitor-title">Help us to know you</h2>
             <p class="visitor-modal__intro">
                 Choose the option that best describes you. We’ll use it to tailor your enquiry preferences.
             </p>

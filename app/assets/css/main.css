@@ -3784,7 +3784,8 @@ html.theme-ambiance .site-footer {
 .site-switch__logo { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #31291f; color: #e8c98f; transition: background .25s, color .25s, transform .3s; }
 .site-switch__logo .v-icon { font-size: 15px; }
 .site-switch__logo:has(.site-switch__symbol), .site-switch:hover .site-switch__logo:has(.site-switch__symbol), .site-switch:focus-visible .site-switch__logo:has(.site-switch__symbol) { background: #fff8ee; }
-.site-switch__symbol { width: 62%; height: 62%; object-fit: contain; }
+.site-switch__logo:has(.site-switch__symbol) { width: 34px; height: 34px; }
+.site-switch__symbol { width: 80%; height: 80%; object-fit: contain; }
 .site-switch__text { display: grid; overflow: hidden; line-height: 1.5; }
 .site-switch__text > span { grid-area: 1 / 1; transition: transform .25s ease, opacity .25s ease; }
 .site-switch__text > span:last-child { transform: translateY(100%); opacity: 0; }
@@ -3800,6 +3801,7 @@ html.theme-ambiance .site-footer {
 @media (max-width: 760px) {
     .site-header__actions > .site-switch { padding: 3px 10px 3px 3px; font-size: 11px; gap: 6px; }
     .site-header__actions > .site-switch .site-switch__logo { width: 24px; height: 24px; }
+    .site-header__actions > .site-switch .site-switch__logo:has(.site-switch__symbol) { width: 30px; height: 30px; }
     .site-header__actions > .site-switch .site-switch__text > span:last-child { display: none; }
     .site-mobile-menu .site-switch--mobile { display: inline-flex; align-self: flex-start; margin-top: 8px; padding-right: 16px; }
     .site-switch--mobile .site-switch__text > span { transform: none !important; opacity: 1 !important; }

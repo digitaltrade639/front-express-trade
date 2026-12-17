@@ -19,8 +19,8 @@ if (ambiance && /^https?:\/\//i.test(settings.value?.ambianceUrl ?? '')) await n
 useSeoMeta(ambiance
   ? {
       title: 'Decorative Lighting',
-      description: 'Explore decorative lighting for residential, commercial and hospitality spaces from Ambiance.',
-      ogTitle: 'Ambiance',
+      description: 'Explore decorative lighting for residential, commercial and hospitality spaces from Ambience.',
+      ogTitle: 'Ambience',
       ogDescription: 'Premium lighting for beautiful spaces.',
       ogType: 'website'
     }
@@ -34,7 +34,7 @@ useSeoMeta(ambiance
 
 const verticals = computed(() => [
   { name: '9Greens', image: greensLogoUrl, tone: 'light', tagline: 'Sustainable solutions for a greener future.', available: true, to: 'https://9greens.in/', cta: 'Explore 9Greens', icon: 'mdi-leaf' },
-  { name: 'Ambiance', image: ambianceLogoUrl, tone: 'light', tagline: 'Premium lighting for beautiful spaces.', available: true, to: settings.value?.ambianceUrl || '/ambiance', cta: 'Explore Ambiance', icon: 'mdi-lightbulb-outline', iconImage: ambienceSymbolUrl },
+  { name: 'Ambience', image: ambianceLogoUrl, tone: 'light', tagline: 'Premium lighting for beautiful spaces.', available: true, to: settings.value?.ambianceUrl || '/ambiance', cta: 'Explore Ambience', icon: 'mdi-lightbulb-outline', iconImage: ambienceSymbolUrl },
   { name: 'Electrize', image: electrizeLogoUrl, tone: 'light', tagline: 'Reliable electrical solutions for every need.', available: false, icon: 'mdi-lightning-bolt-outline' }
 ])
 
@@ -206,7 +206,7 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
 </template>
 
 <style scoped>
-.home-vertical__symbol { width: 62%; height: 62%; object-fit: contain; }
+.home-vertical__symbol { width: 70%; height: 70%; object-fit: contain; }
 .home-brand-grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px; }
 .home-brand-grid::-webkit-scrollbar { display: none; }
 /* Desktop: one scrolling row, 5 brands per view (arrows or swipe). */

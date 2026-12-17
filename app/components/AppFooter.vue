@@ -31,8 +31,8 @@ async function submitNewsletter() {
   <footer class="site-footer">
     <div class="site-footer__main">
       <div class="site-footer__brand">
-        <NuxtLink :to="inAmbiance ? '/ambiance' : '/'" :aria-label="inAmbiance ? 'Ambiance home' : 'Express Tradecom home'">
-          <img class="site-footer__logo" :class="{ 'site-footer__logo--ambiance': inAmbiance }" :src="whiteLogoUrl" :alt="inAmbiance ? 'Ambiance' : 'Express Tradecom Private Limited'" width="499.63" height="112.46">
+        <NuxtLink :to="inAmbiance ? '/ambiance' : '/'" :aria-label="inAmbiance ? 'Ambience home' : 'Express Tradecom home'">
+          <img class="site-footer__logo" :class="{ 'site-footer__logo--ambiance': inAmbiance }" :src="whiteLogoUrl" :alt="inAmbiance ? 'Ambience' : 'Express Tradecom Private Limited'" width="499.63" height="112.46">
         </NuxtLink>
         <p class="site-footer__description">Reliable electrical and lighting solutions for homes and projects.</p>
         <nav class="site-footer__socials" aria-label="Social media">

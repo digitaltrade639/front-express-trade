@@ -12,11 +12,11 @@ export const categories: Category[] = [
 export const products: Product[] = [
   {
     id: '1', name: 'Halo Ring Pendant', slug: 'halo-ring-pendant', category: 'Decorative Lighting', subcategory: 'Pendant',
-    image: '/images/placeholder.svg', gallery: ['/images/placeholder.svg'], brand: 'Ambiance',
+    image: '/images/placeholder.svg', gallery: ['/images/placeholder.svg'], brand: 'Ambience',
     description: 'A sculptural statement pendant for refined contemporary interiors.',
     overview: 'Halo Ring Pendant combines efficient illumination with a clean geometric profile. Designed for hospitality and residential projects, it creates balanced ambient light while acting as a visual focal point.',
     application: ['Residential', 'Commercial', 'Hospitality'], finish: ['Black', 'Brass'], features: ['Energy Efficient LED', 'Easy Installation', 'Modern Design', 'Ideal for Multiple Spaces'],
-    specs: { Brand: 'Ambiance', Category: 'Decorative Lighting', Application: 'Residential / Hospitality', 'Mounting Type': 'Suspended', Material: 'Metal / Acrylic', Finish: 'Black / Brass' },
+    specs: { Brand: 'Ambience', Category: 'Decorative Lighting', Application: 'Residential / Hospitality', 'Mounting Type': 'Suspended', Material: 'Metal / Acrylic', Finish: 'Black / Brass' },
     variants: [{ name: 'Finish', value: 'Black' }, { name: 'Finish', value: 'Brass' }],
     documents: [{ name: 'Halo Ring Datasheet', url: '/documents/halo-ring.pdf', type: 'Datasheet' }],
     isAmbiance: true, createdAt: '2026-01-12'
