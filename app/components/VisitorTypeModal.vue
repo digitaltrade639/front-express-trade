@@ -8,11 +8,11 @@ onMounted(() => {
     open.value = !!consent.value && !stored.value;
 });
 const types: { type: VisitorType; description: string; icon: string }[] = [
-    { type: "consumer", description: "For home and personal projects", icon: "mdi-home-outline" },
-    { type: "consultant", description: "For architects, designers and advisors", icon: "mdi-account-tie-outline" },
-    { type: "retailer", description: "For your shop or showroom", icon: "mdi-storefront-outline" },
-    { type: "project_partner", description: "For project and contracting requirements", icon: "mdi-handshake-outline" },
-    { type: "industrial_partner", description: "For industrial and bulk requirements", icon: "mdi-factory" },
+    { type: "consumer", description: "New Construction / Renovation / SQFT", icon: "mdi-home-outline" },
+    { type: "consultant", description: "ID / ARCH. / MEP", icon: "mdi-account-tie-outline" },
+    { type: "retailer", description: "Electrical / Plumbing / Lighting", icon: "mdi-storefront-outline" },
+    { type: "project_partner", description: "Builders / contractors / developers / infrastructure project companies", icon: "mdi-handshake-outline" },
+    { type: "industrial_partner", description: "Industries / manufacturing units / industrial establishments", icon: "mdi-factory" },
 ];
 function choose(type: VisitorType) {
     stored.value = type;
@@ -29,7 +29,7 @@ function choose(type: VisitorType) {
     >
         <div class="visitor-modal">
             <p class="visitor-modal__eyebrow">A more relevant experience</p>
-            <h2 id="visitor-title">Help us to know you</h2>
+            <h2 id="visitor-title">Help us to know you...</h2>
             <p class="visitor-modal__intro">
                 Choose the option that best describes you. We’ll use it to tailor your enquiry preferences.
             </p>
