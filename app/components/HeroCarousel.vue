@@ -6,21 +6,24 @@ const enabled = computed(() => props.slides.filter(slide => slide.enabled))
 const index = ref(0)
 // 'next' slides in from the right, 'prev' from the left.
 const direction = ref<'next' | 'prev'>('next')
-const reduceMotion = useMediaQuery('(prefers-reduced-motion: reduce)')
-let timer: ReturnType<typeof setInterval> | undefined
+const AUTOPLAY_MS = 8000
+let timer: ReturnType<typeof setTimeout> | undefined
 
 const stop = () => {
-  if (timer) clearInterval(timer)
+  if (timer) clearTimeout(timer)
   timer = undefined
 }
+// Single-shot timer, re-armed after every slide change, so each slide shows for exactly 8s.
 const start = () => {
   stop()
-  if (reduceMotion.value || enabled.value.length < 2) return
-  timer = setInterval(next, 10000)
+  if (enabled.value.length < 2) return
+  timer = setTimeout(() => { next() }, AUTOPLAY_MS)
 }
-const next = () => { direction.value = 'next'; index.value = (index.value + 1) % enabled.value.length }
-const previous = () => { direction.value = 'prev'; index.value = (index.value - 1 + enabled.value.length) % enabled.value.length }
+const next = () => { direction.value = 'next'; index.value = (index.value + 1) % enabled.value.length; start() }
+const previous = () => { direction.value = 'prev'; index.value = (index.value - 1 + enabled.value.length) % enabled.value.length; start() }
 const goTo = (i: number) => { if (i === index.value) return; direction.value = i > index.value ? 'next' : 'prev'; index.value = i; start() }
+// Only pause for keyboard focus, not after a mouse click on an arrow/dot.
+const onFocusIn = (e: FocusEvent) => { if ((e.target as HTMLElement).matches(':focus-visible')) stop() }
 
 // Swipe left/right on touch screens to change the slide (vertical scrolling still works).
 let touchX = 0
@@ -47,6 +50,7 @@ const onTouchEnd = (e: TouchEvent) => {
 }
 const onTouchCancel = () => { touching = false; start() }
 onMounted(start)
+watch(() => enabled.value.length, () => { if (index.value >= enabled.value.length) index.value = 0; start() })
 onBeforeUnmount(stop)
 const slide = computed(() => enabled.value[index.value])
 </script>
@@ -60,7 +64,7 @@ const slide = computed(() => enabled.value[index.value])
     aria-label="Featured content"
     @mouseenter="stop"
     @mouseleave="start"
-    @focusin="stop"
+    @focusin="onFocusIn"
     @focusout="start"
     @keydown.left.prevent="previous"
     @keydown.right.prevent="next"
