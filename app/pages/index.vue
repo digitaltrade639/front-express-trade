@@ -96,13 +96,16 @@ function onPageScroll() {
   lastY = y
   if (snapping || !dy || y <= 0) return
   const headerH = (document.querySelector('.site-header') as HTMLElement | null)?.offsetHeight ?? 70
-  const tops = [categoriesSection.value, document.querySelector<HTMLElement>('.home-page .home-section--verticals, .home-page .home-section--products')]
-    .map(el => el ? el.getBoundingClientRect().top + y - headerH : NaN)
-    .filter(t => !Number.isNaN(t))
-  // Snap points: hero, then "Browse our range" + brands, then "Our Brands" + featured products.
-  const points = [0, ...tops]
+  // Phones scroll normally. Larger screens: hero, then categories + brands, then Our Brands + featured products.
+  if (matchMedia('(max-width: 760px)').matches) return
+  const els = [categoriesSection.value, document.querySelector<HTMLElement>('.home-page .home-section--verticals, .home-page .home-section--products')]
+  const points = [0, ...els.filter((el): el is HTMLElement => !!el).map(el => el.getBoundingClientRect().top + y - headerH)]
+    .filter((p, i, a) => i === 0 || p > a[i - 1]! + 2)
+  const visible = window.innerHeight - headerH
   for (let i = 0; i < points.length - 1; i++) {
-    if (y > points[i]! + 2 && y < points[i + 1]! - 2) return snapTo(dy > 0 ? points[i + 1]! : points[i]!)
+    // A section taller than the screen scrolls freely; snapping only starts once its bottom is in view.
+    const lo = points[i]! + Math.max(0, points[i + 1]! - points[i]! - visible)
+    if (y > lo + 2 && y < points[i + 1]! - 2) return snapTo(dy > 0 ? points[i + 1]! : lo)
   }
 }
 onMounted(() => {

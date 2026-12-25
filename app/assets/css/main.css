@@ -47,6 +47,7 @@ html.theme-ambiance .site-header {
 }
 /* Ambiance header keeps its own colours and buttons, but the nav titles (Products, Categories, Brands) use the Express font. */
 html.theme-ambiance .site-nav a,
+html.theme-ambiance .site-contact,
 html.theme-ambiance .site-mobile-menu a:not(.site-switch) {
     font-family: "Inter", system-ui, sans-serif;
 }
