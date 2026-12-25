@@ -37,6 +37,10 @@ html.theme-ambiance .home-page {
 html.theme-ambiance .site-contact {
     background: var(--header-btn);
 }
+/* Ambiance "View All ..." links use the same brown as the header's Get in touch button. */
+html.theme-ambiance .home-text-link {
+    color: var(--header-btn);
+}
 html.theme-ambiance .site-header {
     background: rgba(250, 246, 240, .92);
     border-bottom-color: #e3d9c8;
@@ -3843,8 +3847,11 @@ html.theme-ambiance .site-footer {
 .site-switch--home:hover, .site-switch--home:focus-visible { background: var(--brand-red); border-color: var(--brand-red); color: #fff; box-shadow: 0 6px 16px rgba(var(--brand-red-rgb), 25%); }
 .site-switch--home:hover .site-switch__logo, .site-switch--home:focus-visible .site-switch__logo { background: #fff; color: var(--brand-red); transform: translateX(-2px); }
 .site-switch--mobile { display: none; }
+/* Fixed width: Express "Ambience" button and Ambience "Go back" button are the same size and never change on hover. */
+.site-header__actions > .site-switch { box-sizing: border-box; width: 150px; flex: 0 0 150px; }
+.site-header__actions > .site-switch .site-switch__text { flex: 1; justify-items: start; }
 @media (max-width: 760px) {
-    .site-header__actions > .site-switch { padding: 3px 10px 3px 3px; font-size: 11px; gap: 6px; }
+    .site-header__actions > .site-switch { padding: 3px 10px 3px 3px; font-size: 11px; gap: 6px; width: 122px; flex-basis: 122px; }
     .site-header__actions > .site-switch .site-switch__logo { width: 24px; height: 24px; }
     .site-header__actions > .site-switch .site-switch__logo:has(.site-switch__symbol),
     .site-header__actions > .site-switch--home .site-switch__logo { width: 30px; height: 30px; }
@@ -4063,13 +4070,10 @@ html.theme-ambiance .site-footer {
 /* Kicker gets a small gradient bar that grows in. */
 .home-page .home-section .home-kicker { display: flex; align-items: center; gap: 8px; }
 .home-page .home-section .home-kicker::before { content: ''; width: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--brand-red), #ff8a5c); transform-origin: left; }
-/* "Browse our range" and "Trusted names" kickers: grey */
-.home-page .home-section--categories .home-kicker,
-.home-page .home-section--brands .home-kicker { color: #8a8f95; }
-.home-page .home-section--categories .home-kicker::before,
-.home-page .home-section--brands .home-kicker::before,
-html.theme-ambiance .home-page .home-section--categories .home-kicker::before,
-html.theme-ambiance .home-page .home-section--brands .home-kicker::before { background: #c9cdd1; }
+/* All home page section kickers (Browse our range, Trusted names, Express Tradecom, Explore the catalogue, Testimonials): grey */
+.home-page .home-section .home-kicker { color: #8a8f95; }
+.home-page .home-section .home-kicker::before,
+html.theme-ambiance .home-page .home-section .home-kicker::before { background: #c9cdd1; }
 .home-page .reveal .home-kicker::before { transform: scaleX(0); transition: transform .6s .25s ease; }
 .home-page .reveal.in .home-kicker::before { transform: scaleX(1); }
 .home-text-link .v-icon { transition: transform .25s ease; }
@@ -4217,7 +4221,7 @@ html.theme-ambiance .info-button::after { background: linear-gradient(100deg, tr
 html.theme-ambiance .home-hero h1 span { background: linear-gradient(90deg, #8a5a1c, #b5802f); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 html.theme-ambiance .info-hero h1 span { background: linear-gradient(90deg, #b0833d, #e6c48a); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 html.theme-ambiance .home-hero__dots button.is-active::after { background: linear-gradient(90deg, #b0833d, #e6c48a); }
-html.theme-ambiance .home-page .home-section .home-kicker::before { background: linear-gradient(90deg, #b0833d, #e6c48a); }
+html.theme-ambiance .home-page .home-section .home-kicker::before { background: #c9cdd1; }
 /* On phones the banner text sits on a dark overlay, so keep the lighter gold there. */
 @media (max-width: 760px) { html.theme-ambiance .home-hero h1 span { background: linear-gradient(90deg, #d9a95a, #f1d199); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; } }
 

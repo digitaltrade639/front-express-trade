@@ -79,6 +79,38 @@ onMounted(() => {
 })
 onBeforeUnmount(() => revealObserver?.disconnect())
 
+// A small scroll between two "screens" jumps to the whole next one (or back to the previous), so nothing is left half on screen.
+const categoriesSection = ref<HTMLElement | null>(null)
+let lastY = 0
+let snapping = false
+let snapTimer: ReturnType<typeof setTimeout> | undefined
+function snapTo(top: number) {
+  snapping = true
+  window.scrollTo({ top, behavior: 'smooth' })
+  clearTimeout(snapTimer)
+  snapTimer = setTimeout(() => { snapping = false; lastY = window.scrollY }, 900)
+}
+function onPageScroll() {
+  const y = window.scrollY
+  const dy = y - lastY
+  lastY = y
+  if (snapping || !dy || y <= 0) return
+  const headerH = (document.querySelector('.site-header') as HTMLElement | null)?.offsetHeight ?? 70
+  const tops = [categoriesSection.value, document.querySelector<HTMLElement>('.home-page .home-section--verticals, .home-page .home-section--products')]
+    .map(el => el ? el.getBoundingClientRect().top + y - headerH : NaN)
+    .filter(t => !Number.isNaN(t))
+  // Snap points: hero, then "Browse our range" + brands, then "Our Brands" + featured products.
+  const points = [0, ...tops]
+  for (let i = 0; i < points.length - 1; i++) {
+    if (y > points[i]! + 2 && y < points[i + 1]! - 2) return snapTo(dy > 0 ? points[i + 1]! : points[i]!)
+  }
+}
+onMounted(() => {
+  lastY = window.scrollY
+  window.addEventListener('scroll', onPageScroll, { passive: true })
+})
+onBeforeUnmount(() => { window.removeEventListener('scroll', onPageScroll); clearTimeout(snapTimer) })
+
 const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
 </script>
 
@@ -86,7 +118,7 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
   <div class="home-page">
     <HeroCarousel v-if="slides?.length" :slides="slides" />
 
-    <section class="home-section home-section--categories">
+    <section ref="categoriesSection" class="home-section home-section--categories">
       <div class="home-container">
         <div class="home-section__heading">
           <div>
@@ -206,6 +238,17 @@ const clientMarks = ['TATA', 'Reliance', 'DLF', 'Godrej', 'L&T', 'adani']
 </template>
 
 <style scoped>
+/* Desktop: "Browse our range" and "Shop by Brand" are tightened so both fit on one screen after the snap. */
+@media (min-width: 761px) {
+  .home-section--categories { padding-top: 14px; padding-bottom: 8px; }
+  .home-section--brands { padding-top: 8px; }
+  .home-section--verticals { padding-top: 14px; padding-bottom: 8px; }
+  .home-section--products { padding-top: 8px; }
+  .home-section--verticals :deep(.home-section__heading),
+  .home-section--products :deep(.home-section__heading) { margin-bottom: 10px; }
+  .home-section--categories :deep(.home-section__heading),
+  .home-section--brands :deep(.home-section__heading) { margin-bottom: 10px; }
+}
 .home-vertical__symbol { width: 70%; height: 70%; object-fit: contain; }
 .home-brand-grid { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px; }
 .home-brand-grid::-webkit-scrollbar { display: none; }
