@@ -3672,7 +3672,8 @@ html.theme-ambiance .site-footer {
   .site-brand:hover .site-brand__logo.site-brand__logo--ambiance, .site-brand:focus-visible .site-brand__logo.site-brand__logo--ambiance { transform: scale(1.15); }
 }
 @media (max-width: 760px) {
-  .site-brand:hover .site-brand__logo, .site-brand:focus-visible .site-brand__logo { transform: scale(2); }
+  /* Express logo is 140px wide (~31px tall) on phones, so 1.75x (~54px) is the most that fits the 58px header. */
+  .site-brand:hover .site-brand__logo, .site-brand:focus-visible .site-brand__logo { transform: scale(1.40); }
   /* Ambiance logo is 52px in a 58px header: 1.1x (~57px) is the most it can grow on hover and still fit. */
   .site-brand:hover .site-brand__logo.site-brand__logo--ambiance, .site-brand:focus-visible .site-brand__logo.site-brand__logo--ambiance { transform: scale(1.1); }
   /* While the logo is enlarged on a phone, the switch button (Express / Go back) shrinks to its icon so the logo has room. */
@@ -3689,7 +3690,7 @@ html.theme-ambiance .site-footer {
 .site-mobile-search button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--brand-red); color: #fff; }
 @media (max-width: 1050px) { .site-brand__logo { width: 170px; } .site-searchbox--open input { width: 150px; } }
 @media (max-width: 760px) {
-  .site-brand__logo { width: 120px; }
+  .site-brand__logo { width: 170px; }
   .site-header__actions { gap: 6px; }
   .site-searchbox--open input { position: fixed; top: 62px; left: 12px; right: 12px; width: auto; height: 40px; z-index: 60; box-shadow: 0 8px 20px rgb(0 0 0 / 15%); background: #fff; }
 }
@@ -4231,4 +4232,28 @@ html.theme-ambiance .home-page .home-section .home-kicker::before { background: 
     .site-header .site-searchbox input,
     .site-header .site-searchbox--open input,
     .site-header .site-mobile-search input { font-size: 16px; }
+}
+
+/* Phones: 16px minimum on every text field, otherwise iOS Safari zooms the page in when a field is focused. */
+@media (max-width: 760px) {
+    input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+    textarea,
+    select,
+    .v-field__input,
+    .v-field input,
+    .v-field textarea,
+    .v-select__selection { font-size: 16px !important; }
+}
+
+/* Search box: clear (x) button at the right end of the input. The browser's own clear icon is hidden so there is only one. */
+.site-searchbox__field { position: relative; display: flex; align-items: center; }
+.site-searchbox input::-webkit-search-cancel-button,
+.site-searchbox input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
+.site-searchbox__clear { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: #e4e4e4; color: #555; cursor: pointer; z-index: 1; }
+.site-searchbox__clear:hover { background: #d4d4d4; color: #222; }
+.site-searchbox__clear .v-icon { font-size: 15px; }
+.site-searchbox--has-text input { padding-right: 38px; }
+@media (max-width: 760px) {
+    /* On phones the open input is fixed across the screen, so the x is fixed with it. */
+    .site-searchbox__clear { position: fixed; top: 70px; right: 20px; transform: none; z-index: 61; }
 }

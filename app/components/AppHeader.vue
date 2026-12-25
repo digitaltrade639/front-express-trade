@@ -89,9 +89,11 @@ function runSearch() {
       </nav>
 
       <div class="site-header__actions">
-        <form class="site-searchbox" :class="{ 'site-searchbox--open': searchOpen }" role="search" @submit.prevent="runSearch">
-          <input ref="searchInput" v-model="query" type="search" placeholder="Search products..." aria-label="Search products" :tabindex="searchOpen ? 0 : -1" @keydown.esc="closeSearch">
-          <!-- <button v-if="searchOpen && query" type="button" class="site-search site-search--clear" style="margin-left:-40px" aria-label="Clear search" @click="clearQuery"><v-icon icon="mdi-close" /></button> -->
+        <form class="site-searchbox" :class="{ 'site-searchbox--open': searchOpen, 'site-searchbox--has-text': searchOpen && query }" role="search" @submit.prevent="runSearch">
+          <span class="site-searchbox__field">
+            <input ref="searchInput" v-model="query" type="search" placeholder="Search products..." aria-label="Search products" :tabindex="searchOpen ? 0 : -1" @keydown.esc="closeSearch">
+            <button v-if="searchOpen && query" type="button" class="site-searchbox__clear" aria-label="Clear search" @mousedown.prevent @click="clearQuery"><v-icon icon="mdi-close" /></button>
+          </span>
           <button v-if="searchOpen && query" type="submit" class="site-search" aria-label="Search"><v-icon icon="mdi-arrow-right" /></button>
           <button v-else type="button" class="site-search" aria-label="Search products" :aria-expanded="searchOpen" @click="toggleSearch"><v-icon :icon="searchOpen ? 'mdi-close' : 'mdi-magnify'" /></button>
           <div v-if="searchOpen && query.trim().length >= 2" class="site-search-results" role="listbox">
