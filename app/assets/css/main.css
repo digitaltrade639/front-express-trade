@@ -3676,7 +3676,7 @@ html.theme-ambiance .site-footer {
   /* Ambiance logo is 52px in a 58px header: 1.1x (~57px) is the most it can grow on hover and still fit. */
   .site-brand:hover .site-brand__logo.site-brand__logo--ambiance, .site-brand:focus-visible .site-brand__logo.site-brand__logo--ambiance { transform: scale(1.1); }
   /* While the logo is enlarged on a phone, the switch button (Express / Go back) shrinks to its icon so the logo has room. */
-  .site-header__inner:has(.site-brand:hover, .site-brand:focus-visible) .site-header__actions > .site-switch { padding: 3px; gap: 0; }
+  .site-header__inner:has(.site-brand:hover, .site-brand:focus-visible) .site-header__actions > .site-switch { padding: 3px; gap: 0; width: auto; flex: 0 0 auto; }
   .site-header__inner:has(.site-brand:hover, .site-brand:focus-visible) .site-header__actions > .site-switch .site-switch__text { display: none; }
 }
 .site-searchbox { display: flex; align-items: center; gap: 6px; }
