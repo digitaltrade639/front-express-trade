@@ -3849,6 +3849,12 @@ html.theme-ambiance .site-footer {
     .site-header__actions > .site-switch .site-switch__logo:has(.site-switch__symbol),
     .site-header__actions > .site-switch--home .site-switch__logo { width: 30px; height: 30px; }
     .site-header__actions > .site-switch .site-switch__text > span:last-child { display: none; }
+    /* No hover text on phones, so a tap (which leaves the button in its hover state) must not hide the label. */
+    .site-header__actions > .site-switch:hover .site-switch__text > span:first-child,
+    .site-header__actions > .site-switch:focus-visible .site-switch__text > span:first-child { transform: none; opacity: 1; }
+    /* The button turns dark in that state, so the black wordmark image is flipped to white. */
+    .site-header__actions > .site-switch:hover .site-switch__wordmark,
+    .site-header__actions > .site-switch:focus-visible .site-switch__wordmark { filter: invert(1); }
     .site-mobile-menu .site-switch--mobile { display: inline-flex; align-self: flex-start; margin-top: 8px; padding-right: 16px; }
     .site-switch--mobile .site-switch__text > span { transform: none !important; opacity: 1 !important; }
 }
