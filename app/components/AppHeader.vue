@@ -2,6 +2,7 @@
 import expressLogoUrl from '~/assets/logo.svg'
 import ambienceSymbolUrl from '~/assets/ambience-symbol.svg'
 import ambianceLogoUrl from '~/assets/ambiance-logo-dark.svg'
+import ambienceBtnUrl from '~/assets/ambience-btn.svg'
 import { getSiteSettings, getProducts } from '~/services/api'
 import type { Product } from '~/types'
 
@@ -12,8 +13,8 @@ const inAmbiance = computed(() => route.path === '/ambiance' || route.path.start
 const logoUrl = computed(() => inAmbiance.value ? ambianceLogoUrl : expressLogoUrl)
 const p = (path: string) => inAmbiance.value ? (path === '/' ? '/ambiance' : `/ambiance${path}`) : path
 const switcher = computed(() => inAmbiance.value
-  ? { to: '/', label: 'Express', hover: 'Go back', icon: 'mdi-arrow-left', iconImage: '', cls: 'site-switch--home' }
-  : { to: settings.value?.ambianceUrl || '/ambiance', label: 'Ambience', hover: 'Explore', icon: 'mdi-lightbulb-on-outline', iconImage: ambienceSymbolUrl, cls: '' })
+  ? { to: '/', label: 'Express', labelImage: '', hover: 'Go back', icon: 'mdi-arrow-left', iconImage: '', cls: 'site-switch--home' }
+  : { to: settings.value?.ambianceUrl || '/ambiance', label: 'Ambience', labelImage: ambienceBtnUrl, hover: 'Explore', icon: 'mdi-lightbulb-on-outline', iconImage: ambienceSymbolUrl, cls: '' })
 
 // Bottom tab bar: highlight the tab of the page the visitor is on (sub-pages count, e.g. a product highlights "Products").
 const tabActive = (path: string, exact = false) => exact ? route.path === path : route.path === path || route.path.startsWith(`${path}/`)
@@ -107,7 +108,7 @@ function runSearch() {
         </form>
         <ExternalLink :to="switcher.to" class="site-switch" :class="switcher.cls" :aria-label="`${switcher.hover}: ${switcher.label}`">
           <span class="site-switch__logo"><img v-if="switcher.iconImage" class="site-switch__symbol" :src="switcher.iconImage" alt=""><v-icon v-else :icon="switcher.icon" aria-hidden="true" /></span>
-          <span class="site-switch__text"><span>{{ switcher.label }}</span><span aria-hidden="true">{{ switcher.hover }}</span></span>
+          <span class="site-switch__text"><span><img v-if="switcher.labelImage" class="site-switch__wordmark" :src="switcher.labelImage" alt="" aria-hidden="true"><template v-else>{{ switcher.label }}</template></span><span aria-hidden="true">{{ switcher.hover }}</span></span>
         </ExternalLink>
         <NuxtLink to="/contact" class="site-contact">Get in Touch</NuxtLink>
         <button class="site-menu-toggle" type="button" :aria-expanded="menuOpen" aria-label="Toggle menu" @click="menuOpen = !menuOpen">

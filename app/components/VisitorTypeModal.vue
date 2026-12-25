@@ -8,14 +8,25 @@ onMounted(() => {
     open.value = !!consent.value && !stored.value;
 });
 const types: { type: VisitorType; description: string; icon: string }[] = [
-    { type: "consumer", description: "New Construction / Renovation / SQFT", icon: "mdi-home-outline" },
+    { type: "consumer", description: "New Construction / Renovation", icon: "mdi-home-outline" },
     { type: "consultant", description: "ID / ARCH. / MEP", icon: "mdi-account-tie-outline" },
     { type: "retailer", description: "Electrical / Plumbing / Lighting", icon: "mdi-storefront-outline" },
     { type: "project_partner", description: "Builders / contractors / developers / infrastructure project companies", icon: "mdi-handshake-outline" },
     { type: "industrial_partner", description: "Industries / manufacturing units / industrial establishments", icon: "mdi-factory" },
 ];
+const locations = ["From Raipur", "From CG", "Outside CG"];
+const storedLocation = useCookie<string>("express_visitor_location", { maxAge: 60 * 60 * 24 });
+const askLocation = ref(false); // type picked: now ask where they are from
+const pendingType = ref<VisitorType | "">("");
 function choose(type: VisitorType) {
-    stored.value = type;
+    pendingType.value = type;
+    askLocation.value = true;
+}
+function chooseLocation(location: string) {
+    if (!pendingType.value) return;
+    storedLocation.value = location;
+    stored.value = pendingType.value;
+    askLocation.value = false;
     open.value = false;
 }
 </script>
@@ -29,11 +40,27 @@ function choose(type: VisitorType) {
     >
         <div class="visitor-modal">
             <p class="visitor-modal__eyebrow">A more relevant experience</p>
-            <h2 id="visitor-title">Help us to know you...</h2>
+            <h2 id="visitor-title">{{ askLocation ? "Where are you from?" : "Help us to know you..." }}</h2>
             <p class="visitor-modal__intro">
-                Choose the option that best describes you. We’ll use it to tailor your enquiry preferences.
+                {{ askLocation ? "Select your location." : "Choose the option that best describes you. We’ll use it to tailor your enquiry preferences." }}
             </p>
-            <div class="visitor-modal__options">
+            <div v-if="askLocation" class="visitor-modal__options">
+                <button
+                    v-for="location in locations"
+                    :key="location"
+                    type="button"
+                    class="visitor-option"
+                    @click="chooseLocation(location)"
+                >
+                    <span class="visitor-option__icon"><v-icon icon="mdi-map-marker-outline" aria-hidden="true" /></span>
+                    <span class="visitor-option__copy"><strong>{{ location }}</strong></span>
+                    <v-icon class="visitor-option__arrow" icon="mdi-arrow-right" aria-hidden="true" />
+                </button>
+            </div>
+            <button v-if="askLocation" type="button" class="visitor-back" @click="askLocation = false">
+                <v-icon icon="mdi-arrow-left" aria-hidden="true" /> Back
+            </button>
+            <div v-else class="visitor-modal__options">
                 <button
                     v-for="option in types"
                     :key="option.type"
@@ -112,6 +139,23 @@ function choose(type: VisitorType) {
     cursor: pointer;
 }
 .visitor-modal__close:hover { border-color: var(--brand-red); color: var(--brand-red); }
+.visitor-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: 1.1rem;
+    padding: 0.35rem 0;
+    border: 0;
+    background: none;
+    color: #615d58;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.visitor-back :deep(.v-icon) { font-size: 1rem; }
+.visitor-back:hover { color: var(--brand-red); }
+.visitor-back:focus-visible { outline: 3px solid rgba(var(--brand-red-rgb), 25%); outline-offset: 2px; border-radius: 4px; }
 .visitor-modal__eyebrow {
     margin: 0 0 0.55rem;
     color: var(--brand-red);

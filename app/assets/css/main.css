@@ -41,6 +41,11 @@ html.theme-ambiance .site-header {
     background: rgba(250, 246, 240, .92);
     border-bottom-color: #e3d9c8;
 }
+/* Ambiance header keeps its own colours and buttons, but the nav titles (Products, Categories, Brands) use the Express font. */
+html.theme-ambiance .site-nav a,
+html.theme-ambiance .site-mobile-menu a:not(.site-switch) {
+    font-family: "Inter", system-ui, sans-serif;
+}
 
 * {
     box-sizing: border-box;
@@ -2375,7 +2380,7 @@ html.theme-ambiance .site-footer {
 
 .info-page {
     overflow: hidden;
-    background: #f3f5f7;
+    background: #fff;
     color: #242424;
 }
 .info-shell {
@@ -3329,6 +3334,21 @@ html.theme-ambiance .site-footer {
     border-color: #aeb5bc;
     background: #f7f8f9;
 }
+.contact-form__meet.contact-form__meet--dark,
+.contact-form__meet.contact-form__meet--dark:hover {
+    border-color: #23262a;
+    background: #23262a;
+    color: #fff;
+}
+.contact-form__meet--dark .v-icon { color: #fff; }
+.meet-choice { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
+.meet-choice > p { margin: 0 0 2px; }
+.meet-choice .contact-form__meet { margin-top: 0; }
+.contact-form__meet.contact-form__meet--dark:hover:not(:disabled) {
+    border-color: #000;
+    background: #000;
+}
+.contact-form__meet--dark:disabled { opacity: .6; }
 .page-form__honeypot {
     position: absolute;
     width: 1px;
@@ -3569,8 +3589,7 @@ html.theme-ambiance .site-footer {
 .jobs-list h2 { margin: 0 0 18px; font-size: 24px; font-weight: 750; color: #252525; }
 .jobs-list h1 + .job-card__meta + h2 { margin-top: 28px; }
 
-.talent { position: relative; padding: clamp(24px, 4vw, 36px); border: 1px solid #e8eaec; border-radius: 20px; background: linear-gradient(135deg, #fff 0%, #fff6f6 100%); box-shadow: 0 14px 40px rgba(0, 0, 0, .05); overflow: hidden; }
-.talent::after { content: ""; position: absolute; top: -70px; right: -70px; width: 200px; height: 200px; border-radius: 50%; background: radial-gradient(circle, rgba(var(--brand-red-rgb), .12), transparent 70%); pointer-events: none; }
+.talent { position: relative; padding: clamp(24px, 4vw, 36px); border: 1px solid #e8eaec; border-radius: 20px; background: #fff; box-shadow: 0 14px 40px rgba(0, 0, 0, .05); overflow: hidden; }
 .talent__img { display: block; width: 100%; max-width: 240px; height: auto; margin-bottom: 16px; border-radius: 18px; }
 .talent h2 { max-width: 20ch; margin: 4px 0 12px; font-size: clamp(24px, 3vw, 30px); line-height: 1.2; }
 .talent__lead { max-width: 52ch; margin: 0; color: #5c6166; font-size: 15.5px; line-height: 1.65; }
@@ -3634,8 +3653,27 @@ html.theme-ambiance .site-footer {
 
 /* ---- MOM: header search, category rail, categories page, careers intro/gallery ---- */
 .site-brand__logo { width: 200px; transform-origin: left center; transition: transform .25s ease; }
-/* Only the Express logo enlarges on hover; the Ambiance logo stays as it is. */
-.site-brand:hover .site-brand__logo:not(.site-brand__logo--ambiance), .site-brand:focus-visible .site-brand__logo:not(.site-brand__logo--ambiance) { transform: scale(1.6); position: relative; z-index: 5; }
+/* Both the Express and the Ambiance header logos enlarge on hover. */
+/* Hover enlarges the logo to the most that still fits inside the header (header min-height minus ~4px).
+   Header heights: 58px (<=760), 64px (761-1199), 72px (>=1200). Express logo heights: 45px (200w), 38px (170w), 27px (120w); Ambiance logo is 52px. */
+.site-brand:hover .site-brand__logo, .site-brand:focus-visible .site-brand__logo { position: relative; z-index: 5; transform: scale(1.5); }
+.site-brand:hover .site-brand__logo.site-brand__logo--ambiance, .site-brand:focus-visible .site-brand__logo.site-brand__logo--ambiance { transform: scale(1.3); }
+@media (max-width: 1199px) {
+  .site-brand:hover .site-brand__logo, .site-brand:focus-visible .site-brand__logo { transform: scale(1.33); }
+  .site-brand:hover .site-brand__logo.site-brand__logo--ambiance, .site-brand:focus-visible .site-brand__logo.site-brand__logo--ambiance { transform: scale(1.15); }
+}
+@media (max-width: 1050px) {
+  .site-brand:hover .site-brand__logo, .site-brand:focus-visible .site-brand__logo { transform: scale(1.55); }
+  .site-brand:hover .site-brand__logo.site-brand__logo--ambiance, .site-brand:focus-visible .site-brand__logo.site-brand__logo--ambiance { transform: scale(1.15); }
+}
+@media (max-width: 760px) {
+  .site-brand:hover .site-brand__logo, .site-brand:focus-visible .site-brand__logo { transform: scale(2); }
+  /* Ambiance logo is 52px in a 58px header: 1.1x (~57px) is the most it can grow on hover and still fit. */
+  .site-brand:hover .site-brand__logo.site-brand__logo--ambiance, .site-brand:focus-visible .site-brand__logo.site-brand__logo--ambiance { transform: scale(1.1); }
+  /* While the logo is enlarged on a phone, the switch button (Express / Go back) shrinks to its icon so the logo has room. */
+  .site-header__inner:has(.site-brand:hover, .site-brand:focus-visible) .site-header__actions > .site-switch { padding: 3px; gap: 0; }
+  .site-header__inner:has(.site-brand:hover, .site-brand:focus-visible) .site-header__actions > .site-switch .site-switch__text { display: none; }
+}
 .site-searchbox { display: flex; align-items: center; gap: 6px; }
 .site-searchbox input { width: 0; opacity: 0; padding: 0; border: 0; height: 34px; border-radius: 17px; font-size: 13px; outline: none; background: #f5f5f5; transition: width .25s ease, opacity .2s ease, padding .25s ease; }
 .site-searchbox--open input { width: 210px; opacity: 1; padding: 0 14px; border: 1px solid #e3e3e3; }
@@ -3654,6 +3692,11 @@ html.theme-ambiance .site-footer {
 .home-category-rail { position: relative; }
 .home-category-rail__track { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; padding: 2px; }
 .home-category-rail__track::-webkit-scrollbar { display: none; }
+/* The track scrolls sideways, so it clips anything outside it: add room around the cards for the hover shadow and lift,
+   and pull it back with negative margins so the layout does not move. */
+@media (min-width: 761px) {
+  .home-category-rail__track { padding: 10px 22px 44px; margin: -10px -22px -44px; scroll-padding-inline: 22px; }
+}
 .home-category-rail__track > .home-category { flex: 0 0 calc((100% - 50px) / 6); scroll-snap-align: start; }
 .home-category-rail__arrow { position: absolute; top: 50%; transform: translateY(-50%); z-index: 2; width: 36px; height: 36px; border-radius: 50%; border: 1px solid #e3e3e3; background: #fff; color: #222; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.12); transition: background .2s, color .2s; }
 .home-category-rail__arrow:hover { background: var(--brand-red); color: #fff; border-color: var(--brand-red); }
@@ -3668,7 +3711,7 @@ html.theme-ambiance .site-footer {
 .categories-page__crumbs a { color: #555; }
 .categories-page__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; padding-bottom: 64px; }
 .category-tile { border: 1px solid #e8e8e8; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.05); transition: transform .2s, box-shadow .2s; }
-.category-tile:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.1); }
+.category-tile:hover { transform: translateY(-3px); box-shadow: 0 0 28px rgba(0, 0, 0, 0.22), 0 6px 16px rgba(0, 0, 0, 0.16); }
 .category-tile__main { display: block; color: #222; text-decoration: none; }
 .category-tile__main img { width: 100%; height: 150px; object-fit: cover; background: #f3f1ee; display: block; }
 .category-tile__main span { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; font-weight: 600; }
@@ -3729,7 +3772,7 @@ html.theme-ambiance .site-footer {
 .catalogue-page {
   min-height: 70vh;
   padding: clamp(1.25rem, 3vw, 2.25rem) 0 clamp(4rem, 7vw, 6rem);
-  background: #faf9f7;
+  background: #fff;
 }
 .catalogue-breadcrumb {
   display: flex;
@@ -3787,6 +3830,7 @@ html.theme-ambiance .site-footer {
 .site-switch__logo:has(.site-switch__symbol) { width: 34px; height: 34px; }
 .site-switch__symbol { width: 80%; height: 80%; object-fit: contain; }
 .site-switch__text { display: grid; overflow: hidden; line-height: 1.5; }
+.site-switch__wordmark { display: block; height: 13px; width: auto; margin-block: 3px; } /* "AMBIENCE" wordmark image in place of the text label */
 .site-switch__text > span { grid-area: 1 / 1; transition: transform .25s ease, opacity .25s ease; }
 .site-switch__text > span:last-child { transform: translateY(100%); opacity: 0; }
 .site-switch:hover, .site-switch:focus-visible { background: #31291f; border-color: #31291f; color: #e8c98f; box-shadow: 0 6px 16px rgb(49 41 31 / 22%); outline: 0; }
@@ -3794,14 +3838,16 @@ html.theme-ambiance .site-footer {
 .site-switch:hover .site-switch__text > span:first-child, .site-switch:focus-visible .site-switch__text > span:first-child { transform: translateY(-100%); opacity: 0; }
 .site-switch:hover .site-switch__text > span:last-child, .site-switch:focus-visible .site-switch__text > span:last-child { transform: none; opacity: 1; }
 .site-switch--home { border-color: #f1b9be; background: #fff5f5; color: var(--brand-red-dark); }
-.site-switch--home .site-switch__logo { background: var(--brand-red); color: #fff; }
+.site-switch--home .site-switch__logo { width: 34px; height: 34px; background: var(--brand-red); color: #fff; } /* same size as the Express "Ambience" button */
+.site-switch--home .site-switch__logo .v-icon { font-size: 18px; }
 .site-switch--home:hover, .site-switch--home:focus-visible { background: var(--brand-red); border-color: var(--brand-red); color: #fff; box-shadow: 0 6px 16px rgba(var(--brand-red-rgb), 25%); }
 .site-switch--home:hover .site-switch__logo, .site-switch--home:focus-visible .site-switch__logo { background: #fff; color: var(--brand-red); transform: translateX(-2px); }
 .site-switch--mobile { display: none; }
 @media (max-width: 760px) {
     .site-header__actions > .site-switch { padding: 3px 10px 3px 3px; font-size: 11px; gap: 6px; }
     .site-header__actions > .site-switch .site-switch__logo { width: 24px; height: 24px; }
-    .site-header__actions > .site-switch .site-switch__logo:has(.site-switch__symbol) { width: 30px; height: 30px; }
+    .site-header__actions > .site-switch .site-switch__logo:has(.site-switch__symbol),
+    .site-header__actions > .site-switch--home .site-switch__logo { width: 30px; height: 30px; }
     .site-header__actions > .site-switch .site-switch__text > span:last-child { display: none; }
     .site-mobile-menu .site-switch--mobile { display: inline-flex; align-self: flex-start; margin-top: 8px; padding-right: 16px; }
     .site-switch--mobile .site-switch__text > span { transform: none !important; opacity: 1 !important; }
@@ -3952,7 +3998,7 @@ html.theme-ambiance .site-footer {
 .home-category { transition: border-color .25s, box-shadow .25s, transform .25s; }
 .home-category .home-round-arrow { transition: background .25s, color .25s, border-color .25s, transform .25s, box-shadow .25s; }
 .home-category .home-round-arrow .v-icon { transition: transform .25s; }
-.home-category:hover, .home-category:focus-visible { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.08); transform: translateY(-2px); outline: 0; }
+.home-category:hover, .home-category:focus-visible { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24), 0 4px 10px rgba(0, 0, 0, 0.12); transform: translateY(-2px); outline: 0; }
 .home-category:hover .home-round-arrow, .home-category:focus-visible .home-round-arrow { background: var(--brand-red); border-color: var(--brand-red); color: #fff; transform: scale(1.12); box-shadow: 0 4px 10px rgba(var(--brand-red-rgb), 0.35); }
 .home-category:hover .home-round-arrow .v-icon, .home-category:focus-visible .home-round-arrow .v-icon { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) { .home-category, .home-category .home-round-arrow, .home-category .home-round-arrow .v-icon { transition: none; } }
@@ -3961,7 +4007,7 @@ html.theme-ambiance .site-footer {
 .home-product:not(.catalogue-product) { transition: border-color .25s, box-shadow .25s, transform .25s; }
 .home-product .home-round-arrow { transition: background .25s, color .25s, border-color .25s, transform .25s, box-shadow .25s; }
 .home-product .home-round-arrow .v-icon { transition: transform .25s; }
-.home-product:not(.catalogue-product):hover, .home-product:not(.catalogue-product):focus-within { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18), 0 4px 10px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
+.home-product:not(.catalogue-product):hover, .home-product:not(.catalogue-product):focus-within { box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24), 0 4px 10px rgba(0, 0, 0, 0.12); transform: translateY(-2px); }
 .home-product:hover .home-round-arrow, .home-product:focus-within .home-round-arrow { background: var(--brand-red); border-color: var(--brand-red); color: #fff; transform: scale(1.12); box-shadow: 0 4px 10px rgba(var(--brand-red-rgb), 0.35); }
 .home-product:hover .home-round-arrow .v-icon, .home-product:focus-within .home-round-arrow .v-icon { transform: rotate(45deg); }
 @media (prefers-reduced-motion: reduce) { .home-product, .home-product .home-round-arrow, .home-product .home-round-arrow .v-icon { transition: none; } }
@@ -4001,16 +4047,23 @@ html.theme-ambiance .site-footer {
 
 /* ---------- Home page: gradients and motion ---------- */
 
-/* Soft gradient bands behind each section. */
-.home-page .home-section--categories { padding-bottom: 26px; background: linear-gradient(180deg, #fff 0%, #fbf6f0 100%); }
-.home-page .home-section--brands { padding-bottom: 26px; background: linear-gradient(180deg, #fbf6f0 0%, #fff 100%); }
-.home-page .home-section--verticals { padding-bottom: 26px; background: linear-gradient(180deg, #fff 0%, #f4f6fa 100%); }
-.home-page .home-section--products { background: linear-gradient(180deg, #f4f6fa 0%, #fff 45%, #fff3f3 100%); }
-.home-page .home-section--testimonials { background: linear-gradient(180deg, #fff3f3 0%, #fff 70%); }
+/* Home sections have a plain white background. */
+.home-page .home-section--categories { padding-bottom: 26px; background: #fff; }
+.home-page .home-section--brands { padding-bottom: 26px; background: #fff; }
+.home-page .home-section--verticals { padding-bottom: 26px; background: #fff; }
+.home-page .home-section--products { background: #fff; }
+.home-page .home-section--testimonials { background: #fff; }
 
 /* Kicker gets a small gradient bar that grows in. */
 .home-page .home-section .home-kicker { display: flex; align-items: center; gap: 8px; }
 .home-page .home-section .home-kicker::before { content: ''; width: 22px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--brand-red), #ff8a5c); transform-origin: left; }
+/* "Browse our range" and "Trusted names" kickers: grey */
+.home-page .home-section--categories .home-kicker,
+.home-page .home-section--brands .home-kicker { color: #8a8f95; }
+.home-page .home-section--categories .home-kicker::before,
+.home-page .home-section--brands .home-kicker::before,
+html.theme-ambiance .home-page .home-section--categories .home-kicker::before,
+html.theme-ambiance .home-page .home-section--brands .home-kicker::before { background: #c9cdd1; }
 .home-page .reveal .home-kicker::before { transform: scaleX(0); transition: transform .6s .25s ease; }
 .home-page .reveal.in .home-kicker::before { transform: scaleX(1); }
 .home-text-link .v-icon { transition: transform .25s ease; }
@@ -4106,9 +4159,9 @@ html.theme-ambiance .site-footer {
 @keyframes rv-pop { from { opacity: 0; transform: translateY(18px); } }
 
 /* Soft gradient backgrounds. */
-.catalogue-page { background: radial-gradient(900px 320px at 88% -40px, rgba(var(--brand-red-rgb), .09), transparent 70%), linear-gradient(180deg, #fff6f5 0, #fff 420px); }
-.about-story { background: linear-gradient(180deg, #fff 0%, #faf5ef 100%); }
-.about-focus { background: linear-gradient(160deg, #e9edf1 0%, #f4f0ec 100%); }
+.catalogue-page { background: #fff; }
+.about-story { background: #fff; }
+.about-focus { background: #fff; }
 .info-cta { background: linear-gradient(120deg, #ff2b3a, var(--brand-red) 40%, #a30310 100%); background-size: 180% 180%; animation: band-drift 14s ease-in-out infinite alternate; position: relative; overflow: hidden; }
 .info-cta::before { content: ''; position: absolute; right: -60px; top: -80px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .22), transparent 68%); animation: band-float 9s ease-in-out infinite alternate; }
 .info-cta__inner { position: relative; z-index: 1; }

@@ -1,11 +1,15 @@
 <script setup lang="ts">
-import { submitContactEnquiry, requestInstantMeeting, requestScheduledMeeting } from '~/services/api'
+import { submitContactEnquiry, submitProductEnquiry, requestInstantMeeting, requestScheduledMeeting } from '~/services/api'
 import type { FormResponse } from '~/services/api'
-const props = withDefaults(defineProps<{ formId?: string }>(), { formId: 'enquiry' })
-const emptyForm = () => ({ name: '', email: '', phone: '', dateTime: '', message: '', website: '' })
+import type { Product } from '~/types'
+// With a `product` (product popup) the enquiry is filed against that product and `sent` is emitted on success.
+const props = withDefaults(defineProps<{ formId?: string; product?: Product | null }>(), { formId: 'enquiry', product: null })
+const emit = defineEmits<{ sent: [] }>()
+const { markEnquired } = useProductEnquiry()
+const emptyForm = () => ({ name: '', email: '', phone: '', dateTime: '', message: '', website: '', sqft: '' })
 const form = reactive(emptyForm())
 const poll = useMeetingPoll()
-const { visitorType } = useVisitorType()
+const { visitorType, visitorLocation } = useVisitorType()
 onMounted(() => poll.resume())
 const loading = ref(false)
 const { message: fbMessage, type: fbType, ok, fail, clear } = useFormFeedback()
@@ -16,6 +20,15 @@ function updatePhone(event: Event) {
   const digits = input.value.replace(/\D/g, '').slice(0, 10)
   input.value = digits
   form.phone = digits
+}
+
+// Digits with one optional decimal point, up to 2 decimal places (e.g. 1250.50)
+function updateSqft(event: Event) {
+  const input = event.target as HTMLInputElement
+  const [whole = '', ...rest] = input.value.replace(/[^\d.]/g, '').split('.')
+  const value = rest.length ? `${whole}.${rest.join('').slice(0, 2)}` : whole
+  input.value = value
+  form.sqft = value
 }
 
 // '' = closed, 'choose' = instant or schedule?, 'schedule' = pick a date and time
@@ -40,6 +53,7 @@ async function send(kind: 'enquiry' | 'instant' | 'scheduled', action: () => Pro
     if (response.data?.meeting) poll.start(response.data.meeting)
     Object.assign(form, emptyForm())
     meetStep.value = ''
+    if (props.product) { markEnquired(props.product.slug); emit('sent') }
   } catch (err: unknown) {
     fail(errorMessage(err))
   } finally {
@@ -48,13 +62,21 @@ async function send(kind: 'enquiry' | 'instant' | 'scheduled', action: () => Pro
   }
 }
 
-const basePayload = () => ({ name: form.name, email: form.email, phone: form.phone, message: form.message })
+const basePayload = () => ({
+  name: form.name, email: form.email, phone: form.phone, message: form.message,
+  ...(visitorLocation.value ? { location: visitorLocation.value } : {}),
+  ...(form.sqft ? { sqft: form.sqft } : {})
+})
 const meetPayload = () => ({ ...basePayload(), ...(visitorType.value ? { visitor_type: visitorType.value } : {}) })
+// basePayload already carries location and sqft, so meeting requests get them too
 
 // "Send enquiry" button -> contact enquiry (email to the team)
 function submit() {
   if (form.website) return
-  return send('enquiry', () => submitContactEnquiry(basePayload()) as Promise<FormResponse>)
+  const product = props.product
+  return send('enquiry', () => (product
+    ? submitProductEnquiry({ product: product.slug, ...basePayload(), ...(visitorType.value ? { visitor_type: visitorType.value } : {}) })
+    : submitContactEnquiry(basePayload())) as Promise<FormResponse>)
 }
 
 // "Request a Google Meet" button -> ask instant or scheduled first
@@ -113,15 +135,20 @@ function meetScheduled() {
           </label>
 
           <label class="page-field">
-            <span>How can we help? <i>*</i></span>
-            <textarea v-model="form.message" rows="4" maxlength="2000" placeholder="Tell us about your product or project requirement" required></textarea>
+            <span>SQFT</span>
+            <input v-model="form.sqft" inputmode="decimal" maxlength="10" placeholder="Approx. area in sq ft" @input="updateSqft">
+          </label>
+
+          <label class="page-field">
+            <span>How can we help? </span>
+            <textarea v-model="form.message" rows="4" maxlength="2000" placeholder="Tell us about your product or project requirement"></textarea>
           </label>
 
           <button :disabled="loading" class="info-button page-form__submit" :class="{ 'btn-loading': busy === 'enquiry' }">
             {{ busy === 'enquiry' ? 'Sending...' : 'Send enquiry' }}
             <v-icon :icon="loading ? 'mdi-loading' : 'mdi-arrow-right'" />
           </button>
-          <button type="button" class="contact-form__meet" :disabled="loading || poll.state.value === 'waiting'" :aria-expanded="!!meetStep" @click="openMeet">
+          <button type="button" class="contact-form__meet contact-form__meet--dark" :disabled="loading || poll.state.value === 'waiting'" :aria-expanded="!!meetStep" @click="openMeet">
             <v-icon icon="mdi-video-outline" />
             Request a Google Meet
             <v-icon :icon="meetStep ? 'mdi-chevron-up' : 'mdi-chevron-down'" />
