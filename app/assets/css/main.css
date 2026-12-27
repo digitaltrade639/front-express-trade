@@ -2117,8 +2117,8 @@ html.theme-ambiance .site-footer {
 }
 .site-footer__socials a {
     display: grid;
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
     place-items: center;
     border-radius: 8px;
     text-decoration: none;
@@ -2304,8 +2304,8 @@ html.theme-ambiance .site-footer {
         margin-top: 10px;
     }
     .site-footer__socials a {
-        width: 26px;
-        height: 26px;
+        width: 24px;
+        height: 24px;
     }
     .site-footer__main h2 {
         font-size: 13px;
