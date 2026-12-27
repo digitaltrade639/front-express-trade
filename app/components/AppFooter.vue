@@ -37,10 +37,10 @@ async function submitNewsletter() {
         <p class="site-footer__description">Reliable electrical and lighting solutions for homes and projects.</p>
         <nav class="site-footer__socials" aria-label="Social media">
           <a href="https://www.instagram.com/express_tradecom_pvt_ltd_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <v-icon icon="mdi-instagram" aria-hidden="true" />
+            <SocialIcon name="instagram" />
           </a>
           <a href="https://www.linkedin.com/company/express-tradecom-private-limited/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <v-icon icon="mdi-linkedin" aria-hidden="true" />
+            <SocialIcon name="linkedin" />
           </a>
         </nav>
       </div>

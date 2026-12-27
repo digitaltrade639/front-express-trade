@@ -108,10 +108,10 @@ useSeoMeta({ title: 'Contact Us', description: 'Get in touch with Express Tradec
             <nav class="contact-office__socials" aria-label="Social media">
               <span>Follow us</span>
               <a href="https://www.instagram.com/express_tradecom_pvt_ltd_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <v-icon icon="mdi-instagram" aria-hidden="true" />
+                <SocialIcon name="instagram" />
               </a>
               <a href="https://www.linkedin.com/company/express-tradecom-private-limited/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                <v-icon icon="mdi-linkedin" aria-hidden="true" />
+                <SocialIcon name="linkedin" />
               </a>
             </nav>
           </div>
