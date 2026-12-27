@@ -4257,3 +4257,11 @@ html.theme-ambiance .home-page .home-section .home-kicker::before { background: 
     /* On phones the open input is fixed across the screen, so the x is fixed with it. */
     .site-searchbox__clear { position: fixed; top: 70px; right: 20px; transform: none; z-index: 61; }
 }
+
+/* Laptop/desktop below 1520px: the header row has no room for an inline search box (it pushed
+   "Get in Touch" off screen), so the box opens just below the header instead. */
+@media (min-width: 761px) and (max-width: 1519px) {
+    .site-searchbox__field { position: absolute; top: calc(100% + 16px); right: 0; z-index: 60; }
+    .site-searchbox--open input { width: 360px; height: 42px; background: #fff; box-shadow: 0 10px 24px rgb(0 0 0 / 14%); }
+    .site-searchbox .site-search-results { top: calc(100% + 66px); right: 0; }
+}
