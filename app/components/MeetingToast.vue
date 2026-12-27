@@ -30,7 +30,10 @@ onMounted(() => poll.resume())
 /* Sits right above the floating WhatsApp / Enquiry buttons (2 x 38px + 10px gaps = 86px, then a 10px gap). */
 .mm { position: fixed; right: 16px; bottom: 180px; z-index: 45; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
 @media (min-width: 1024px) { .mm { right: 20px; bottom: 116px; } }
-.mm__btn { position: relative; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #fff; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); }
+.mm__btn { position: relative; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: #fff; cursor: pointer; box-shadow: 0 6px 16px rgba(0, 0, 0, .25); transition: transform .2s; }
+/* Same hover grow as the WhatsApp button (.fab__btn). */
+.mm__btn:hover { transform: scale(1.08); }
+.mm__btn:focus-visible { outline: 3px solid rgba(var(--brand-red-rgb), .45); outline-offset: 4px; }
 .mm__btn--wait::after { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #2684fc; animation: mt-ring 1.8s ease-out infinite; }
 .mm__dot { position: absolute; top: 0; right: 0; width: 11px; height: 11px; border: 2px solid #fff; border-radius: 50%; background: #16a34a; }
 .mm__card { position: relative; width: min(270px, calc(100vw - 32px)); padding: 0; border-radius: 14px; background: #fff; box-shadow: 0 12px 32px rgba(0, 0, 0, .25); transform-origin: bottom right; }
@@ -39,5 +42,5 @@ onMounted(() => poll.resume())
 .mt-enter-active, .mt-leave-active { transition: opacity .25s, transform .3s cubic-bezier(.2, .9, .3, 1.1); }
 .mt-enter-from, .mt-leave-to { opacity: 0; transform: translateY(14px); }
 @keyframes mt-ring { from { transform: scale(1); opacity: .6; } to { transform: scale(1.7); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .mm__btn--wait::after { animation: none; } .mt-enter-active, .mt-leave-active { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mm__btn { transition: none; } .mm__btn--wait::after { animation: none; }.mt-enter-active, .mt-leave-active { transition: none; } }
 </style>
