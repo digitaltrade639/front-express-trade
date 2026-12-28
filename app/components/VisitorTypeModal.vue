@@ -26,6 +26,8 @@ function chooseLocation(location: string) {
     if (!pendingType.value) return;
     storedLocation.value = location;
     stored.value = pendingType.value;
+    setVisitorProperties(pendingType.value, location);
+    trackEvent("visitor_type_selected", { visitor_type: pendingType.value, visitor_location: location });
     askLocation.value = false;
     open.value = false;
 }

@@ -8,6 +8,9 @@ export default defineNuxtPlugin((nuxtApp) => {
 
   const w = window as GaWindow
   let loaded = false
+  // Popup answers saved on an earlier visit (a new answer is sent by VisitorTypeModal itself).
+  const savedType = useCookie<string>('express_visitor_type', { maxAge: 60 * 60 * 24 })
+  const savedLocation = useCookie<string>('express_visitor_location', { maxAge: 60 * 60 * 24 })
 
   const pageView = () => w.gtag?.('event', 'page_view', {
     page_title: document.title,
@@ -24,6 +27,8 @@ export default defineNuxtPlugin((nuxtApp) => {
     w.gtag('js', new Date())
     // Page views are sent by hand below, on every route change (the site is a single-page app).
     w.gtag('config', ga4Id, { anonymize_ip: true, send_page_view: false })
+    // Before the first page view, so that view is already counted under the visitor's type.
+    setVisitorProperties(savedType.value, savedLocation.value)
     const script = document.createElement('script')
     script.async = true
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`

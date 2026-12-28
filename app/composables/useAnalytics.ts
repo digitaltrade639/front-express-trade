@@ -15,6 +15,7 @@ export type AnalyticsEvent =
   | 'career_application'
   | 'newsletter_signup'
   | 'newsletter_confirmed'
+  | 'visitor_type_selected'
 
 type Gtag = (...args: unknown[]) => void
 
@@ -23,6 +24,15 @@ type Gtag = (...args: unknown[]) => void
 export function trackEvent(event: AnalyticsEvent, params: Record<string, string | number> = {}) {
   if (typeof window === 'undefined') return
   ;(window as typeof window & { gtag?: Gtag }).gtag?.('event', event, params)
+}
+
+// GA4 user properties: every later event of this visitor can then be split by the type picked in the popup.
+export function setVisitorProperties(type?: string | null, location?: string | null) {
+  if (typeof window === 'undefined' || !type) return
+  ;(window as typeof window & { gtag?: Gtag }).gtag?.('set', 'user_properties', {
+    visitor_type: type,
+    ...(location ? { visitor_location: location } : {})
+  })
 }
 
 export function useAnalytics() {
