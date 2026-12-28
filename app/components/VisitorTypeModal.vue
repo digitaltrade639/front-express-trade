@@ -7,6 +7,12 @@ onMounted(() => {
     if (stored.value && !(stored.value in visitorTypeLabels)) stored.value = ""; // old type from before the list changed
     open.value = !!consent.value && !stored.value;
 });
+// Cookies accepted just now (CookieConsent fires this): ask straight away, without a reload.
+function openAfterConsent() {
+    open.value = !stored.value;
+}
+onMounted(() => window.addEventListener("express:consent", openAfterConsent));
+onBeforeUnmount(() => window.removeEventListener("express:consent", openAfterConsent));
 const types: { type: VisitorType; description: string; icon: string }[] = [
     { type: "consumer", description: "New Construction / Renovation", icon: "mdi-home-outline" },
     { type: "consultant", description: "ID / ARCH. / MEP", icon: "mdi-account-tie-outline" },
