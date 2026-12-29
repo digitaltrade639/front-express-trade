@@ -135,7 +135,7 @@ function meetScheduled() {
           </label>
 
           <label class="page-field">
-            <span>SQFT</span>
+            <span>Built-up Area</span>
             <input v-model="form.sqft" inputmode="decimal" maxlength="10" placeholder="Approx. area in sq ft" @input="updateSqft">
           </label>
 
