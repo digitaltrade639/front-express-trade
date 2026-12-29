@@ -27,7 +27,7 @@ const branches = [
     phones: [{ label: '0771-9999999', href: '+917719999999' }],
   },
   {
-    name: 'Godown',
+    name: 'Warehouse',
     address: ['Behind Laxmi Timber,', 'Sardar Patel Timber Market, Bhanpuri,', 'Raipur (Chhattisgarh) 492001'],
     mapQuery: 'Behind Laxmi Timber, Sardar Patel Timber Market, Bhanpuri, Raipur, Chhattisgarh 492001',
     phones: [
@@ -143,7 +143,7 @@ useSeoMeta({ title: 'Contact Us', description: 'Get in touch with Express Tradec
 
     <section class="branch-locations info-shell" aria-labelledby="branch-locations-title">
       <div class="branch-locations__heading">
-        <p class="info-eyebrow"><span></span> Find us in Raipur</p>
+        <p class="info-eyebrow"><span></span> Find Us</p>
         <h2 id="branch-locations-title">Branch <strong>Location</strong></h2>
       </div>
       <div class="branch-locations__grid">
@@ -161,7 +161,7 @@ useSeoMeta({ title: 'Contact Us', description: 'Get in touch with Express Tradec
             </template>
           </div>
           <a
-            v-if="branch.name !== 'Godown'"
+            v-if="branch.name !== 'Warehouse'"
             class="branch-location-card__directions"
             :href="getBranchDirectionsUrl(branch.mapQuery)"
             target="_blank"

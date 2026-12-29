@@ -144,6 +144,8 @@ function meetScheduled() {
             <textarea v-model="form.message" rows="4" maxlength="2000" placeholder="Tell us about your product or project requirement"></textarea>
           </label>
 
+          <p class="text-xs text-neutral-500">This information will be used for newsletters.</p>
+
           <button :disabled="loading" class="info-button page-form__submit" :class="{ 'btn-loading': busy === 'enquiry' }">
             {{ busy === 'enquiry' ? 'Sending...' : 'Send enquiry' }}
             <v-icon :icon="loading ? 'mdi-loading' : 'mdi-arrow-right'" />
