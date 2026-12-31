@@ -6,7 +6,7 @@ import type { Product } from '~/types'
 const props = withDefaults(defineProps<{ formId?: string; product?: Product | null }>(), { formId: 'enquiry', product: null })
 const emit = defineEmits<{ sent: [] }>()
 const { markEnquired } = useProductEnquiry()
-const emptyForm = () => ({ name: '', email: '', phone: '', dateTime: '', message: '', website: '', sqft: '' })
+const emptyForm = () => ({ name: '', email: '', phone: '', dateTime: '', message: '', website: '', sqft: '', subscribe: false })
 const form = reactive(emptyForm())
 const poll = useMeetingPoll()
 const { visitorType, visitorLocation } = useVisitorType()
@@ -64,6 +64,7 @@ async function send(kind: 'enquiry' | 'instant' | 'scheduled', action: () => Pro
 
 const basePayload = () => ({
   name: form.name, email: form.email, phone: form.phone, message: form.message,
+  subscribe_newsletter: form.subscribe,
   ...(visitorLocation.value ? { location: visitorLocation.value } : {}),
   ...(form.sqft ? { sqft: form.sqft } : {})
 })
@@ -144,7 +145,13 @@ function meetScheduled() {
             <textarea v-model="form.message" rows="4" maxlength="2000" placeholder="Tell us about your product or project requirement"></textarea>
           </label>
 
-          <p class="text-xs text-neutral-500">This information will be used for newsletters.</p>
+          <label class="enquiry-subscribe">
+            <input v-model="form.subscribe" type="checkbox">
+            <span>
+              <strong>Subscribe to our newsletter</strong>
+              <small>This information will be used for newsletters.</small>
+            </span>
+          </label>
 
           <button :disabled="loading" class="info-button page-form__submit" :class="{ 'btn-loading': busy === 'enquiry' }">
             {{ busy === 'enquiry' ? 'Sending...' : 'Send enquiry' }}

@@ -4265,3 +4265,12 @@ html.theme-ambiance .home-page .home-section .home-kicker::before { background: 
     .site-searchbox--open input { width: 360px; height: 42px; background: #fff; box-shadow: 0 10px 24px rgb(0 0 0 / 14%); }
     .site-searchbox .site-search-results { top: calc(100% + 66px); right: 0; }
 }
+
+/* Optional newsletter opt-in on the enquiry form (contact page and both popups). */
+.enquiry-subscribe { display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px; border: 1px solid #e3e6e9; border-radius: 10px; background: #fafbfc; color: #313131; cursor: pointer; transition: border-color .2s, background .2s; }
+.enquiry-subscribe:hover { border-color: #c9ced3; }
+.enquiry-subscribe:has(input:checked) { border-color: var(--brand-red); background: rgba(var(--brand-red-rgb), .05); }
+.enquiry-subscribe input { width: 17px; height: 17px; flex: 0 0 17px; margin: 1px 0 0; accent-color: var(--brand-red); cursor: pointer; }
+.enquiry-subscribe span { display: flex; flex-direction: column; gap: 2px; }
+.enquiry-subscribe strong { font-size: 13px; font-weight: 600; }
+.enquiry-subscribe small { font-size: 11px; color: #73787d; }
