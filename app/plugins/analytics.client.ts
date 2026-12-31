@@ -29,6 +29,11 @@ export default defineNuxtPlugin((nuxtApp) => {
     w.gtag('config', ga4Id, { anonymize_ip: true, send_page_view: false })
     // Before the first page view, so that view is already counted under the visitor's type.
     setVisitorProperties(savedType.value, savedLocation.value)
+    // GA's own random ID for this browser (the "Effective user ID" in User explorer), repeated as a user
+    // property so Free form reports can list pages per visitor. Not personal data.
+    w.gtag('get', ga4Id, 'client_id', (clientId: string) => {
+      w.gtag?.('set', 'user_properties', { visitor_id: clientId })
+    })
     const script = document.createElement('script')
     script.async = true
     script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`
